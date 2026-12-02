@@ -134,7 +134,7 @@ function normalizeTitle(title: string) {
 
 function studioAvailability(value: string | undefined) {
   const source = text(value)?.toLowerCase().replace(/[^a-z]/g, '')
-  if (source === 'available' || source === 'instock') return 'Available'
+  if (source === 'listedforsale' || source === 'available' || source === 'instock') return 'Available'
   if (source === 'outofstock' || source === 'soldout') return 'Out of Stock'
   return 'Availability to confirm'
 }
