@@ -1,11 +1,8 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import WoodblockCollection from '@/components/WoodblockCollection'
+import WoodblockGallery from '@/components/WoodblockGallery'
 import { woodblockYears } from '@/components/woodblockYears'
 
 type Props = { params: Promise<{ year: string }> }
-
-export const dynamicParams = false
 
 export function generateStaticParams() {
   return woodblockYears.map(year => ({ year: String(year) }))
@@ -22,11 +19,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function WoodblockYearPage({ params }: Props) {
   const { year } = await params
-  if (!woodblockYears.some(value => String(value) === year)) notFound()
 
   return (
     <div className="page-wrap" style={{ padding: '2rem' }}>
-      <WoodblockCollection pageHeading year={year} />
+      <WoodblockGallery pageHeading year={year} />
     </div>
   )
 }

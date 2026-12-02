@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import WoodblockCollection from '@/components/WoodblockCollection'
+import WoodblockGallery from '@/components/WoodblockGallery'
 
 export const metadata: Metadata = {
   title: 'Woodblocks',
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function WoodblocksPage() {
   return (
     <div className="page-wrap" style={{ padding: '2rem' }}>
-      <WoodblockCollection pageHeading />
+      <WoodblockGallery pageHeading />
     </div>
   )
 }
