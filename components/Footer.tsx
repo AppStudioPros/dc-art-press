@@ -49,7 +49,7 @@ export default function Footer() {
             <FooterLinks links={[
               { label: 'Available Woodblocks', href: '/original-prints-sketches#browse-prints' },
               { label: 'Available Sketches', href: '/watercolors' },
-              { label: 'Available Books', href: '/books/editioned' },
+              { label: 'Available Books', href: '/books#browse-books' },
             ]} />
           </div>
         </div>

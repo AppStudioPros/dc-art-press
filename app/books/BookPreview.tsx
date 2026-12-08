@@ -4,8 +4,8 @@ import ItemPreview from '@/components/ItemPreview'
 type Props = {
   group: string
   title: string
-  src: string
-  alt: string
+  src?: string
+  alt?: string
   details?: string
   description?: string
   height: number
@@ -27,10 +27,12 @@ export default function BookPreview({ group, title, src, alt, details, descripti
       details={details}
       description={description}
     >
-      <span style={{ display: 'block', position: 'relative', height, background: '#F0EEE2', marginBottom: showTitle ? '0.75rem' : undefined }}>
-        <Image src={src} alt="" fill sizes={sizes} loading={eager ? 'eager' : 'lazy'} style={{ objectFit: 'contain', marginBottom: 0 }} />
-      </span>
-      {showTitle && title}
+      {src && (
+        <span style={{ display: 'block', position: 'relative', height, background: '#F0EEE2', marginBottom: showTitle ? '0.75rem' : undefined }}>
+          <Image src={src} alt="" fill sizes={sizes} loading={eager ? 'eager' : 'lazy'} style={{ objectFit: 'contain', marginBottom: 0 }} />
+        </span>
+      )}
+      {(showTitle || !src) && title}
     </ItemPreview>
   )
 }

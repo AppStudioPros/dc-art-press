@@ -1,0 +1,76 @@
+.book {
+  min-width: 0;
+  padding: 1.25rem 0 0.5rem;
+}
+
+.intro {
+  max-width: 42rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.title,
+.heading {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-family: var(--font-fredericka), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.title {
+  font-size: 1.6rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.process {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.preview {
+  color: var(--body-text);
+  text-align: center;
+}
+
+.image {
+  display: block;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--card-bg);
+}
+
+.process .image {
+  aspect-ratio: 1;
+}
+
+.image img {
+  object-fit: contain;
+}
+
+.caption {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 840px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
