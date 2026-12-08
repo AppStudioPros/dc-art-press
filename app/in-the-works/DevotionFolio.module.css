@@ -1,8 +1,5 @@
-.standalone {
-  padding-block: 2rem 3rem;
-}
-
 .project {
+  padding-block: 2rem 3rem;
   text-align: left;
 }
 
@@ -25,7 +22,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: 0.9rem 1.4rem;
-  margin-block: 1.5rem 0;
+  margin-block: 1.5rem 2rem;
   padding: 0.9rem 1.1rem;
   border-block: 1px solid var(--border);
   background: var(--card-bg);
@@ -39,15 +36,6 @@
 .facts a {
   text-decoration: underline;
   text-underline-offset: 0.15em;
-}
-
-.section {
-  margin-block-start: 2rem;
-}
-
-.section + .section {
-  padding-block-start: 1.6rem;
-  border-block-start: 1px solid var(--rule);
 }
 
 .heading {
