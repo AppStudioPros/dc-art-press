@@ -10,7 +10,6 @@ const nextConfig: NextConfig = {
       { sources: ['/editioned-books', '/available-books', '/books/editioned'], tab: '' },
       { sources: ['/smalleditionbooks', '/books/small-editions'], tab: 'small-editions' },
       { sources: ['/exhibit-catalogs', '/books/exhibit-catalogs'], tab: 'exhibit-catalogs' },
-      { sources: ['/copy-of-in-the-works'], tab: 'a-tradition-of-devotion' },
       { sources: ['/s-projects-side-by-side'], tab: 'commissions' },
     ]
     return [
@@ -22,6 +21,13 @@ const nextConfig: NextConfig = {
       // Old Wix "copy of" slugs → clean new slugs (301 permanent)
       { source: '/copy-of-commissions',   destination: '/commissions', permanent: true },
       { source: '/copy-of-commissions-1', destination: '/in-the-works', permanent: true },
+      { source: '/copy-of-in-the-works', destination: '/in-the-works', permanent: true },
+      {
+        source: '/books',
+        has: [{ type: 'query', key: 'tab', value: 'a-tradition-of-devotion' }],
+        destination: '/in-the-works',
+        permanent: true,
+      },
       { source: '/copy-of-editioned-books', destination: '/books?book=esbocos-do-porto#browse-books', permanent: true },
       { source: '/copy-of-commissions-2', destination: '/commissions', permanent: true },
       // Old Wix slugs → new clean slugs

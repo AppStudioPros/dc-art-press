@@ -12,7 +12,7 @@ export async function generateMetadata({ searchParams }: PageProps<'/books'>): P
   const porto = !category && book === 'esbocos-do-porto'
   return {
     title: category?.title ?? (porto ? 'Esbocos do Porto' : 'Books & Publications'),
-    description: 'Browse hand-printed books, exhibit catalogs, commissions, and A Tradition of Devotion by Leon Loughridge at Dry Creek Art Press.',
+    description: 'Browse hand-printed books, exhibit catalogs, and commissioned publications by Leon Loughridge at Dry Creek Art Press.',
     alternates: { canonical: category?.canonical ?? (porto ? '/books?book=esbocos-do-porto' : '/books') },
   }
 }

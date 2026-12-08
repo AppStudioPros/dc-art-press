@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import CategoryTabs from '@/components/CategoryTabs'
 import CommissionProjects from '../commissions/CommissionProjects'
-import DevotionFolio from '../in-the-works/DevotionFolio'
 import BookPreview from './BookPreview'
 import PortoIllustrations from './PortoIllustrations'
 import { catalogs, editionedBooks, smallEditions } from './publications'
@@ -110,7 +109,6 @@ export default function BooksContent({ linkToLiveStore }: { linkToLiveStore: boo
           case 'Editioned Books': return <EditionedBooks linkToLiveStore={linkToLiveStore} />
           case 'Small Editions': return <PricedBooks small linkToLiveStore={linkToLiveStore} />
           case 'Exhibit Catalogs': return <PricedBooks small={false} linkToLiveStore={linkToLiveStore} />
-          case 'A Tradition of Devotion': return <DevotionFolio />
           case 'Commissions': return <CommissionProjects />
         }
       }}
