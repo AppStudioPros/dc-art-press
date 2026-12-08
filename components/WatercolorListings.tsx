@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import ItemPreview from '@/components/ItemPreview'
+import WatercolorGalleryBrowser from './WatercolorGalleryBrowser'
 
 const gallery = [
   { title: 'Mt. Sopris Morning', src: '/images/watercolors/watercolor-mt-sopris-morning.png', details: '14.5 × 19 in. on cotton rag board' },
@@ -51,13 +52,20 @@ function WatercolorCard({ group, title, src, details, price }: Watercolor & { gr
 
 export function WatercolorGallery({ standalone = false }: { standalone?: boolean }) {
   const [shown, setShown] = useState(pageSize)
-  const items = standalone ? standaloneGallery : gallery
-  const remaining = items.length - shown
+  if (!standalone) {
+    return (
+      <WatercolorGalleryBrowser>
+        {gallery.map(item => <WatercolorCard key={item.src} group="Watercolors Gallery" {...item} />)}
+      </WatercolorGalleryBrowser>
+    )
+  }
+
+  const remaining = standaloneGallery.length - shown
 
   return (
     <>
       <div className="art-grid">
-        {items.slice(0, shown).map(item => <WatercolorCard key={item.title} group="Watercolors Gallery" {...item} />)}
+        {standaloneGallery.slice(0, shown).map(item => <WatercolorCard key={item.title} group="Watercolors Gallery" {...item} />)}
       </div>
       {remaining > 0 && (
         <div style={{ textAlign: 'center', margin: '1.5rem 0' }}>

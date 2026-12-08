@@ -18,12 +18,11 @@ function tabSlug(tab: typeof tabs[number]) {
 function WatercolorsTab() {
   return (
     <div>
-      <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1.3rem', marginBottom: '1rem' }}>Watercolors Gallery</h3>
-      <WatercolorGallery />
-      <hr className="dc-rule" />
-      <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1.3rem', margin: '2rem 0 0.5rem' }}>Watercolor Sketches For Sale</h3>
+      <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1.3rem', marginBottom: '0.5rem' }}>Watercolor Sketches For Sale</h3>
       <p style={{ fontSize: '0.82rem', fontStyle: 'italic', marginBottom: '1.5rem', color: '#777' }}>On-site watercolors from adventures around Colorado and New Mexico. Most are loose sheets without frame or matting.</p>
       <WatercolorSketches group="Watercolor Sketches For Sale" />
+      <hr className="dc-rule" />
+      <WatercolorGallery />
     </div>
   )
 }
