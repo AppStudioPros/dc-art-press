@@ -2,9 +2,15 @@
 import { useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+import VintageWoodblocks from '@/components/VintageWoodblocks'
 import PageHero from '@/components/PageHero'
 
-const tabs = ['Woodblocks', 'Serigraphs', 'Etchings', 'Watercolors']
+const tabs = ['Woodblocks', 'Vintage Woodblocks', 'Serigraphs', 'Etchings', 'Watercolors'] as const
+
+function tabSlug(tab: typeof tabs[number]) {
+  return tab.toLowerCase().replace(' ', '-')
+}
 
 /* ── data ── */
 const serigraphs = [
@@ -114,7 +120,15 @@ function WatercolorsTab() {
 }
 
 export default function OriginalPrintsContent({ woodblocks }: { woodblocks: ReactNode }) {
-  const [active, setActive] = useState(0)
+  const requestedTab = useSearchParams().get('tab')
+  const active = tabs.find(tab => tabSlug(tab) === requestedTab) ?? 'Woodblocks'
+
+  function selectTab(tab: typeof tabs[number]) {
+    const url = new URL(window.location.href)
+    if (tab === 'Woodblocks') url.searchParams.delete('tab')
+    else url.searchParams.set('tab', tabSlug(tab))
+    window.history.replaceState(null, '', url)
+  }
 
   return (
     <>
@@ -147,59 +161,78 @@ export default function OriginalPrintsContent({ woodblocks }: { woodblocks: Reac
 
       <div className="page-wrap" style={{ padding: '2rem' }}>
         {/* Tab nav */}
-        <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', marginBottom: '2.5rem', flexWrap: 'wrap' }}>
+        <div id="browse-prints" className="dc-tabs-nav" role="tablist" aria-label="Print categories" style={{ display: 'flex', borderBottom: '1px solid var(--border)', marginBottom: '2.5rem', flexWrap: 'wrap', scrollMarginTop: '85px' }}>
           {tabs.map((tab, i) => (
-            <button key={tab} onClick={() => setActive(i)} style={{
+            <button key={tab} type="button" role="tab" id={`tab-${tabSlug(tab)}`}
+              aria-selected={active === tab} aria-controls="print-panel" tabIndex={active === tab ? 0 : -1}
+              onClick={() => selectTab(tab)}
+              onKeyDown={event => {
+                const positions: Record<string, number> = {
+                  ArrowLeft: (i - 1 + tabs.length) % tabs.length,
+                  ArrowRight: (i + 1) % tabs.length,
+                  Home: 0,
+                  End: tabs.length - 1,
+                }
+                const next = positions[event.key]
+                if (next === undefined) return
+                event.preventDefault()
+                document.getElementById(`tab-${tabSlug(tabs[next])}`)?.focus()
+                selectTab(tabs[next])
+              }}
+              style={{
               background: 'none', border: 'none',
-              borderBottom: active === i ? '2px solid var(--accent)' : '2px solid transparent',
+              borderBottom: active === tab ? '2px solid var(--accent)' : '2px solid transparent',
               padding: '0.75rem 1.5rem', cursor: 'pointer',
               fontFamily: 'var(--font-avenir), sans-serif',
-              fontSize: '0.78rem', fontWeight: active === i ? 700 : 400,
+              fontSize: '0.78rem', fontWeight: active === tab ? 700 : 400,
               letterSpacing: '0.1em', textTransform: 'uppercase' as const,
-              color: active === i ? 'var(--accent)' : 'var(--body-text)',
+              color: active === tab ? 'var(--accent)' : 'var(--body-text)',
               marginBottom: '-1px', transition: 'all 0.2s',
             }}>{tab}</button>
           ))}
         </div>
 
-        {active === 0 && woodblocks}
+        <div id="print-panel" role="tabpanel" aria-labelledby={`tab-${tabSlug(active)}`} tabIndex={0}>
+          {active === 'Woodblocks' && woodblocks}
+          {active === 'Vintage Woodblocks' && <VintageWoodblocks />}
 
-        {/* Serigraphs */}
-        {active === 1 && (
-          <div>
-            <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.9rem', lineHeight: 1.85, maxWidth: '640px', marginBottom: '0.5rem', color: 'var(--body-text)' }}>
-              I create serigraphs from ink-drawn transparencies that I transfer to screens. Each color in the design gets its own transparency and screen. I pull all the prints by hand in small editions.
-            </p>
-            <p style={{ fontSize: '0.82rem', fontStyle: 'italic', color: '#888', marginBottom: '2rem' }}>Note: Some prints are gallery sales only and may not be available through this site.</p>
-            <hr className="dc-rule" />
-            <div className="art-grid">{serigraphs.map(p => <ArtCard key={p.title} title={p.title} dims={p.dims} price={p.price} status={p.status} img={p.img} />)}</div>
-          </div>
-        )}
-
-        {/* Etchings */}
-        {active === 2 && (
-          <div>
-            <div className="dc-grid-2-sm" style={{ marginBottom: '2rem' }}>
-              <div>
-                <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.9rem', lineHeight: 1.85, marginBottom: '1rem', color: 'var(--body-text)' }}>
-                  I start by incising an image into a metal plate. I press ink into the incised lines, wipe the surface clean, and align damp paper with the plate before running it through the etching press. The pressure pushes the paper into the lines, transferring the ink to create the finished print.
-                </p>
-                <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.9rem', lineHeight: 1.85, color: 'var(--body-text)' }}>
-                  Intaglio printing is one of the oldest printmaking techniques, dating back to the 15th century.
-                </p>
-              </div>
-              <Image src="/images/process/72263d_136cd6a7.jpg" alt="Printmaking process at Dry Creek Art Press" width={540} height={200} style={{ width: '100%', height: '200px', objectFit: 'cover', display: 'block' }} />
+          {/* Serigraphs */}
+          {active === 'Serigraphs' && (
+            <div>
+              <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.9rem', lineHeight: 1.85, maxWidth: '640px', marginBottom: '0.5rem', color: 'var(--body-text)' }}>
+                I create serigraphs from ink-drawn transparencies that I transfer to screens. Each color in the design gets its own transparency and screen. I pull all the prints by hand in small editions.
+              </p>
+              <p style={{ fontSize: '0.82rem', fontStyle: 'italic', color: '#888', marginBottom: '2rem' }}>Note: Some prints are gallery sales only and may not be available through this site.</p>
+              <hr className="dc-rule" />
+              <div className="art-grid">{serigraphs.map(p => <ArtCard key={p.title} title={p.title} dims={p.dims} price={p.price} status={p.status} img={p.img} />)}</div>
             </div>
-            <hr className="dc-rule" />
-            <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1.3rem', margin: '1.5rem 0 1rem' }}>Available Etchings</h3>
-            <div className="art-grid">{etchings.map(p => <ArtCard key={p.title} title={p.title} dims={p.dims} price={p.price} status={p.status} img={p.img} />)}</div>
-          </div>
-        )}
+          )}
 
-        {/* Watercolors */}
-        {active === 3 && (
-          <WatercolorsTab />
-        )}
+          {/* Etchings */}
+          {active === 'Etchings' && (
+            <div>
+              <div className="dc-grid-2-sm" style={{ marginBottom: '2rem' }}>
+                <div>
+                  <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.9rem', lineHeight: 1.85, marginBottom: '1rem', color: 'var(--body-text)' }}>
+                    I start by incising an image into a metal plate. I press ink into the incised lines, wipe the surface clean, and align damp paper with the plate before running it through the etching press. The pressure pushes the paper into the lines, transferring the ink to create the finished print.
+                  </p>
+                  <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.9rem', lineHeight: 1.85, color: 'var(--body-text)' }}>
+                    Intaglio printing is one of the oldest printmaking techniques, dating back to the 15th century.
+                  </p>
+                </div>
+                <Image src="/images/process/72263d_136cd6a7.jpg" alt="Printmaking process at Dry Creek Art Press" width={540} height={200} style={{ width: '100%', height: '200px', objectFit: 'cover', display: 'block' }} />
+              </div>
+              <hr className="dc-rule" />
+              <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1.3rem', margin: '1.5rem 0 1rem' }}>Available Etchings</h3>
+              <div className="art-grid">{etchings.map(p => <ArtCard key={p.title} title={p.title} dims={p.dims} price={p.price} status={p.status} img={p.img} />)}</div>
+            </div>
+          )}
+
+          {/* Watercolors */}
+          {active === 'Watercolors' && (
+            <WatercolorsTab />
+          )}
+        </div>
 
       </div>
     </>

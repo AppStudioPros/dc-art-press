@@ -24,7 +24,7 @@ export default function Footer() {
           {/* Col 1 */}
           <div>
             <FooterLinks links={[
-              { label: 'Woodblocks', href: '/woodblocks' },
+              { label: 'Woodblocks', href: '/original-prints-sketches#browse-prints' },
               { label: 'Watercolors', href: '/watercolors' },
               { label: 'About', href: '/about' },
               { label: 'Bio / Collections', href: '/about' },
@@ -47,7 +47,7 @@ export default function Footer() {
               DCAP Bookstore
             </p>
             <FooterLinks links={[
-              { label: 'Available Woodblocks', href: '/woodblocks' },
+              { label: 'Available Woodblocks', href: '/original-prints-sketches#browse-prints' },
               { label: 'Available Sketches', href: '/watercolors' },
               { label: 'Available Books', href: '/books/editioned' },
             ]} />

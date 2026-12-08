@@ -22,7 +22,7 @@ const jsonLd = {
 }
 
 const categories = [
-  { label: 'Woodblocks' as const, href: '/woodblocks', desc: 'Hand printed woodblocks in small editions.', img: '/images/woodblocks/evergreens.jpg' },
+  { label: 'Woodblocks' as const, href: '/original-prints-sketches#browse-prints', desc: 'Hand printed woodblocks in small editions.', img: '/images/woodblocks/evergreens.jpg' },
   { label: 'Editioned Books', href: '/books/editioned', desc: 'A collection of hand printed and bound books in small editions.', img: '/images/books/traveling-watercolors-cover.jpg' },
   { label: 'Serigraphs', href: '/serigraphs', desc: 'Hand printed serigraphs in small editions.', img: '/images/serigraphs/summer-garden.jpg' },
   { label: 'Etchings', href: '/etchings', desc: 'Intaglio prints using various techniques.', img: '/images/etchings/grey-day.jpg' },
