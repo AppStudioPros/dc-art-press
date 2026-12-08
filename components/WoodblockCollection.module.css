@@ -44,6 +44,7 @@
 
 .thumbnail {
   display: grid;
+  align-content: start;
   gap: 0.4rem;
   padding: 0.6rem;
   text-align: center;
@@ -54,6 +55,15 @@
 
 .thumbnail:hover {
   background: var(--card-bg);
+}
+
+.printNote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 0.78rem;
+  line-height: 1.5;
 }
 
 .thumbnailImage {

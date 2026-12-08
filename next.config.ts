@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       { source: '/about-3',              destination: '/about', permanent: true },
       { source: `/woodblocks/${yearParam}`, destination: `${printsPath}?year=:year#browse-prints`, permanent: true },
       { source: `/woodblocks/${yearParam}-woodblocks`, destination: `${printsPath}?year=:year#browse-prints`, permanent: true },
+      { source: '/sterliingproject', destination: `${printsPath}?tab=vintage-woodblocks#browse-prints`, permanent: true },
+      { source: '/collections', destination: `${printsPath}?tab=vintage-woodblocks&collection=japanese#browse-prints`, permanent: true },
       { source: '/2021-woodblocks', destination: `${printsPath}?year=2021#browse-prints`, permanent: true },
       // Misc Wix routes
       { source: '/home',                  destination: '/', permanent: true },

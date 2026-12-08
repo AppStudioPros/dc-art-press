@@ -1,51 +1,68 @@
-import Image from 'next/image'
-import { useId } from 'react'
+'use client'
+
+import { useSearchParams } from 'next/navigation'
+import { japaneseWorks, sterlingWorks } from '@/lib/vintage-woodblocks'
+import WoodblockPrintGrid from './WoodblockPrintGrid'
+import galleryStyles from './WoodblockCollection.module.css'
 import styles from './VintageWoodblocks.module.css'
 
 const collections = [
   {
+    id: 'sterling',
     title: 'The Sterling Project',
-    description: 'Woodblock prints depicting Colorado history from a 1930s WPA arts project.',
-    href: 'https://www.dcartpress.com/sterliingproject',
-    image: '/images/collections/sterling-project.jpg',
+    description: 'In 1936, Colorado artists began a two-year WPA project depicting the state’s history in woodblock prints. These 13 prints from Leon and Joan Loughridge’s collection measure 12½ × 17½ inches. The project folder is the last item in the gallery.',
+    works: sterlingWorks,
   },
   {
+    id: 'japanese',
     title: 'Japanese Woodblocks',
-    description: 'Historic Japanese woodblock prints collected by Leon Loughridge.',
-    href: 'https://www.dcartpress.com/collections',
-    image: '/images/collections/japanese-woodblocks.jpg',
+    description: 'In these prints from Leon Loughridge’s collection, the artist designed the image, the engraver carved the blocks, and the printer brought the colors together on paper.',
+    works: japaneseWorks,
   },
-]
+] as const
 
 export default function VintageWoodblocks() {
-  const id = useId()
+  const selected = useSearchParams().get('collection')
+  const collection = collections.find(item => item.id === selected) ?? collections[0]
+
+  function selectCollection(id: typeof collections[number]['id']) {
+    const url = new URL(window.location.href)
+    if (id === 'sterling') url.searchParams.delete('collection')
+    else url.searchParams.set('collection', id)
+    window.history.replaceState(null, '', url)
+  }
 
   return (
-    <ul className={styles.grid}>
-      {collections.map(({ title, description, href, image }, index) => {
-        const titleId = `${id}-${index}-title`
-        const descriptionId = `${id}-${index}-description`
+    <section aria-labelledby="vintage-heading">
+      <header className={galleryStyles.intro}>
+        <h2 id="vintage-heading" className={galleryStyles.title}>Vintage Woodblocks</h2>
+        <p>These collections bring together woodblocks made in 1930s Colorado and historic prints from Japan.</p>
+        <div className={styles.choices} role="group" aria-label="Browse vintage collections">
+          {collections.map(({ id, title }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={collection.id === id}
+              aria-controls="vintage-listings"
+              onClick={() => selectCollection(id)}
+            >
+              {title}
+            </button>
+          ))}
+        </div>
+      </header>
 
-        return (
-          <li key={href}>
-            <a className={styles.card} href={href} aria-labelledby={titleId} aria-describedby={descriptionId}>
-              <Image
-                alt=""
-                className={styles.image}
-                src={image}
-                width={5100}
-                height={5100}
-                sizes="(max-width: 640px) calc(100vw - 4rem), (max-width: 950px) calc(50vw - 3rem), 428px"
-              />
-              <div className={styles.content}>
-                <h2 id={titleId} className={styles.title}>{title}</h2>
-                <p id={descriptionId}>{description}</p>
-                <span className={styles.action}>View gallery <span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </li>
-        )
-      })}
-    </ul>
+      <hr className="dc-rule" />
+
+      <section id="vintage-listings" aria-label={collection.title}>
+        <p className={styles.description}>{collection.description}</p>
+        <WoodblockPrintGrid
+          key={collection.id}
+          prints={collection.works}
+          label={`${collection.title} slideshow`}
+          showNotes
+        />
+      </section>
+    </section>
   )
 }
