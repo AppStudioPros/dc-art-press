@@ -118,7 +118,7 @@ function mapArchive(records: CatalogArtwork[]) {
       dimensions: text(fields.get('dimensions')),
       technique: text(fields.get('technique')),
       series: text(fields.get('series')),
-      note: text(fields.get('note')),
+      note: text(fields.get('note')?.trim().replace(/^Original listing:\s*[^.]+(?:\.|$)\s*/i, '')),
       editionSize: integer(fields.get('edition_size')),
       selected: fields.get('featured') === 'true',
     }

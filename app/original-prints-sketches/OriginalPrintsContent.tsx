@@ -112,7 +112,6 @@ export default function OriginalPrintsContent({ woodblocks }: { woodblocks: Reac
               <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.9rem', lineHeight: 1.85, maxWidth: '640px', marginBottom: '0.5rem', color: 'var(--body-text)' }}>
                 I create serigraphs from ink-drawn transparencies that I transfer to screens. Each color in the design gets its own transparency and screen. I pull all the prints by hand in small editions.
               </p>
-              <p style={{ fontSize: '0.82rem', fontStyle: 'italic', color: '#888', marginBottom: '2rem' }}>Note: Some prints are gallery sales only and may not be available through this site.</p>
               <hr className="dc-rule" />
               <PrintListings category="Serigraphs" />
             </div>

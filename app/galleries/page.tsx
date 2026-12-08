@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 }
 
 const galleries = [
-  { name: 'McLarry Fine Art', address: '225 Canyon Rd', city: 'Santa Fe, NM 87501', phone: '505-988-1161', email: 'info@mclarryfineart.com', web: 'https://mclarryfineart.com', note: 'Current exhibit venue — A Tradition of Devotion, Oct 2026' },
+  { name: 'McLarry Fine Art', address: '225 Canyon Rd', city: 'Santa Fe, NM 87501', phone: '505-988-1161', email: 'info@mclarryfineart.com', web: 'https://mclarryfineart.com', note: 'A Tradition of Devotion, October 2026' },
   { name: 'Oh Be Joyful Gallery', address: '409 3rd St', city: 'Crested Butte, CO 81224', phone: '970-349-5936', email: null, web: null, note: null },
   { name: 'Ann Korologos Gallery', address: '211 Midland Ave', city: 'Basalt, CO 81621', phone: '970-927-9668', email: null, web: null, note: null },
   { name: 'Broadmoor Galleries', address: '1 Lake Ave', city: 'Colorado Springs, CO 80906', phone: '719-577-5744', email: null, web: null, note: 'Contact: Krista Reyes' },

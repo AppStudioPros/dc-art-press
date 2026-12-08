@@ -37,22 +37,19 @@ export default function WoodblockPrintGrid({ prints, label = 'Woodblock slidesho
           description={print.note}
           aria-describedby={showNotes && print.note ? `${id}-note-${index}` : undefined}
         >
-          <span className={styles.thumbnailImage}>
-            {print.src
-              ? (
-                // eslint-disable-next-line @next/next/no-img-element -- Responsive WebP files are generated at build time.
-                <img
-                  src={woodblockImageAtWidth(print.src, 320)}
-                  srcSet={`${woodblockImageAtWidth(print.src, 320)} 320w, ${woodblockImageAtWidth(print.src, 640)} 640w`}
-                  sizes={thumbnailSizes}
-                  alt={imageDescription(print)}
-                  loading={index < 3 ? 'eager' : 'lazy'}
-                  decoding="async"
-                />
-              )
-              : <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', fontSize: '0.65rem', color: '#888', fontStyle: 'italic', padding: '0.5rem', textAlign: 'center', background: '#ede9e0' }}>Image coming soon</span>
-            }
-          </span>
+          {print.src && (
+            <span className={styles.thumbnailImage}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- The thumbnail uses pre-generated responsive WebP files. */}
+              <img
+                src={woodblockImageAtWidth(print.src, 320)}
+                srcSet={`${woodblockImageAtWidth(print.src, 320)} 320w, ${woodblockImageAtWidth(print.src, 640)} 640w`}
+                sizes={thumbnailSizes}
+                alt={imageDescription(print)}
+                loading={index < 3 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </span>
+          )}
           <span>{print.title}</span>
           {showNotes && print.note && <span id={`${id}-note-${index}`} className={styles.printNote}>{print.note}</span>}
           {print.series && <span style={{ fontSize: '0.65rem', color: 'var(--accent)', display: 'block' }}>{print.series}</span>}

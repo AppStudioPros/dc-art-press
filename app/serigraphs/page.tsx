@@ -14,9 +14,6 @@ export default function SerigraphsPage() {
         <p style={{ maxWidth: '680px', marginBottom: '0.5rem', fontSize: '0.9rem' }}>
           I create serigraphs from ink-drawn transparencies that I transfer to screens. Each color in the design gets its own transparency and screen. I pull all the prints by hand in small editions.
         </p>
-        <p style={{ fontSize: '0.85rem', fontStyle: 'italic', color: '#888', marginBottom: '2rem' }}>
-          Note: Some prints are gallery sales only and may not be available through this site.
-        </p>
         <hr className="dc-rule" />
         <PrintListings category="Serigraphs" />
       </div>

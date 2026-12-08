@@ -53,17 +53,17 @@ export default function WoodblockCollection({ years, archive, studioEditions, sh
           </a>
         </p>
       )}
-      {year && prints.length === 0 && <p role="status">Prints for {year} are coming soon.</p>}
+      {year && prints.length === 0 && <p role="status">No prints for {year}.</p>}
       {prints.length > 0 && <WoodblockPrintGrid key={year} prints={prints} />}
 
       {!year && (
         <div className="art-grid" role="region" aria-label="Studio Editions">
           {studioEditions.map(({ title, dims, edition, year, price, status, img, imageAlt, description }) => {
             const editionDetails = [dims, edition, year].filter(Boolean).join(' | ')
-            const displayStatus = shopifyStudio && status === 'Available' ? 'Previously listed as available' : status
+            const inquire = status === 'Availability to confirm' || (shopifyStudio && status === 'Available')
             const showPrice = price && (shopifyStudio ? status !== 'Out of Stock' : status === 'Available')
             const priceLabel = showPrice ? `$${price}` : undefined
-            const details = [editionDetails, priceLabel, displayStatus].filter(Boolean).join(' · ')
+            const details = [editionDetails, priceLabel, inquire ? undefined : status].filter(Boolean).join(' · ')
             const alt = imageAlt || `${title} by Leon Loughridge`
             const remote = img?.startsWith('https://')
 
@@ -82,11 +82,13 @@ export default function WoodblockCollection({ years, archive, studioEditions, sh
                 {editionDetails && <p className="dims">{editionDetails}</p>}
                 {description && <p className="dims">{description}</p>}
                 {priceLabel && <p className="price">{priceLabel}</p>}
-                {shopifyStudio
-                  ? <p className={status === 'Out of Stock' ? 'sold-out' : 'dims'}>{displayStatus}</p>
-                  : priceLabel
-                    ? <button className="buy-btn" type="button">Add to Cart</button>
-                    : <p className="sold-out">{displayStatus}</p>}
+                {inquire ? (
+                  <a className="dims" href={`mailto:Leon@DCArtPress.com?subject=${encodeURIComponent(title)}`} style={{ textDecoration: 'underline' }}>Ask about availability</a>
+                ) : priceLabel ? (
+                  <button className="buy-btn" type="button">Add to Cart</button>
+                ) : (
+                  <p className="sold-out">{status}</p>
+                )}
               </div>
             )
           })}

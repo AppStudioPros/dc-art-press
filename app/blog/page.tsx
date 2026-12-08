@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import Link from 'next/link'
 import ItemPreview from '@/components/ItemPreview'
 import PageHero from '@/components/PageHero'
 
@@ -87,8 +88,9 @@ export default function BlogPage() {
           </div>
         ) : (
           <div style={{ textAlign: 'center', padding: '4rem 0', color: '#999' }}>
-            <p style={{ fontFamily: 'var(--font-fredericka), serif', fontSize: '1.2rem', marginBottom: '0.5rem', color: 'var(--accent)' }}>No posts yet in this category.</p>
-            <p style={{ fontSize: '0.88rem' }}>Check back soon.</p>
+            {active === 'Publicity'
+              ? <Link href="/publicity" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>View press coverage</Link>
+              : <p>No posts in this category.</p>}
           </div>
         )}
 
