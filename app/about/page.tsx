@@ -2,9 +2,15 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import ItemPreview from '@/components/ItemPreview'
 import PageHero from '@/components/PageHero'
 
 const tabs = ['About The Studio', 'About The Process', 'Exhibiting Galleries', 'Special Collections']
+
+const portrait = '/images/about/leon-with-print.jpg'
+const portraitAlt = 'Leon Loughridge holding a print in his studio'
+const processPhoto = '/images/process/72263d_bf508c20da074735960a0c7b4c118d3a~mv2.jpg'
+const processPhotoAlt = 'Woodblock, brushes and ink on Leon Loughridge’s workbench'
 
 const galleries = [
   { name: 'McLarry Fine Art', location: 'Santa Fe, NM', url: 'https://mclarryfineart.com/leon-loughridge' },
@@ -71,13 +77,15 @@ export default function AboutPage() {
                 The studio is located in South Denver and visitors are welcome. Please call or <Link href="/contact" style={{ textDecoration: 'underline' }}>make an appointment</Link> to make sure I am in the studio and not out sketching.
               </p>
             </div>
-            <Image
-              src="/images/about/leon-with-print.jpg"
-              alt="Leon Loughridge — artist and printmaker at Dry Creek Art Press"
-              width={200}
-              height={260}
-              style={{ width: '200px', height: '260px', objectFit: 'cover', display: 'block' }}
-            />
+            <ItemPreview group="About the Studio" title="Leon Loughridge" src={portrait} alt={portraitAlt} details="Artist and printmaker at Dry Creek Art Press" style={{ width: '200px' }}>
+              <Image
+                src={portrait}
+                alt={portraitAlt}
+                width={200}
+                height={260}
+                style={{ width: '200px', height: '260px', objectFit: 'cover', display: 'block' }}
+              />
+            </ItemPreview>
           </div>
 
           <hr className="dc-rule" />
@@ -87,15 +95,17 @@ export default function AboutPage() {
             {[
               { name: 'Denver Studio', desc: 'Located in a remodeled garage in south central Denver, this is the hub for all DCArtPress creations and prints.', img: '/images/about/denver-studio.webp', width: 495, height: 265, alt: 'Printmaking workbench and tools in Leon Loughridge’s Denver studio' },
               { name: 'Mountain Studio', desc: 'An hour’s drive from Denver to the studio located at the base of Mt Blue Sky (Mt Evans). It is surrounded by inspiration and away from the internet.', img: '/images/about/mountain-studio.webp', width: 400, height: 219, alt: 'Leon Loughridge’s mountain studio surrounded by snow' },
-              { name: 'Art Gym Denver', desc: "A printmaker's dream come true with litho presses, etching presses, complete serigraph facility, and fellow printmakers.", img: '/images/about/art-gym-denver-facade.jpg' },
+              { name: 'Art Gym Denver', desc: "A printmaker's dream come true with litho presses, etching presses, complete serigraph facility, and fellow printmakers.", img: '/images/about/art-gym-denver-facade.jpg', alt: 'Art Gym Denver building exterior' },
             ].map(s => (
               <div key={s.name}>
-                <Image src={s.img} alt={s.alt ?? `${s.name} — Dry Creek Art Press`}
-                  width={s.width ?? 400}
-                  height={s.height ?? 160}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  style={{ width: '100%', height: s.height ? 'auto' : '160px', objectFit: 'cover', display: 'block', marginBottom: '0.75rem' }}
-                 />
+                <ItemPreview group="Studio Spaces" title={s.name} src={s.img} alt={s.alt} description={s.desc} style={{ width: '100%', marginBottom: '0.75rem' }}>
+                  <Image src={s.img} alt={s.alt}
+                    width={s.width ?? 400}
+                    height={s.height ?? 160}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    style={{ width: '100%', height: s.height ? 'auto' : '160px', objectFit: 'cover', display: 'block' }}
+                  />
+                </ItemPreview>
                 <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1rem', marginBottom: '0.4rem' }}>{s.name}</h3>
                 <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.85rem', lineHeight: 1.75, color: 'var(--body-text)' }}>{s.desc}</p>
               </div>
@@ -118,12 +128,14 @@ export default function AboutPage() {
           </p>
           <div style={{ borderTop: '1px solid var(--border)' }}>
             {[
-              { name: 'Japanese Prints', img: '/images/collections/hirosada.jpg' },
-              { name: 'Kondo Chihiro', img: '/images/collections/kondo-chihiro.jpg' },
-              { name: 'Collection Overview', img: '/images/collections/horse-racing-etching.jpg' },
+              { name: 'Japanese Prints', img: '/images/collections/hirosada.jpg', alt: 'Japanese woodblock print by Utagawa Hirosada' },
+              { name: 'Kondo Chihiro', img: '/images/collections/kondo-chihiro.jpg', alt: 'Print by Kondo Chihiro depicting a figure in a robe' },
+              { name: 'Collection Overview', img: '/images/collections/horse-racing-etching.jpg', alt: 'Etching of galloping racehorses from the Dry Creek Art Press collection' },
             ].map(c => (
               <div key={c.name} style={{ padding: '1.5rem 0', borderBottom: '1px solid var(--border)' }}>
-                <Image src={c.img} alt={`${c.name} — collected works at Dry Creek Art Press`} width={700} height={200} style={{ width: '100%', height: '200px', objectFit: 'contain', background: '#F0EEE2', display: 'block', marginBottom: '1rem' }} />
+                <ItemPreview group="Special Collections" title={c.name} src={c.img} alt={c.alt} style={{ width: '100%', marginBottom: '1rem' }}>
+                  <Image src={c.img} alt={c.alt} width={700} height={200} style={{ width: '100%', height: '200px', objectFit: 'contain', background: '#F0EEE2', display: 'block' }} />
+                </ItemPreview>
                 <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1.1rem', marginBottom: '0.5rem' }}>{c.name}</h3>
                 <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.85rem', lineHeight: 1.8, color: 'var(--body-text)' }}>
                   Special collections will be listed here. Contact us to inquire about availability.
@@ -137,9 +149,9 @@ export default function AboutPage() {
       {/* About The Process */}
       {active === 1 && (
         <div style={{ maxWidth: '700px' }}>
-          <div style={{ position: 'relative', height: '280px', marginBottom: '2rem', overflow: 'hidden', borderRadius: '2px' }}>
-            <Image src="/images/process/72263d_bf508c20da074735960a0c7b4c118d3a~mv2.jpg" alt="Leon Loughridge's printmaking studio" fill style={{ objectFit: 'cover' }} />
-          </div>
+          <ItemPreview group="About the Process" title="Woodblock printing tools" src={processPhoto} alt={processPhotoAlt} style={{ position: 'relative', width: '100%', height: '280px', marginBottom: '2rem', overflow: 'hidden', borderRadius: '2px' }}>
+            <Image src={processPhoto} alt={processPhotoAlt} fill sizes="(max-width: 768px) 100vw, 700px" style={{ objectFit: 'cover' }} />
+          </ItemPreview>
           <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1.4rem', marginBottom: '0.75rem' }}>From carved block to pulled impression.</h3>
           <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.92rem', lineHeight: 1.9, color: 'var(--body-text)', marginBottom: '1rem' }}>
             At Dry Creek Art Press, every print is made by hand. Leon works primarily in woodblock — carving the image, inking by brush, and pressing to dampened paper one color at a time. The techniques vary — Moku Hanga, reduction relief, serigraph, intaglio — but the principle is the same: direct contact between artist, material, and paper.
@@ -159,7 +171,11 @@ export default function AboutPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem' }}>
             {galleries.map(g => (
               <div key={g.name} style={{ padding: '1.5rem', border: '1px solid var(--border)', backgroundColor: 'var(--white)' }}>
-                <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1rem', marginBottom: '0.3rem' }}>{g.name}</h3>
+                <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1rem', marginBottom: '0.3rem' }}>
+                  <ItemPreview group="Exhibiting Galleries" title={g.name} details={g.location} description="Contact the gallery to inquire about available work by Leon Loughridge." style={{ textDecoration: 'underline' }}>
+                    {g.name}
+                  </ItemPreview>
+                </h3>
                 <p style={{ fontSize: '0.8rem', color: '#999', marginBottom: '0.75rem' }}>{g.location}</p>
                 <a href={g.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.75rem', color: 'var(--accent)', textDecoration: 'underline', letterSpacing: '0.05em' }}>View Gallery →</a>
               </div>

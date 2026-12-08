@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
+import ItemPreview from '@/components/ItemPreview'
 import PageHero from '@/components/PageHero'
-import type { Metadata } from 'next'
 
 const posts = [
   {
@@ -75,11 +75,12 @@ export default function BlogPage() {
                     </span>
                     <p style={{ fontSize: '0.72rem', color: '#999', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{p.date}</p>
                   </div>
-                  <h2 style={{ fontFamily: 'var(--font-avenir), serif', fontSize: '1.05rem', color: 'var(--body-text)', marginBottom: '0.5rem' }}>{p.title}</h2>
+                  <h2 style={{ fontFamily: 'var(--font-avenir), serif', fontSize: '1.05rem', color: 'var(--body-text)', marginBottom: '0.5rem' }}>
+                    <ItemPreview group="Studio Blog" title={p.title} details={`${p.category} · ${p.date}`} description={p.excerpt} style={{ textDecoration: 'underline' }}>
+                      {p.title}
+                    </ItemPreview>
+                  </h2>
                   <p style={{ fontSize: '0.85rem', color: '#666', lineHeight: 1.6 }}>{p.excerpt}</p>
-                  <p style={{ marginTop: '0.75rem' }}>
-                    <span style={{ fontSize: '0.78rem', color: 'var(--accent)', textDecoration: 'underline', cursor: 'pointer' }}>Read more →</span>
-                  </p>
                 </div>
               </article>
             ))}

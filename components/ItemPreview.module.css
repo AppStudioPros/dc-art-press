@@ -1,0 +1,98 @@
+:where(.trigger) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: zoom-in;
+}
+
+.trigger[data-preview-kind='details'] {
+  cursor: pointer;
+}
+
+.trigger:focus-visible,
+.dialog button:focus-visible {
+  outline: 2px solid var(--note-btn);
+  outline-offset: 3px;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 920px);
+  max-height: 94dvh;
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.8rem;
+  background: var(--white);
+  color: var(--body-text);
+  text-align: center;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 78%);
+}
+
+.close {
+  display: block;
+  margin: 0 0 0.5rem auto;
+}
+
+.slideImage {
+  position: relative;
+  height: min(57dvh, 680px);
+  background: var(--card-bg);
+}
+
+.dialog figcaption {
+  padding: 0.55rem 0;
+}
+
+.dialog figcaption span {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.dialog button {
+  padding: 0.45rem 0.7rem;
+  background: var(--white);
+  color: var(--body-text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.slideImage img {
+  object-fit: contain;
+}
+
+.textOnly {
+  max-width: 48rem;
+  margin: 1rem auto;
+  padding: 0 1rem;
+}
+
+.textOnly cite {
+  font-family: var(--font-fredericka), Georgia, serif;
+  font-size: 1.45rem;
+}
+
+.dialog figcaption span {
+  white-space: pre-line;
+}
+
+.imageError {
+  padding: 1.5rem;
+}

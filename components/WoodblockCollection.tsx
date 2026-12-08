@@ -5,6 +5,7 @@ import type { ArchivePrint, StudioEdition } from '@/lib/woodblock-gallery'
 
 import { useId } from 'react'
 import Image from 'next/image'
+import ItemPreview from '@/components/ItemPreview'
 import { woodblockImageAtWidth } from '@/lib/woodblock-images'
 import WoodblockPrintGrid from './WoodblockPrintGrid'
 import styles from './WoodblockCollection.module.css'
@@ -57,24 +58,38 @@ export default function WoodblockCollection({ years, archive, studioEditions, sh
 
       {!year && (
         <div className="art-grid" role="region" aria-label="Studio Editions">
-          {studioEditions.map(({ title, dims, edition, year, price, status, img, imageAlt, description }) => (
-            <div key={title} className="art-card">
-              {img
-                ? <Image src={img.startsWith('https://') ? woodblockImageAtWidth(img, 640) : img} alt={imageAlt || title + ' by Leon Loughridge'} unoptimized={img.startsWith('https://')} width={300} height={220} style={{ width: '100%', height: 'auto', display: 'block' }} />
-                : <div style={{ height: '180px', backgroundColor: 'var(--card-bg)' }} />}
-              <h4>{title}</h4>
-              {(dims || edition || year) && <p className="dims">{[dims, edition, year].filter(Boolean).join(' | ')}</p>}
-              {description && <p className="dims">{description}</p>}
-              {shopifyStudio
-                ? <>
-                    {price && status !== 'Out of Stock' ? <p className="price">${price}</p> : null}
-                    <p className={status === 'Out of Stock' ? 'sold-out' : 'dims'}>{status === 'Available' ? 'Previously listed as available' : status}</p>
+          {studioEditions.map(({ title, dims, edition, year, price, status, img, imageAlt, description }) => {
+            const editionDetails = [dims, edition, year].filter(Boolean).join(' | ')
+            const displayStatus = shopifyStudio && status === 'Available' ? 'Previously listed as available' : status
+            const showPrice = price && (shopifyStudio ? status !== 'Out of Stock' : status === 'Available')
+            const priceLabel = showPrice ? `$${price}` : undefined
+            const details = [editionDetails, priceLabel, displayStatus].filter(Boolean).join(' · ')
+            const alt = imageAlt || `${title} by Leon Loughridge`
+            const remote = img?.startsWith('https://')
+
+            return (
+              <div key={title} className="art-card">
+                {img ? (
+                  <>
+                    <ItemPreview group="Studio Editions" title={title} src={img} alt={alt} details={details} description={description}>
+                      <Image src={remote ? woodblockImageAtWidth(img, 640) : img} alt={alt} unoptimized={remote} width={300} height={220} style={{ width: '100%', height: 'auto', display: 'block' }} />
+                    </ItemPreview>
+                    <h4>{title}</h4>
                   </>
-                : status === 'Available' && price
-                  ? <><p className="price">${price}</p><button className="buy-btn" type="button">Add to Cart</button></>
-                  : <p className="sold-out">{status}</p>}
-            </div>
-          ))}
+                ) : (
+                  <h4><ItemPreview group="Studio Editions" title={title} details={details} description={description}>{title}</ItemPreview></h4>
+                )}
+                {editionDetails && <p className="dims">{editionDetails}</p>}
+                {description && <p className="dims">{description}</p>}
+                {priceLabel && <p className="price">{priceLabel}</p>}
+                {shopifyStudio
+                  ? <p className={status === 'Out of Stock' ? 'sold-out' : 'dims'}>{displayStatus}</p>
+                  : priceLabel
+                    ? <button className="buy-btn" type="button">Add to Cart</button>
+                    : <p className="sold-out">{displayStatus}</p>}
+              </div>
+            )
+          })}
         </div>
       )}
     </section>

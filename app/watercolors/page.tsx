@@ -1,21 +1,10 @@
 import type { Metadata } from 'next'
-
+import { WatercolorGallery, WatercolorSketches } from '@/components/WatercolorListings'
 
 export const metadata: Metadata = {
   title: 'Watercolors',
   description: 'Studio watercolors and on-site watercolor sketches by Leon Loughridge. Available sketches from Colorado and New Mexico. Dry Creek Art Press, Denver.',
 }
-
-const gallery = [
-  'MtSoprisMorning', 'From Will Rodgers S.', 'Lupines', 'Frozen Butte',
-  'Snow Sqwl', 'October-Vail Valley', 'May-San Luis Lakes', 'March-HayBarn',
-]
-
-const forSale = [
-  { title: 'Setting Moon', price: 140 },
-  { title: 'Last Light Sketch', price: 180 },
-  { title: 'Lodge Pole Hillside', price: 120 },
-]
 
 export default function WatercolorsPage() {
   return (
@@ -25,19 +14,7 @@ export default function WatercolorsPage() {
 
         {/* Gallery */}
         <h2 style={{ fontFamily: 'var(--font-avenir), serif', color: 'var(--accent)', fontSize: '1.4rem', marginBottom: '1rem' }}>Watercolors Gallery</h2>
-        <div className="art-grid">
-          {gallery.map(t => (
-            <div key={t} className="art-card">
-              <div style={{ height: '160px', backgroundColor: 'var(--card-bg)', borderRadius: '2px' }} />
-              <h4>{t}</h4>
-            </div>
-          ))}
-        </div>
-        <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-          <button style={{ padding: '0.5rem 2rem', border: '1px solid var(--border)', backgroundColor: 'var(--white)', fontSize: '0.8rem', cursor: 'pointer', color: 'var(--accent)' }}>
-            Show More Images
-          </button>
-        </div>
+        <WatercolorGallery standalone />
 
         <hr className="dc-rule" />
 
@@ -46,16 +23,7 @@ export default function WatercolorsPage() {
         <p style={{ fontSize: '0.85rem', fontStyle: 'italic', marginBottom: '1.5rem', color: '#777' }}>
           On-site watercolors from adventures around Colorado and New Mexico. Most are loose sheets without frame or matting.
         </p>
-        <div className="art-grid">
-          {forSale.map(p => (
-            <div key={p.title} className="art-card">
-              <div style={{ height: '180px', backgroundColor: 'var(--card-bg)', borderRadius: '2px' }} />
-              <h4>{p.title}</h4>
-              <p className="price">${p.price}</p>
-              <button className="buy-btn">Add to Cart</button>
-            </div>
-          ))}
-        </div>
+        <WatercolorSketches group="Watercolor Sketches" />
       </div>
     </>
   )

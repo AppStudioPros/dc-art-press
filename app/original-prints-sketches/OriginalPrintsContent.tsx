@@ -1,10 +1,13 @@
 'use client'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
+import ItemPreview from '@/components/ItemPreview'
 import VintageWoodblocks from '@/components/VintageWoodblocks'
 import PageHero from '@/components/PageHero'
+import PrintListings from '@/components/PrintListings'
+import { WatercolorGallery, WatercolorSketches } from '@/components/WatercolorListings'
 
 const tabs = ['Woodblocks', 'Vintage Woodblocks', 'Serigraphs', 'Etchings', 'Watercolors'] as const
 
@@ -12,109 +15,15 @@ function tabSlug(tab: typeof tabs[number]) {
   return tab.toLowerCase().replace(' ', '-')
 }
 
-/* ── data ── */
-const serigraphs = [
-  { title: 'Pueblo Arroyo', dims: '14 x 11', price: 525, status: 'Available', img: '/images/serigraphs/pueblo-arroyo.jpg' },
-  { title: 'Summer Garden', dims: '14 x 11', price: null, status: 'Out of Stock', img: '/images/serigraphs/summer-garden.jpg' },
-  { title: 'Summer Splendor', dims: '14 x 11', price: null, status: 'Out of Stock', img: '/images/serigraphs/summer-splendor.jpg' },
-  { title: 'Summer Sparkle', dims: '14 x 11', price: null, status: 'Out of Stock', img: '/images/serigraphs/summer-sparkle.jpg' },
-  { title: 'Snow Tracks Demo Booklet', dims: '', price: 45, status: 'Available', img: '/images/serigraphs/snow-tracks-booklet.jpg' },
-  { title: 'Pecos Sunrise', dims: '14 x 11', price: null, status: 'Out of Stock', img: '/images/serigraphs/pecos-sunrise.jpg' },
-]
-const etchings = [
-  { title: 'The Bear', dims: '8 x 6', price: 45, status: 'Available', img: '/images/etchings/the-bear.jpg' },
-  { title: 'Covered Bridge Beaver Creek', dims: '9 x 6', price: 75, status: 'Available', img: '/images/etchings/covered-bridge.jpg' },
-  { title: 'Main Street', dims: '12 x 9', price: null, status: 'Out of Stock', img: '/images/etchings/main-street.jpg' },
-  { title: 'Mellow Yellow', dims: '6 x 9', price: 75, status: 'Available', img: '/images/etchings/mellow-yellow.jpg' },
-  { title: 'Main Street Pair', dims: '9 x 12', price: null, status: 'Out of Stock', img: '/images/etchings/main-street-pair.jpg' },
-  { title: 'Dragonfly', dims: '4 x 6', price: 30, status: 'Available', img: '/images/etchings/dragonfly.jpg' },
-]
-const watercolorsGallery = [
-  { title: 'Mt. Sopris Morning', src: '/images/watercolors/watercolor-mt-sopris-morning.png' },
-  { title: 'From Will Rogers Shrine', src: '/images/watercolors/watercolor-will-rogers-shrine.png' },
-  { title: 'Lupines', src: '/images/watercolors/watercolor-lupines.png' },
-  { title: 'Frozen Butte', src: '/images/watercolors/watercolor-frozen-butte.png' },
-  { title: 'Snow Squall', src: '/images/watercolors/watercolor-snow-squall.png' },
-  { title: 'October — Vail Valley', src: '/images/watercolors/watercolor-october-vail-valley.png' },
-  { title: 'May — San Luis Lakes', src: '/images/watercolors/watercolor-san-luis-lakes.png' },
-  { title: 'Summer Cabin', src: '/images/watercolors/watercolor-summer-cabin.png' },
-  { title: 'Watercolor Study 1', src: '/images/watercolors/wc-gallery-1.jpg' },
-  { title: 'Watercolor Study 2', src: '/images/watercolors/wc-gallery-2.jpg' },
-  { title: 'Watercolor Study 3', src: '/images/watercolors/wc-gallery-3.jpg' },
-  { title: 'Watercolor Study 4', src: '/images/watercolors/wc-gallery-4.jpg' },
-  { title: 'Watercolor Study 5', src: '/images/watercolors/wc-gallery-5.jpg' },
-  { title: 'Watercolor Study 6', src: '/images/watercolors/wc-gallery-6.jpg' },
-  { title: 'Watercolor Study 7', src: '/images/watercolors/wc-gallery-7.jpg' },
-  { title: 'Watercolor Study 8', src: '/images/watercolors/wc-gallery-8.jpg' },
-  { title: 'Watercolor Study 9', src: '/images/watercolors/wc-gallery-9.jpg' },
-  { title: 'Watercolor Study 10', src: '/images/watercolors/wc-gallery-10.jpg' },
-  { title: 'Watercolor Study 11', src: '/images/watercolors/wc-gallery-11.jpg' },
-  { title: 'Watercolor Study 12', src: '/images/watercolors/wc-gallery-12.jpg' },
-  { title: 'Watercolor Study 13', src: '/images/watercolors/wc-gallery-13.jpg' },
-  { title: 'Watercolor Study 14', src: '/images/watercolors/wc-gallery-14.jpg' },
-  { title: 'Watercolor Study 15', src: '/images/watercolors/wc-gallery-15.jpg' },
-  { title: 'Watercolor Study 16', src: '/images/watercolors/wc-gallery-16.jpg' },
-  { title: 'Watercolor Study 17', src: '/images/watercolors/wc-gallery-17.jpg' },
-  { title: 'Watercolor Study 18', src: '/images/watercolors/wc-gallery-18.jpg' },
-  { title: 'Watercolor Study 19', src: '/images/watercolors/wc-gallery-19.jpg' },
-  { title: 'Watercolor Study 20', src: '/images/watercolors/wc-gallery-20.png' },
-]
-const GALLERY_PAGE = 8
-const watercolorsForSale = [
-  { title: 'Setting Moon', price: 140, img: '/images/watercolors/setting-moon.jpg' },
-  { title: 'Last Light Sketch', price: 180, img: '/images/watercolors/last-light-sketch.jpg' },
-  { title: 'Lodge Pole Hillside', price: 120, img: '/images/watercolors/lodge-pole-hillside.jpg' },
-]
-function ArtCard({ title, dims, edition, price, status, img }: { title: string; dims?: string; edition?: string; price: number | null; status: string; img?: string }) {
-  return (
-    <div className="art-card">
-      {img
-        ? <Image src={img} alt={`${title} — print by Leon Loughridge`} width={300} height={220} style={{ width: '100%', height: 'auto', display: 'block' }} />
-        : <div style={{ height: '180px', backgroundColor: 'var(--card-bg)', borderRadius: '2px' }} />}
-      <h4>{title}</h4>
-      {(dims || edition) && <p className="dims">{dims}{edition ? ` | ${edition}` : ''}</p>}
-      {status === 'Available' && price
-        ? <><p className="price">${price}</p><button className="buy-btn">Add to Cart</button></>
-        : <p className="sold-out">{status}</p>}
-    </div>
-  )
-}
-
 function WatercolorsTab() {
-  const [shown, setShown] = useState(GALLERY_PAGE)
-  const visible = watercolorsGallery.slice(0, shown)
-  const hasMore = shown < watercolorsGallery.length
   return (
     <div>
       <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1.3rem', marginBottom: '1rem' }}>Watercolors Gallery</h3>
-      <div className="art-grid">
-        {visible.map(item => (
-          <div key={item.src} className="art-card">
-            <Image src={item.src} alt={`${item.title} — watercolor by Leon Loughridge`} width={300} height={220} style={{ width: '100%', height: '180px', objectFit: 'contain', background: '#F0EEE2', display: 'block' }} />
-            <h4>{item.title}</h4>
-          </div>
-        ))}
-      </div>
-      {hasMore && (
-        <div style={{ textAlign: 'center', margin: '1.5rem 0' }}>
-          <button onClick={() => setShown(s => s + GALLERY_PAGE)} style={{ padding: '0.5rem 2rem', border: '1px solid var(--border)', backgroundColor: 'var(--white)', fontSize: '0.8rem', cursor: 'pointer', color: 'var(--accent)' }}>
-            Show More Images ({watercolorsGallery.length - shown} remaining)
-          </button>
-        </div>
-      )}
+      <WatercolorGallery />
       <hr className="dc-rule" />
       <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1.3rem', margin: '2rem 0 0.5rem' }}>Watercolor Sketches For Sale</h3>
       <p style={{ fontSize: '0.82rem', fontStyle: 'italic', marginBottom: '1.5rem', color: '#777' }}>On-site watercolors from adventures around Colorado and New Mexico. Most are loose sheets without frame or matting.</p>
-      <div className="art-grid">
-        {watercolorsForSale.map(p => (
-          <div key={p.title} className="art-card">
-            <Image src={p.img} alt={`${p.title} — watercolor for sale by Leon Loughridge`} width={300} height={220} style={{ width: '100%', height: '180px', objectFit: 'contain', background: '#F0EEE2', display: 'block' }} />
-            <h4>{p.title}</h4>
-            <p className="price">${p.price}</p>
-            <button className="buy-btn">Add to Cart</button>
-          </div>
-        ))}
-      </div>
+      <WatercolorSketches group="Watercolor Sketches For Sale" />
     </div>
   )
 }
@@ -149,13 +58,15 @@ export default function OriginalPrintsContent({ woodblocks }: { woodblocks: Reac
             </p>
             <Link href="/process" style={{ marginTop: '1rem', textDecoration: 'underline' }}>See Leon’s printmaking process</Link>
           </div>
-          <Image
-            src="/images/process/carving-passing-through.jpg"
-            alt="Leon Loughridge carving a woodblock at Dry Creek Art Press"
-            width={540}
-            height={400}
-            style={{ width: '100%', height: 'auto', display: 'block' }}
-          />
+          <ItemPreview group="Original Prints & Sketches" title="Carving a woodblock" src="/images/process/carving-passing-through.jpg" alt="Leon Loughridge carving a woodblock at Dry Creek Art Press">
+            <Image
+              src="/images/process/carving-passing-through.jpg"
+              alt="Leon Loughridge carving a woodblock at Dry Creek Art Press"
+              width={540}
+              height={400}
+              style={{ width: '100%', height: 'auto', display: 'block' }}
+            />
+          </ItemPreview>
         </div>
       </div>
 
@@ -204,7 +115,7 @@ export default function OriginalPrintsContent({ woodblocks }: { woodblocks: Reac
               </p>
               <p style={{ fontSize: '0.82rem', fontStyle: 'italic', color: '#888', marginBottom: '2rem' }}>Note: Some prints are gallery sales only and may not be available through this site.</p>
               <hr className="dc-rule" />
-              <div className="art-grid">{serigraphs.map(p => <ArtCard key={p.title} title={p.title} dims={p.dims} price={p.price} status={p.status} img={p.img} />)}</div>
+              <PrintListings category="Serigraphs" />
             </div>
           )}
 
@@ -220,11 +131,13 @@ export default function OriginalPrintsContent({ woodblocks }: { woodblocks: Reac
                     Intaglio printing is one of the oldest printmaking techniques, dating back to the 15th century.
                   </p>
                 </div>
-                <Image src="/images/process/72263d_136cd6a7.jpg" alt="Printmaking process at Dry Creek Art Press" width={540} height={200} style={{ width: '100%', height: '200px', objectFit: 'cover', display: 'block' }} />
+                <ItemPreview group="Printmaking process" title="Printmaking at Dry Creek Art Press" src="/images/process/72263d_136cd6a7.jpg">
+                  <Image src="/images/process/72263d_136cd6a7.jpg" alt="Printmaking process at Dry Creek Art Press" width={540} height={200} style={{ width: '100%', height: '200px', objectFit: 'cover', display: 'block' }} />
+                </ItemPreview>
               </div>
               <hr className="dc-rule" />
               <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1.3rem', margin: '1.5rem 0 1rem' }}>Available Etchings</h3>
-              <div className="art-grid">{etchings.map(p => <ArtCard key={p.title} title={p.title} dims={p.dims} price={p.price} status={p.status} img={p.img} />)}</div>
+              <PrintListings category="Available Etchings" />
             </div>
           )}
 

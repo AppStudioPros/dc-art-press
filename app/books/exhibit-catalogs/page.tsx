@@ -1,16 +1,11 @@
 import type { Metadata } from 'next'
-
+import BookPreview from '../BookPreview'
+import { catalogs } from '../publications'
 
 export const metadata: Metadata = {
   title: 'Exhibit Catalogs',
   description: 'Open edition exhibit catalogs available from Dry Creek Art Press DCAP Bookstore.',
 }
-
-const catalogs = [
-  { title: 'Gorge Songs — Woodblock Catalog', price: 6 },
-  { title: 'A Century of Printmaking in Colorado', price: 15 },
-  { title: 'Carved, Inked and Pressed', price: 60 },
-]
 
 export default function ExhibitCatalogsPage() {
   return (
@@ -19,10 +14,11 @@ export default function ExhibitCatalogsPage() {
         <h1 style={{ fontFamily: 'var(--font-rye), serif', fontSize: '2rem', color: 'var(--body-text)', marginBottom: '1rem' }}>Exhibit Catalogs</h1>
         <h2 style={{ fontFamily: 'var(--font-playfair), serif', color: 'var(--gold)', fontSize: '1.3rem', marginBottom: '1.5rem' }}>Open Edition Books</h2>
         <div className="art-grid">
-          {catalogs.map(c => (
+          {catalogs.map((c, i) => (
             <div key={c.title} className="art-card">
-              <div style={{ height: '180px', backgroundColor: 'var(--card-bg)', borderRadius: '2px' }} />
-              <h4>{c.title}</h4>
+              <h4>
+                <BookPreview group="Exhibit Catalogs" title={c.title} src={c.img} alt={c.alt} height={180} eager={i === 0} details={`$${c.price.toFixed(2)}`} />
+              </h4>
               <p className="price">${c.price.toFixed(2)}</p>
               <button className="buy-btn">Add to Cart</button>
             </div>

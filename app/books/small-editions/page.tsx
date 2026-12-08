@@ -1,18 +1,11 @@
 import type { Metadata } from 'next'
-
+import BookPreview from '../BookPreview'
+import { smallEditions } from '../publications'
 
 export const metadata: Metadata = {
   title: 'Small Edition Books',
   description: 'Small edition and studio books available from Dry Creek Art Press. Titles by Leon Loughridge and others.',
 }
-
-const books = [
-  { title: 'Denver In Isolation', author: 'Perry Loughridge', price: 16, available: true },
-  { title: 'El Rialto', author: 'John Macker', price: 45, available: true },
-  { title: 'Three Block Reduction Prints', author: 'Leon Loughridge', price: 325, available: true },
-  { title: 'Memories of the Diamond A', author: 'Leon Loughridge', price: 160, available: true },
-  { title: 'Traveling With Watercolors', author: 'Leon Loughridge', price: 175, available: true },
-]
 
 export default function SmallEditionsPage() {
   return (
@@ -24,10 +17,14 @@ export default function SmallEditionsPage() {
         </p>
         <hr className="dc-rule" />
         <div className="art-grid">
-          {books.map(b => (
+          {smallEditions.map((b, i) => (
             <div key={b.title} className="art-card">
-              <div style={{ height: '160px', backgroundColor: 'var(--card-bg)', borderRadius: '2px' }} />
-              <h4>{b.title}</h4>
+              <h4>
+                <BookPreview
+                  group="Small Editions" title={b.title} src={b.img} alt={b.alt} height={160} eager={i === 0}
+                  details={`${b.author} · $${b.price.toFixed(2)}`}
+                />
+              </h4>
               <p className="dims">{b.author}</p>
               <p className="price">${b.price}</p>
               <button className="buy-btn">Add to Cart</button>

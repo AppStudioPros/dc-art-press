@@ -15,7 +15,6 @@ const nextConfig: NextConfig = {
       // Old Wix slugs → new clean slugs
       { source: '/gallery-page',          destination: '/about', permanent: true },
       { source: '/s-projects-side-by-side', destination: '/about/special-projects', permanent: true },
-      { source: '/publicity',             destination: '/publicity', permanent: false }, // same, keep
       { source: '/abitmore',              destination: '/a-bit-more', permanent: true },
       { source: '/editioned-books',       destination: '/books/editioned', permanent: true },
       { source: '/smalleditionbooks',     destination: '/books/small-editions', permanent: true },

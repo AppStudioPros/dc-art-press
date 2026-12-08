@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-
+import ItemPreview from '@/components/ItemPreview'
 
 export const metadata: Metadata = {
   title: 'Exhibiting Galleries',
@@ -26,7 +26,11 @@ export default function GalleriesPage() {
           {galleries.map(g => (
             <div key={g.name} style={{ border: '1px solid var(--border)', padding: '1.5rem', backgroundColor: 'var(--white)' }}>
               <div style={{ height: '130px', backgroundColor: 'var(--card-bg)', borderRadius: '2px', marginBottom: '1rem' }} />
-              <h3 style={{ fontFamily: 'var(--font-avenir), serif', color: 'var(--body-text)', fontSize: '1.05rem', marginBottom: '0.5rem' }}>{g.name}</h3>
+              <h3 style={{ fontFamily: 'var(--font-avenir), serif', color: 'var(--body-text)', fontSize: '1.05rem', marginBottom: '0.5rem' }}>
+                <ItemPreview group="Exhibiting Galleries" title={g.name} details={`${g.address} · ${g.city}`} description={g.note ?? undefined} style={{ textDecoration: 'underline' }}>
+                  {g.name}
+                </ItemPreview>
+              </h3>
               <p style={{ fontSize: '0.82rem', lineHeight: 1.7, color: '#555' }}>
                 {g.address}<br />{g.city}
               </p>

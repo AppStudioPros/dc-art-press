@@ -1,19 +1,12 @@
 import type { Metadata } from 'next'
-
+import Image from 'next/image'
+import ItemPreview from '@/components/ItemPreview'
+import PrintListings from '@/components/PrintListings'
 
 export const metadata: Metadata = {
   title: 'Etchings',
   description: 'Intaglio prints using various techniques by Leon Loughridge. Available etchings from Dry Creek Art Press, Denver Colorado.',
 }
-
-const prints = [
-  { title: 'The Bear', dims: '8 x 6', price: 45, status: 'Available' },
-  { title: 'Covered Bridge Beaver Creek', dims: '9 x 6', price: 75, status: 'Available' },
-  { title: 'Main Street', dims: '12 x 9', price: null, status: 'Out of Stock' },
-  { title: 'Mellow Yellow', dims: '6 x 9', price: 75, status: 'Available' },
-  { title: 'Main Street Pair', dims: '9 x 12', price: null, status: 'Out of Stock' },
-  { title: 'Dragonfly', dims: '4 x 6', price: 30, status: 'Available' },
-]
 
 export default function EtchingsPage() {
   return (
@@ -29,22 +22,13 @@ export default function EtchingsPage() {
               Intaglio printing is one of the oldest printmaking techniques, dating back to the 15th century.
             </p>
           </div>
-
+          <ItemPreview group="Printmaking process" title="Printmaking at Dry Creek Art Press" src="/images/process/72263d_136cd6a7.jpg">
+            <Image src="/images/process/72263d_136cd6a7.jpg" alt="Printmaking process at Dry Creek Art Press" width={540} height={200} style={{ width: '100%', height: '200px', objectFit: 'cover', display: 'block' }} />
+          </ItemPreview>
         </div>
         <hr className="dc-rule" />
         <h2 style={{ fontFamily: 'var(--font-avenir), serif', color: 'var(--accent)', fontSize: '1.4rem', margin: '1.5rem 0 1rem' }}>Available Etchings</h2>
-        <div className="art-grid">
-          {prints.map(p => (
-            <div key={p.title} className="art-card">
-              <div style={{ height: '180px', backgroundColor: 'var(--card-bg)', borderRadius: '2px' }} />
-              <h4>{p.title}</h4>
-              <p className="dims">{p.dims}</p>
-              {p.status === 'Available' && p.price
-                ? <><p className="price">${p.price}</p><button className="buy-btn">Add to Cart</button></>
-                : <p className="sold-out">{p.status}</p>}
-            </div>
-          ))}
-        </div>
+        <PrintListings category="Available Etchings" />
       </div>
     </>
   )
