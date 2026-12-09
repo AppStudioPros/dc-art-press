@@ -1,19 +1,10 @@
 import type { Metadata } from 'next'
-
+import PrintListings from '@/components/PrintListings'
 
 export const metadata: Metadata = {
   title: 'Serigraphs',
   description: 'Hand printed serigraphs in small editions by Leon Loughridge. Printed at ArtGymDenver. Available from Dry Creek Art Press.',
 }
-
-const prints = [
-  { title: 'Pueblo Arroyo', dims: '14 x 11', price: 525, status: 'Available' },
-  { title: 'Summer Garden', dims: '14 x 11', price: null, status: 'Out of Stock' },
-  { title: 'Summer Splendor', dims: '14 x 11', price: null, status: 'Out of Stock' },
-  { title: 'Summer Sparkle', dims: '14 x 11', price: null, status: 'Out of Stock' },
-  { title: 'Snow Tracks Demo Booklet', dims: '', price: 45, status: 'Available' },
-  { title: 'Pecos Sunrise', dims: '14 x 11', price: null, status: 'Out of Stock' },
-]
 
 export default function SerigraphsPage() {
   return (
@@ -23,22 +14,8 @@ export default function SerigraphsPage() {
         <p style={{ maxWidth: '680px', marginBottom: '0.5rem', fontSize: '0.9rem' }}>
           I create serigraphs from ink-drawn transparencies that I transfer to screens. Each color in the design gets its own transparency and screen. I pull all the prints by hand in small editions.
         </p>
-        <p style={{ fontSize: '0.85rem', fontStyle: 'italic', color: '#888', marginBottom: '2rem' }}>
-          Note: Some prints are gallery sales only and may not be available through this site.
-        </p>
         <hr className="dc-rule" />
-        <div className="art-grid">
-          {prints.map(p => (
-            <div key={p.title} className="art-card">
-              <div style={{ height: '180px', backgroundColor: 'var(--card-bg)', borderRadius: '2px' }} />
-              <h4>{p.title}</h4>
-              {p.dims && <p className="dims">{p.dims}</p>}
-              {p.status === 'Available' && p.price
-                ? <><p className="price">${p.price}</p><button className="buy-btn">Add to Cart</button></>
-                : <p className="sold-out">{p.status}</p>}
-            </div>
-          ))}
-        </div>
+        <PrintListings category="Serigraphs" />
       </div>
     </>
   )

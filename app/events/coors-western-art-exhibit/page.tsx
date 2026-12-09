@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import ItemPreview from '@/components/ItemPreview'
 import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 }
 
 const coorsArtwork = [
-  { title: 'Gorge Nocturne', src: '/images/exhibits/gorge-nocturne.webp' },
+  { title: 'Gorge Nightfall', src: '/images/exhibits/gorge-nocturne.webp' },
   { title: 'Mule Deer', src: '/images/exhibits/mule-deer.webp' },
   { title: 'Steeple Repair', src: '/images/exhibits/steeple-repair.webp' },
   { title: 'Ranchos Sunset', src: '/images/exhibits/ranchos-sunset.webp' },
@@ -31,9 +32,9 @@ export default function CoorsExhibitPage() {
         <div className="coors-exhibit-grid">
           {coorsArtwork.map(({ title, src }) => (
             <figure key={src}>
-              <div className="coors-exhibit-image">
+              <ItemPreview group="Coors Western Art Exhibit" title={title} src={src} alt={`${title} by Leon Loughridge`} className="coors-exhibit-image">
                 <Image src={src} alt={`${title} by Leon Loughridge`} fill sizes="(max-width: 600px) 45vw, (max-width: 1080px) 23vw, 235px" />
-              </div>
+              </ItemPreview>
               <figcaption>{title}</figcaption>
             </figure>
           ))}

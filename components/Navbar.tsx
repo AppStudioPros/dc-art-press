@@ -7,9 +7,9 @@ import { ChevronDown, Menu, X, ShoppingCart } from 'lucide-react'
 
 const booksLinks = [
   { label: 'Editioned Books and More', href: '/books' },
-  { label: 'Editioned Books', href: '/books/editioned' },
-  { label: 'Small Edition Books', href: '/books/small-editions' },
-  { label: 'Exhibit Catalogs', href: '/books/exhibit-catalogs' },
+  { label: 'Editioned Books', href: '/books#browse-books' },
+  { label: 'Small Edition Books', href: '/books?tab=small-editions#browse-books' },
+  { label: 'Exhibit Catalogs', href: '/books?tab=exhibit-catalogs#browse-books' },
 ]
 
 const aboutLinks = [

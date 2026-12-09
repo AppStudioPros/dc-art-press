@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import FadeUp from '@/components/FadeUp'
+import ItemPreview from '@/components/ItemPreview'
 import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
@@ -14,19 +15,19 @@ const demos = [
   {
     title: 'Santo Rubio',
     subtitle: 'Two-color reduction print',
-    img: '/images/wbdemos/72263d_aa3e0c518322438c9a823af33ef50f65~mv2.jpg',
+    img: '/images/project-previews/demo-santo-rubio.webp',
     body: 'A two-color reduction print showing each color layer separately. The image is a woodblock illustration for the Royal Road book published in 2012.',
   },
   {
     title: 'Tewa Pot',
     subtitle: 'Four-color reduction print',
-    img: '/images/wbdemos/72263d_8e5b889593e04c7da25386b9646d58c1~mv2.jpg',
+    img: '/images/project-previews/demo-tewa-pot.webp',
     body: 'A reduction print showing a progression of each of the four color layers. The image is an illustration in the Royal Road book published in 2012.',
   },
   {
     title: 'Showers on the Gorge',
     subtitle: 'Ten-color, three-block reduction woodblock',
-    img: '/images/wbdemos/72263d_f6527a52e7fa41569da3fd209805029f~mv2.jpg',
+    img: '/images/project-previews/demo-showers-on-the-gorge.webp',
     body: 'The watercolor used to create a ten-color reduction woodblock using three blocks. Image measures 7 × 9" and was created during a multiple-day workshop as a demo for the class.',
   },
 ]
@@ -52,15 +53,24 @@ export default function WbDemosPage() {
             {demos.map((demo, i) => (
               <FadeUp key={demo.title} delay={i * 100}>
                 <div className="dc-grid-2" style={{ alignItems: 'start', gap: '3rem' }}>
-                  <div style={{ position: 'relative', aspectRatio: '4/3', overflow: 'hidden', borderRadius: '2px', backgroundColor: 'var(--card-bg)' }}>
+                  <ItemPreview
+                    group="Woodblock Process Demos"
+                    title={demo.title}
+                    src={demo.img}
+                    alt={`${demo.title} — woodblock process demo by Leon Loughridge`}
+                    details={demo.subtitle}
+                    description={demo.body}
+                    style={{ position: 'relative', aspectRatio: '4/3', overflow: 'hidden', borderRadius: '2px', backgroundColor: 'var(--card-bg)' }}
+                  >
                     <Image
                       src={demo.img}
                       alt={`${demo.title} — woodblock process demo by Leon Loughridge`}
                       fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       style={{ objectFit: 'contain' }}
                       className="artwork-img"
                     />
-                  </div>
+                  </ItemPreview>
                   <div style={{ paddingTop: '0.5rem' }}>
                     <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '0.4rem' }}>{demo.subtitle}</p>
                     <h2 style={{ fontFamily: 'var(--font-fredericka), serif', fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)', color: 'var(--body-text)', marginBottom: '1rem' }}>{demo.title}</h2>

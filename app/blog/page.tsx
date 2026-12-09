@@ -1,7 +1,8 @@
 'use client'
 import { useState } from 'react'
+import Link from 'next/link'
+import ItemPreview from '@/components/ItemPreview'
 import PageHero from '@/components/PageHero'
-import type { Metadata } from 'next'
 
 const posts = [
   {
@@ -75,19 +76,21 @@ export default function BlogPage() {
                     </span>
                     <p style={{ fontSize: '0.72rem', color: '#999', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{p.date}</p>
                   </div>
-                  <h2 style={{ fontFamily: 'var(--font-avenir), serif', fontSize: '1.05rem', color: 'var(--body-text)', marginBottom: '0.5rem' }}>{p.title}</h2>
+                  <h2 style={{ fontFamily: 'var(--font-avenir), serif', fontSize: '1.05rem', color: 'var(--body-text)', marginBottom: '0.5rem' }}>
+                    <ItemPreview group="Studio Blog" title={p.title} details={`${p.category} · ${p.date}`} description={p.excerpt} style={{ textDecoration: 'underline' }}>
+                      {p.title}
+                    </ItemPreview>
+                  </h2>
                   <p style={{ fontSize: '0.85rem', color: '#666', lineHeight: 1.6 }}>{p.excerpt}</p>
-                  <p style={{ marginTop: '0.75rem' }}>
-                    <span style={{ fontSize: '0.78rem', color: 'var(--accent)', textDecoration: 'underline', cursor: 'pointer' }}>Read more →</span>
-                  </p>
                 </div>
               </article>
             ))}
           </div>
         ) : (
           <div style={{ textAlign: 'center', padding: '4rem 0', color: '#999' }}>
-            <p style={{ fontFamily: 'var(--font-fredericka), serif', fontSize: '1.2rem', marginBottom: '0.5rem', color: 'var(--accent)' }}>No posts yet in this category.</p>
-            <p style={{ fontSize: '0.88rem' }}>Check back soon.</p>
+            {active === 'Publicity'
+              ? <Link href="/publicity" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>View press coverage</Link>
+              : <p>No posts in this category.</p>}
           </div>
         )}
 
