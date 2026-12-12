@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
       { sources: ['/copy-of-japanese-prints-1'], destination: '/a-bit-more?tab=collections&collection=a-japanese-sketchbook#browse-more' },
     ]
     return [
+      { source: '/blog/tags/editioned-books', destination: '/blog/categories/editioned-books', permanent: true },
       ...categories.flatMap(({ sources, destination }) => sources.map(source => ({
         source, destination, permanent: true,
       }))),
