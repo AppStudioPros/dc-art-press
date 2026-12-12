@@ -1,3 +1,4 @@
+import StoreCatalog from '@/components/StoreCatalog'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import ItemPreview from '@/components/ItemPreview'
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function EtchingsPage() {
   return (
-    <>
+    <StoreCatalog handles={['etchings']}>
       <div className="page-wrap" style={{ padding: '2rem' }}>
         <div className="dc-grid-2-sm" style={{ marginBottom: '2rem' }}>
           <div>
@@ -30,6 +31,6 @@ export default function EtchingsPage() {
         <h2 style={{ fontFamily: 'var(--font-avenir), serif', color: 'var(--accent)', fontSize: '1.4rem', margin: '1.5rem 0 1rem' }}>Available Etchings</h2>
         <PrintListings category="Available Etchings" />
       </div>
-    </>
+    </StoreCatalog>
   )
 }

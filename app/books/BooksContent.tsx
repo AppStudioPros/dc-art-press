@@ -4,17 +4,24 @@ import { useEffect, useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import CategoryTabs from '@/components/CategoryTabs'
 import CommissionProjects from '../commissions/CommissionProjects'
-import BookPreview from './BookPreview'
+import { inStockFirst } from '@/lib/store'
+import ProductGrid, { ProductCard, useListings } from '@/components/ProductGrid'
 import PortoIllustrations from './PortoIllustrations'
-import { catalogs, editionedBooks, smallEditions } from './publications'
+import { editionedBooks, smallEditions } from './publications'
 import { bookTabs } from './categories'
 import styles from './BooksContent.module.css'
 
-function inquiry(title: string) {
-  return `mailto:Leon@DCArtPress.com?subject=${encodeURIComponent(title)}`
+function editionInfo(title: string) {
+  return editionedBooks.find(item => item.title.toLowerCase() === title.toLowerCase())
 }
 
-function EditionedBooks({ linkToLiveStore }: { linkToLiveStore: boolean }) {
+function EditionedBooks() {
+  const listings = useListings('editioned-books')
+  const products = listings && inStockFirst(listings.map(product => {
+    const book = editionInfo(product.title)
+    if (!product.variants.length && book?.status === 'Sold Out') return { ...product, soldOut: true }
+    return product
+  }))
   const showingPorto = useSearchParams().get('book') === 'esbocos-do-porto'
 
   const bookNavigation = useRef<HTMLButtonElement>(null)
@@ -46,69 +53,51 @@ function EditionedBooks({ linkToLiveStore }: { linkToLiveStore: boolean }) {
   return (
     <>
       <p className={styles.intro}>I print and bind these numbered editions in my studio. Each book begins with watercolor sketches, which I use to design the woodblocks or serigraphs that accompany the text.</p>
-      <div className="art-grid">
-        {editionedBooks.map((book, index) => (
-          <div key={book.title} className="art-card" style={{ opacity: book.status === 'Sold Out' ? 0.6 : 1 }}>
-            <h4 className={styles.editionTitle}>
-              <BookPreview group="Editioned Books" title={book.title} src={book.img} alt={book.alt}
-                height={180} eager={index === 0} details={[book.format, book.year, book.price != null ? `$${book.price.toLocaleString('en-US')}` : undefined, book.status, book.notes].filter(Boolean).join(' · ')} description={book.description} />
-            </h4>
-            {(book.year || book.format) && <p className="dims">{[book.format, book.year].filter(Boolean).join(' · ')}</p>}
-            {book.price != null && <p className="price">${book.price.toLocaleString('en-US')}</p>}
-            <p className={book.status === 'Sold Out' ? 'sold-out' : 'price'}>{book.status === 'Available' ? book.notes ?? book.status : book.status}</p>
-            <div className={styles.actions}>
-              {book.title === 'Esbocos do Porto' && <button ref={bookNavigation} type="button" onClick={() => selectPorto(true)}>Explore the illustrations</button>}
-              {book.promoUrl && <a href={book.promoUrl}>View promo sheet (PDF)</a>}
-              {linkToLiveStore && book.bookstoreUrl && <a href={book.bookstoreUrl}>{book.bookstoreLabel ?? 'View in bookstore'}</a>}
-              {book.status !== 'Sold Out' && <a href={inquiry(book.title)}>Inquire</a>}
-            </div>
-          </div>
-        ))}
-      </div>
+      <ProductGrid products={products} group="Editioned Books">
+        {product => {
+          const book = editionInfo(product.title)
+          const details = [book?.format, book?.year].filter(Boolean).join(' · ')
+          return (
+            <ProductCard key={product.handle} product={product}
+              group="Editioned Books" details={details} compact>
+              <div className={styles.actions}>
+                {product.handle === 'esbocos-do-porto' && <button ref={bookNavigation} type="button" onClick={() => selectPorto(true)}>Explore the illustrations</button>}
+                {book?.promoUrl && <a href={book.promoUrl}>View promo sheet (PDF)</a>}
+              </div>
+            </ProductCard>
+          )
+        }}
+      </ProductGrid>
     </>
   )
 }
 
-function PricedBooks({ small, linkToLiveStore }: { small: boolean; linkToLiveStore: boolean }) {
+function PricedBooks({ small }: { small: boolean }) {
   const group = small ? 'Small Editions' : 'Exhibit Catalogs'
-  const items = small ? smallEditions : catalogs
+  const products = useListings(...(small ? ['small-edition-books'] : ['exhibit-catalogs', 'open-edition-books']))
   return (
     <>
       <p className={styles.intro}>{small
         ? 'Small editions from the studio, made with a mix of hand and digital printing.'
         : 'Open edition books and catalogs from exhibitions and woodblock series.'}</p>
-      <div className="art-grid">
-        {items.map((book, index) => {
-          const author = 'author' in book ? book.author : undefined
-          const price = book.price == null ? undefined : `$${book.price.toFixed(2)}`
-          const bookstore = linkToLiveStore && book.status !== 'Confirm availability' ? book.bookstoreUrl ?? book.detailsUrl : undefined
-          return (
-            <div key={book.title} className="art-card">
-              <h4>
-                <BookPreview group={group} title={book.title} src={book.img} alt={book.alt} height={small ? 160 : 180}
-                  eager={index === 0} description={book.description} details={[author, price, book.status === 'Out of stock' ? book.status : undefined].filter(Boolean).join(' · ')} />
-              </h4>
-              {author && <p className="dims">{author}</p>}
-              {price && <p className="price">{price}</p>}
-              {book.status === 'Out of stock'
-                ? <p className="sold-out">Out of stock</p>
-                : <a className={styles.bookLink} href={bookstore ?? inquiry(book.title)}>{bookstore ? 'View in bookstore' : 'Ask about this edition'}</a>}
-            </div>
-          )
-        })}
-      </div>
+      <ProductGrid products={products} group={group}>
+        {product => {
+          const book = small && smallEditions.find(item => item.title.toLowerCase() === product.title.toLowerCase())
+          return <ProductCard key={product.handle} product={product} group={group} details={book ? book.author : undefined} compact />
+        }}
+      </ProductGrid>
     </>
   )
 }
 
-export default function BooksContent({ linkToLiveStore }: { linkToLiveStore: boolean }) {
+export default function BooksContent() {
   return (
     <CategoryTabs tabs={bookTabs} label="Book categories" id="browse-books" panelId="book-panel">
       {active => {
         switch (active) {
-          case 'Editioned Books': return <EditionedBooks linkToLiveStore={linkToLiveStore} />
-          case 'Small Editions': return <PricedBooks small linkToLiveStore={linkToLiveStore} />
-          case 'Exhibit Catalogs': return <PricedBooks small={false} linkToLiveStore={linkToLiveStore} />
+          case 'Editioned Books': return <EditionedBooks />
+          case 'Small Editions': return <PricedBooks small />
+          case 'Exhibit Catalogs': return <PricedBooks small={false} />
           case 'Commissions': return <CommissionProjects />
         }
       }}

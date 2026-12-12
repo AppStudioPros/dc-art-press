@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { connection } from 'next/server'
+import StoreCatalog from '@/components/StoreCatalog'
 import PageHero from '@/components/PageHero'
 import BooksContent from './BooksContent'
 import { bookCategories } from './categories'
@@ -17,13 +17,15 @@ export async function generateMetadata({ searchParams }: PageProps<'/books'>): P
   }
 }
 
-export default async function BooksPage() {
-  await connection()
+export default function BooksPage() {
   return (
     <>
       <PageHero title="Books &amp; Publications" subtitle="Hand-printed editions, small studio books, exhibit catalogs, and commission booklets." />
       <div className="page-wrap" style={{ padding: '3rem 2rem' }}>
-        <BooksContent linkToLiveStore={process.env.VERCEL_ENV === 'preview'} />
+        <StoreCatalog handles={['editioned-books', 'small-edition-books', 'exhibit-catalogs', 'open-edition-books',
+          'commissions', 'eagle-rock-ranch-watercolor-sketches', 'benson-hotel-paintings']}>
+          <BooksContent />
+        </StoreCatalog>
       </div>
     </>
   )

@@ -1,3 +1,4 @@
+import StoreCatalog from '@/components/StoreCatalog'
 import type { Metadata } from 'next'
 import PrintListings from '@/components/PrintListings'
 
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function SerigraphsPage() {
   return (
-    <>
+    <StoreCatalog handles={['serigraphs']}>
       <div className="page-wrap" style={{ padding: '2rem' }}>
         <h1 style={{ fontFamily: 'var(--font-fredericka), serif', fontSize: '2rem', color: 'var(--body-text)', marginBottom: '0.75rem' }}>Serigraphs</h1>
         <p style={{ maxWidth: '680px', marginBottom: '0.5rem', fontSize: '0.9rem' }}>
@@ -17,6 +18,6 @@ export default function SerigraphsPage() {
         <hr className="dc-rule" />
         <PrintListings category="Serigraphs" />
       </div>
-    </>
+    </StoreCatalog>
   )
 }

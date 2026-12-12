@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { connection } from 'next/server'
+import StoreCatalog from '@/components/StoreCatalog'
 import DevotionFolio from './DevotionFolio'
 import styles from './DevotionFolio.module.css'
 
@@ -9,8 +9,7 @@ export const metadata: Metadata = {
   description: 'Explore Leon Loughridge’s seven-print folio of the San Francisco de Asís Mission in Ranchos de Taos, along with watercolor studies and photographs of the hand-printing process.',
 }
 
-export default async function InTheWorksPage() {
-  await connection()
+export default function InTheWorksPage() {
   return (
     <article aria-labelledby="devotion-title" className={`page-wrap ${styles.project}`}>
       <header>
@@ -40,7 +39,11 @@ export default async function InTheWorksPage() {
           </div>
         </dl>
       </header>
-      <DevotionFolio />
+      <StoreCatalog handles={[
+        'a-tradition-of-devotion-folio-prints', 'a-tradition-of-devotion-watercolors', 'a-tradition-of-devotion-large-woodblocks',
+      ]}>
+        <DevotionFolio />
+      </StoreCatalog>
     </article>
   )
 }

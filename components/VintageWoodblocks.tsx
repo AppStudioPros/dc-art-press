@@ -2,6 +2,7 @@
 
 import { useSearchParams } from 'next/navigation'
 import { japaneseWorks, sterlingWorks } from '@/lib/vintage-woodblocks'
+import ProductGrid, { useListings } from './ProductGrid'
 import WoodblockPrintGrid from './WoodblockPrintGrid'
 import galleryStyles from './WoodblockCollection.module.css'
 import styles from './VintageWoodblocks.module.css'
@@ -24,6 +25,11 @@ const collections = [
 export default function VintageWoodblocks() {
   const selected = useSearchParams().get('collection')
   const collection = collections.find(item => item.id === selected) ?? collections[0]
+
+  const products = useListings(collection.id === 'sterling' ? 'the-sterling-project' : 'japanese-woodblocks')
+  const ordered = products?.slice().sort((a, b) =>
+    Number(a.handle === 'the-sterling-project-project-folder') - Number(b.handle === 'the-sterling-project-project-folder')
+  )
 
   function selectCollection(id: typeof collections[number]['id']) {
     const url = new URL(window.location.href)
@@ -56,12 +62,8 @@ export default function VintageWoodblocks() {
 
       <section id="vintage-listings" aria-label={collection.title}>
         <p className={styles.description}>{collection.description}</p>
-        <WoodblockPrintGrid
-          key={collection.id}
-          prints={collection.works}
-          label={`${collection.title} slideshow`}
-          showNotes
-        />
+        <ProductGrid key={collection.id} group={collection.title} products={ordered ?? null}
+          fallback={<WoodblockPrintGrid prints={collection.works} label={collection.title} showNotes />} />
       </section>
     </section>
   )

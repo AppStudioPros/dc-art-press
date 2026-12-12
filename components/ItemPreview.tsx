@@ -3,6 +3,8 @@
 import Image from 'next/image'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { woodblockImageAtWidth } from '@/lib/woodblock-images'
+import { Purchase } from './Cart'
+import type { Product } from '@/lib/store'
 import styles from './ItemPreview.module.css'
 
 export type PreviewEntry = {
@@ -11,6 +13,8 @@ export type PreviewEntry = {
   alt?: string
   details?: string
   description?: string
+  product?: Product
+  selectedVariant?: string
 }
 
 type Props = PreviewEntry & {
@@ -99,6 +103,7 @@ export function ItemPreviewProvider({ children }: { children: ReactNode }) {
   }, [])
 
   function move(direction: number) {
+    dialog.current?.scrollTo({ top: 0 })
     setViewer(current => current && ({
       ...current,
       index: (current.index + direction + current.entries.length) % current.entries.length,
@@ -129,7 +134,7 @@ export function ItemPreviewProvider({ children }: { children: ReactNode }) {
           opener.current = null
         }}
         onKeyDown={event => {
-          if (!viewer || viewer.entries.length < 2) return
+          if (event.target instanceof HTMLSelectElement || !viewer || viewer.entries.length < 2) return
           if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
             event.preventDefault()
             move(event.key === 'ArrowLeft' ? -1 : 1)
@@ -147,6 +152,7 @@ export function ItemPreviewProvider({ children }: { children: ReactNode }) {
                 {entry.description && <span>{entry.description}</span>}
               </figcaption>
             </figure>
+            {entry.product && <Purchase key={entry.product.handle} product={entry.product} initialId={entry.selectedVariant} />}
             {viewer.entries.length > 1 && (
               <div className={styles.controls}>
                 <button type="button" onClick={() => move(-1)}>Previous</button>
@@ -161,13 +167,13 @@ export function ItemPreviewProvider({ children }: { children: ReactNode }) {
   )
 }
 
-export default function ItemPreview({ group, title, src, alt, details, description, items, children, className, style, 'aria-describedby': describedBy }: Props) {
+export default function ItemPreview({ group, title, src, alt, details, description, product, selectedVariant, items, children, className, style, 'aria-describedby': describedBy }: Props) {
   const preview = useContext(PreviewContext)
   if (!preview) throw new Error('ItemPreview requires ItemPreviewProvider')
 
   return (
     <button
-      ref={button => { if (button) preview.register(button, { title, src, alt, details, description }) }}
+      ref={button => { if (button) preview.register(button, { title, src, alt, details, description, product, selectedVariant }) }}
       type="button"
       data-preview-group={group}
       data-preview-kind={src ? 'image' : 'details'}

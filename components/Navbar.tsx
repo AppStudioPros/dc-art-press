@@ -3,50 +3,11 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from 'react'
-import { ChevronDown, Menu, X, ShoppingCart } from 'lucide-react'
-
-const booksLinks = [
-  { label: 'Editioned Books and More', href: '/books' },
-  { label: 'Editioned Books', href: '/books#browse-books' },
-  { label: 'Small Edition Books', href: '/books?tab=small-editions#browse-books' },
-  { label: 'Exhibit Catalogs', href: '/books?tab=exhibit-catalogs#browse-books' },
-]
-
-const aboutLinks = [
-  { label: 'Bio / Collections', href: '/about' },
-  { label: 'Exhibiting Galleries', href: '/galleries' },
-  { label: 'Special Projects', href: '/about/special-projects' },
-  { label: 'Commissions', href: '/commissions' },
-  { label: 'Publicity', href: '/publicity' },
-]
-
-function Dropdown({ links, open }: { links: { label: string; href: string }[]; open: boolean }) {
-  if (!open) return null
-  return (
-    <div
-      className="absolute top-full left-0 pt-1 z-50 min-w-[220px]"
-    >
-      <div style={{ backgroundColor: 'var(--white)', border: '1px solid var(--border)', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
-        {links.map(l => (
-          <Link
-            key={l.href}
-            href={l.href}
-            className="block px-5 py-2.5 text-sm hover:bg-[var(--card-bg)] transition-colors"
-            style={{ color: 'var(--body-text)', borderBottom: '1px solid var(--border)', fontFamily: 'var(--font-avenir), sans-serif' }}
-          >
-            {l.label}
-          </Link>
-        ))}
-      </div>
-    </div>
-  )
-}
+import { Menu, X } from 'lucide-react'
+import { CartButton } from './Cart'
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [booksOpen, setBooksOpen] = useState(false)
-  const [aboutOpen, setAboutOpen] = useState(false)
-
   const navLinkStyle = {
     color: 'var(--accent)',
     fontFamily: 'var(--font-avenir), sans-serif',
@@ -83,12 +44,8 @@ export default function Navbar() {
           <Link href="/a-bit-more" style={navLinkStyle}>A Bit More</Link>
           <Link href="/contact" style={navLinkStyle}>Contact</Link>
           <Link href="/blog" style={navLinkStyle}>Studio Blog</Link>
-
-          {/* Cart icon */}
-          <button style={{ color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer', marginLeft: '0.5rem' }} aria-label="Shopping cart">
-            <ShoppingCart size={18} />
-          </button>
         </nav>
+        <CartButton onOpen={() => setMobileOpen(false)} />
 
         {/* Mobile toggle */}
         <button className="md:hidden" style={{ color: 'var(--accent)', background: 'none', border: 'none' }} onClick={() => setMobileOpen(!mobileOpen)}>

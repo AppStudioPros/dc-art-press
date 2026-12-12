@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
 import Image from 'next/image'
+import ProductGrid, { ProductCard, useListings } from './ProductGrid'
 import ItemPreview from '@/components/ItemPreview'
 import WatercolorGalleryBrowser from './WatercolorGalleryBrowser'
 
@@ -20,68 +20,34 @@ const gallery = [
     return { title: `Watercolor Study ${number}`, src: `/images/watercolors/wc-gallery-${number}.${extension}` }
   }),
 ]
-const pageSize = 8
-const standaloneGallery = [
-  ...gallery.slice(0, pageSize - 1),
-  { title: 'March — Hay Barn', src: '/images/print-previews/watercolor-march-hay-barn.webp', details: '18 × 12 in. on Arches rough watercolor paper' },
-  ...gallery.slice(pageSize - 1),
-]
+type Watercolor = { title: string; src: string; details?: string }
 
-const sketches = [
-  { title: 'Setting Moon', price: 140, src: '/images/watercolors/setting-moon.jpg' },
-  { title: 'Last Light Sketch', price: 180, src: '/images/watercolors/last-light-sketch.jpg' },
-  { title: 'Lodge Pole Hillside', price: 120, src: '/images/watercolors/lodge-pole-hillside.jpg' },
-]
-
-type Watercolor = { title: string; src: string; details?: string; price?: number }
-
-function WatercolorCard({ group, title, src, details, price }: Watercolor & { group: string }) {
+function WatercolorCard({ group, title, src, details }: Watercolor & { group: string }) {
   const alt = `${title} — watercolor by Leon Loughridge`
-  const priceLabel = price ? `$${price}` : undefined
 
   return (
     <div className="art-card">
-      <ItemPreview group={group} title={title} src={src} alt={alt} details={details ?? priceLabel}>
+      <ItemPreview group={group} title={title} src={src} alt={alt} details={details}>
         <Image src={src} alt={alt} width={300} height={220} style={{ width: '100%', height: '180px', objectFit: 'contain', background: '#F0EEE2', display: 'block' }} />
       </ItemPreview>
       <h4>{title}</h4>
-      {priceLabel && <><p className="price">{priceLabel}</p><button type="button" className="buy-btn">Add to Cart</button></>}
     </div>
   )
 }
 
-export function WatercolorGallery({ standalone = false }: { standalone?: boolean }) {
-  const [shown, setShown] = useState(pageSize)
-  if (!standalone) {
-    return (
-      <WatercolorGalleryBrowser>
-        {gallery.map(item => <WatercolorCard key={item.src} group="Watercolors Gallery" {...item} />)}
-      </WatercolorGalleryBrowser>
-    )
-  }
-
-  const remaining = standaloneGallery.length - shown
-
+export function WatercolorGallery() {
+  const products = useListings('watercolors-page-gallery', 'watercolors-gallery')
+  const group = 'Watercolors Gallery'
+  const studies = products?.length ? gallery.slice(8) : gallery
   return (
-    <>
-      <div className="art-grid">
-        {standaloneGallery.slice(0, shown).map(item => <WatercolorCard key={item.title} group="Watercolors Gallery" {...item} />)}
-      </div>
-      {remaining > 0 && (
-        <div style={{ textAlign: 'center', margin: '1.5rem 0' }}>
-          <button type="button" onClick={() => setShown(count => count + pageSize)} style={{ padding: '0.5rem 2rem', border: '1px solid var(--border)', backgroundColor: 'var(--white)', fontSize: '0.8rem', cursor: 'pointer', color: 'var(--accent)' }}>
-            Show More Images ({remaining} remaining)
-          </button>
-        </div>
-      )}
-    </>
+    <WatercolorGalleryBrowser>
+      {products?.map(product => <ProductCard key={product.handle} group={group} product={product} compact />)}
+      {studies.map(item => <WatercolorCard key={item.src} group={group} {...item} />)}
+    </WatercolorGalleryBrowser>
   )
 }
 
 export function WatercolorSketches({ group }: { group: string }) {
-  return (
-    <div className="art-grid">
-      {sketches.map(item => <WatercolorCard key={item.title} group={group} {...item} />)}
-    </div>
-  )
+  const products = useListings('watercolor-sketches-for-sale')
+  return <ProductGrid products={products} group={group} compact />
 }
