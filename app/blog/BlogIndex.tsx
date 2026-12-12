@@ -1,42 +1,36 @@
-import Image from 'next/image'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import Link from 'next/link'
+import ts from 'typescript'
 import PageHero from '@/components/PageHero'
-import tabs from '@/components/CategoryTabs.module.css'
-import { categories, coverImage, postDate, posts, type Category } from './posts'
+import BlogBrowser from './BlogBrowser'
+import { posts, type Category } from './posts'
+import { normalize } from './search'
 import styles from './blog.module.css'
 
-export default function BlogIndex({ category }: { category?: Category }) {
-  const articles = category ? posts.filter(post => post.categories.includes(category)) : posts
+// Read the same article text used by the post pages when prerendering the archive.
+async function articleText(slug: string) {
+  const path = join(process.cwd(), 'app/blog/articles', `${slug}.tsx`)
+  const source = ts.createSourceFile(path, await readFile(path, 'utf8'), ts.ScriptTarget.Latest)
+  const text: string[] = []
+
+  function visit(node: ts.Node) {
+    if (ts.isJsxText(node)) text.push(node.text)
+    else ts.forEachChild(node, visit)
+  }
+
+  visit(source)
+  return normalize(text.join(' ').replace(/&(?:#x27|quot|amp);/g, ' '))
+}
+
+export default async function BlogIndex({ category }: { category?: Category }) {
+  const articles = await Promise.all(posts.map(async post => [post.slug, await articleText(post.slug)] as const))
 
   return (
     <>
       <PageHero title="Studio Blog" subtitle="Notes, updates, and stories from the press room." accent="Dry Creek Art Press" />
       <div className={`page-wrap ${styles.archive}`}>
-        <nav id="browse-blog" className={`${tabs.nav} ${styles.filters}`} aria-label="Blog categories">
-          <Link href="/blog#browse-blog" aria-current={!category ? 'page' : undefined}>All Posts</Link>
-          {Object.entries(categories).map(([slug, name]) => (
-            <Link key={slug} href={`/blog/categories/${slug}#browse-blog`} aria-current={slug === category ? 'page' : undefined}>
-              {name}
-            </Link>
-          ))}
-        </nav>
-        <div className={styles.cards}>
-          {articles.map((post, index) => (
-            <article key={post.slug}>
-              <Link className={styles.card} href={`/post/${post.slug}`} aria-label={post.title}>
-                <div className={styles.cover}>
-                  <Image src={coverImage(post)} alt="" fill loading={index === 0 ? 'eager' : 'lazy'}
-                    sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 330px" />
-                </div>
-                <div className={styles.summary}>
-                  <time dateTime={post.published}>{postDate(post.published)}</time>
-                  <h2 className="display">{post.title}</h2>
-                  <p>{post.excerpt}</p>
-                </div>
-              </Link>
-            </article>
-          ))}
-        </div>
+        <BlogBrowser category={category} articleText={Object.fromEntries(articles)} />
         <Link href="/publicity" className={styles.press}>View press coverage</Link>
       </div>
     </>
