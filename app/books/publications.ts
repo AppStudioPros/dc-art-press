@@ -28,7 +28,7 @@ export const editionedBooks: EditionedBook[] = [
     title: 'Esbocos do Porto', year: 2024, price: 160, status: 'Available', notes: null,
     img: '/images/books/esboccos-de-porto.jpg', alt: 'Sailboat on the Douro River with buildings rising on the far bank',
     description: 'Sketches from Porto, Portugal, in a 16-page hand-bound hardcover that opens flat. The edition of 24 includes fourteen serigraphs and two woodblocks, with one additional artist’s proof.',
-    detailsUrl: `${originalSite}/copy-of-editioned-books`,
+    detailsUrl: '/books?book=esbocos-do-porto#browse-books',
     bookstoreUrl: `${productPages}/esbocos-do-porto`,
   },
   {

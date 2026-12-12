@@ -25,10 +25,10 @@ export default function Footer() {
           <div>
             <FooterLinks links={[
               { label: 'Woodblocks', href: '/original-prints-sketches#browse-prints' },
-              { label: 'Watercolors', href: '/watercolors' },
+              { label: 'Watercolors', href: '/original-prints-sketches?tab=watercolors#browse-prints' },
               { label: 'About', href: '/about' },
-              { label: 'Bio / Collections', href: '/about' },
-              { label: 'Exhibiting Galleries', href: '/galleries' },
+              { label: 'Special Collections', href: '/about?tab=special-collections#browse-about' },
+              { label: 'Exhibiting Galleries', href: '/about?tab=exhibiting-galleries#browse-about' },
             ]} />
           </div>
 
@@ -48,7 +48,7 @@ export default function Footer() {
             </p>
             <FooterLinks links={[
               { label: 'Available Woodblocks', href: '/original-prints-sketches#browse-prints' },
-              { label: 'Available Sketches', href: '/watercolors' },
+              { label: 'Available Sketches', href: '/original-prints-sketches?tab=watercolors#browse-prints' },
               { label: 'Available Books', href: '/books#browse-books' },
             ]} />
           </div>

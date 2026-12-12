@@ -1,26 +1,30 @@
 import type { MetadataRoute } from 'next'
+import { aboutTabs, moreTabs, printTabs, tabSlug } from '@/lib/categories'
+import { bookTabs } from './books/categories'
 
 const BASE = 'https://www.dcartpress.com'
 const now = new Date()
+
+function tabUrls(path: string, tabs: readonly string[]) {
+  // The first tab is already available at the parent URL.
+  return tabs.slice(1).map(tab => ({ url: `${BASE}${path}?tab=${tabSlug(tab)}` }))
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: BASE, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${BASE}/original-prints-sketches`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    ...tabUrls('/original-prints-sketches', printTabs),
     { url: `${BASE}/events/coors-western-art-exhibit` },
-    { url: `${BASE}/serigraphs`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/etchings`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/watercolors`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/books`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${BASE}/books?tab=small-editions` },
-    { url: `${BASE}/books?tab=exhibit-catalogs` },
+    ...tabUrls('/books', bookTabs),
     { url: `${BASE}/books?book=esbocos-do-porto` },
     { url: `${BASE}/in-the-works`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${BASE}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${BASE}/galleries`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${BASE}/commissions`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    ...tabUrls('/about', aboutTabs),
     { url: `${BASE}/publicity`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${BASE}/a-bit-more`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    ...tabUrls('/a-bit-more', moreTabs),
     { url: `${BASE}/process`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${BASE}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.75 },
     { url: `${BASE}/contact`, lastModified: now, changeFrequency: 'yearly', priority: 0.8 },

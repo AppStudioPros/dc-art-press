@@ -25,10 +25,10 @@ const jsonLd = {
 const categories = [
   { label: 'Woodblocks' as const, href: '/original-prints-sketches#browse-prints', desc: 'Hand printed woodblocks in small editions.', img: '/images/woodblocks/evergreens.jpg' },
   { label: 'Editioned Books', href: '/books#browse-books', desc: 'A collection of hand printed and bound books in small editions.', img: '/images/books/traveling-watercolors-cover.jpg' },
-  { label: 'Serigraphs', href: '/serigraphs', desc: 'Hand printed serigraphs in small editions.', img: '/images/serigraphs/summer-garden.jpg' },
-  { label: 'Etchings', href: '/etchings', desc: 'Intaglio prints using various techniques.', img: '/images/etchings/grey-day.jpg' },
-  { label: 'Collections', href: '/a-bit-more', desc: 'Various collections of vintage prints and originals.', img: '/images/collections/horse-racing-etching.jpg' },
-  { label: 'Watercolors', href: '/watercolors', desc: 'Studio watercolor and watercolor sketches.', img: '/images/watercolors/forest-watercolor.jpg' },
+  { label: 'Serigraphs', href: '/original-prints-sketches?tab=serigraphs#browse-prints', desc: 'Hand printed serigraphs in small editions.', img: '/images/serigraphs/summer-garden.jpg' },
+  { label: 'Etchings', href: '/original-prints-sketches?tab=etchings#browse-prints', desc: 'Intaglio prints using various techniques.', img: '/images/etchings/grey-day.jpg' },
+  { label: 'Collections', href: '/a-bit-more?tab=collections#browse-more', desc: 'Various collections of vintage prints and originals.', img: '/images/collections/horse-racing-etching.jpg' },
+  { label: 'Watercolors', href: '/original-prints-sketches?tab=watercolors#browse-prints', desc: 'Studio watercolor and watercolor sketches.', img: '/images/watercolors/forest-watercolor.jpg' },
 ]
 
 const ranchosSunset = {
@@ -132,7 +132,7 @@ export default function HomePage() {
                 <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.95rem', lineHeight: 1.85, color: '#000', marginBottom: '2rem', maxWidth: '400px' }}>
                   On-site watercolors from adventures around Colorado and New Mexico. Captured in the moment — each piece a quick study of light, landscape, and place. Most are loose sheets without frame or matting.
                 </p>
-                <Link href="/watercolors" className="dc-btn">
+                <Link href="/original-prints-sketches?tab=watercolors#browse-prints" className="dc-btn">
                   Visit The Page
                 </Link>
               </div>

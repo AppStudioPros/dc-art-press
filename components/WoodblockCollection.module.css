@@ -24,14 +24,13 @@
 }
 
 .filter select {
+  max-width: 100%;
+  min-width: 0;
   padding: 0.45rem 0.7rem;
   background: var(--white);
   color: var(--body-text);
   border: 1px solid var(--border);
   cursor: pointer;
-}
-
-.filter select {
   appearance: auto;
 }
 

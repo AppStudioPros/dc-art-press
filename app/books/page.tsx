@@ -21,7 +21,7 @@ export default function BooksPage() {
   return (
     <>
       <PageHero title="Books &amp; Publications" subtitle="Hand-printed editions, small studio books, exhibit catalogs, and commission booklets." />
-      <div className="page-wrap" style={{ padding: '3rem 2rem' }}>
+      <div className="page-wrap" style={{ padding: '2rem' }}>
         <StoreCatalog handles={['editioned-books', 'small-edition-books', 'exhibit-catalogs', 'open-edition-books',
           'commissions', 'eagle-rock-ranch-watercolor-sketches', 'benson-hotel-paintings']}>
           <BooksContent />

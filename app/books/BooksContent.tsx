@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import CategoryTabs from '@/components/CategoryTabs'
-import CommissionProjects from '../commissions/CommissionProjects'
+import CommissionProjects from './CommissionProjects'
 import { inStockFirst } from '@/lib/store'
 import ProductGrid, { ProductCard, useListings } from '@/components/ProductGrid'
 import PortoIllustrations from './PortoIllustrations'
@@ -53,6 +53,7 @@ function EditionedBooks() {
   return (
     <>
       <p className={styles.intro}>I print and bind these numbered editions in my studio. Each book begins with watercolor sketches, which I use to design the woodblocks or serigraphs that accompany the text.</p>
+      <hr className="dc-rule" />
       <ProductGrid products={products} group="Editioned Books">
         {product => {
           const book = editionInfo(product.title)
@@ -80,6 +81,7 @@ function PricedBooks({ small }: { small: boolean }) {
       <p className={styles.intro}>{small
         ? 'Small editions from the studio, made with a mix of hand and digital printing.'
         : 'Open edition books and catalogs from exhibitions and woodblock series.'}</p>
+      <hr className="dc-rule" />
       <ProductGrid products={products} group={group}>
         {product => {
           const book = small && smallEditions.find(item => item.title.toLowerCase() === product.title.toLowerCase())

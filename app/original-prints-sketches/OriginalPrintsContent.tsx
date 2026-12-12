@@ -2,14 +2,13 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { printTabs } from '@/lib/categories'
 import CategoryTabs from '@/components/CategoryTabs'
 import ItemPreview from '@/components/ItemPreview'
 import VintageWoodblocks from '@/components/VintageWoodblocks'
 import PageHero from '@/components/PageHero'
 import PrintListings from '@/components/PrintListings'
 import { WatercolorGallery, WatercolorSketches } from '@/components/WatercolorListings'
-
-const tabs = ['Woodblocks', 'Vintage Woodblocks', 'Serigraphs', 'Etchings', 'Watercolors'] as const
 
 function WatercolorsTab() {
   return (
@@ -47,8 +46,8 @@ export default function OriginalPrintsContent({ woodblocks }: { woodblocks: Reac
             <Image
               src="/images/process/carving-passing-through.jpg"
               alt="Leon Loughridge carving a woodblock at Dry Creek Art Press"
-              width={540}
-              height={400}
+              width={319}
+              height={162}
               style={{ width: '100%', height: 'auto', display: 'block' }}
             />
           </ItemPreview>
@@ -56,7 +55,7 @@ export default function OriginalPrintsContent({ woodblocks }: { woodblocks: Reac
       </div>
 
       <div className="page-wrap" style={{ padding: '2rem' }}>
-        <CategoryTabs tabs={tabs} label="Print categories" id="browse-prints" panelId="print-panel">
+        <CategoryTabs tabs={printTabs} label="Print categories" id="browse-prints" panelId="print-panel">
           {active => (
             <>
               {active === 'Woodblocks' && woodblocks}

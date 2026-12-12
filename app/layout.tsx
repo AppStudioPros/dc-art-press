@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fredericka.variable} ${nunito.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${fredericka.variable} ${nunito.variable}`}>
       <body>
         <CartProvider>
           <Navbar />
