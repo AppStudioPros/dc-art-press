@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import MadeByWDP365 from './MadeByWDP365'
 
 export default function Footer() {
   return (
@@ -56,10 +57,11 @@ export default function Footer() {
       </div>
 
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.1)', padding: '1rem 0' }}>
-        <div className="page-wrap">
+        <div className="page-wrap" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
           <p style={{ fontSize: '0.7rem', color: 'var(--body-text)', textAlign: 'center' }}>
             © {new Date().getFullYear()} Dry Creek Art Press
           </p>
+          <MadeByWDP365 theme="dark" projectCode="dc-art-press" size="compact" />
         </div>
       </div>
     </footer>
