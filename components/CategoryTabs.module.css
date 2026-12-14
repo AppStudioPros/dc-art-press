@@ -1,6 +1,7 @@
 .nav {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   border-bottom: 1px solid var(--border);
   margin-bottom: 2.5rem;
   scroll-margin-top: 85px;

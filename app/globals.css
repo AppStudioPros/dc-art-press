@@ -372,6 +372,10 @@ hr.dc-rule { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
     gap: 1.5rem;
   }
 
+  [role="tabpanel"] :is(.dc-grid-2-sm, .dc-grid-3) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   /* Sidebar grids → single column */
   .dc-grid-book-entry,
   .dc-grid-pub-entry,
