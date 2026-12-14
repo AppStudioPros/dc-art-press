@@ -1,42 +1,47 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
+import ItemPreview from '@/components/ItemPreview'
 
-const IMAGES = [
-  { src: '/images/watercolor-frozen-butte.png', alt: 'Frozen Butte — watercolor by Leon Loughridge' },
-  { src: '/images/watercolor-lupines.png', alt: 'Lupines — watercolor by Leon Loughridge' },
-  { src: '/images/watercolor-october-vail-valley.png', alt: 'October Vail Valley — watercolor by Leon Loughridge' },
-  { src: '/images/watercolor-san-luis-lakes.png', alt: 'May San Luis Lakes — watercolor by Leon Loughridge' },
-  { src: '/images/watercolor-summer-cabin.png', alt: 'Mountain Cabin — watercolor by Leon Loughridge' },
-  { src: '/images/watercolor-will-rogers-shrine.png', alt: 'From Will Rogers Shrine — watercolor by Leon Loughridge' },
-]
+const watercolors = [
+  { src: '/images/watercolor-frozen-butte.png', title: 'Frozen Butte' },
+  { src: '/images/watercolor-lupines.png', title: 'Lupines' },
+  { src: '/images/watercolor-october-vail-valley.png', title: 'October Vail Valley' },
+  { src: '/images/watercolor-san-luis-lakes.png', title: 'May San Luis Lakes' },
+  { src: '/images/watercolor-summer-cabin.png', title: 'Mountain Cabin' },
+  { src: '/images/watercolor-will-rogers-shrine.png', title: 'From Will Rogers Shrine' },
+].map(item => ({ ...item, alt: `${item.title} — watercolor by Leon Loughridge` }))
 
 export default function WatercolorFader() {
   const [current, setCurrent] = useState(0)
   const [next, setNext] = useState<number | null>(null)
   const [paused, setPaused] = useState(false)
-
-  const advance = useCallback(() => {
-    const nextIdx = (current + 1) % IMAGES.length
-    setNext(nextIdx)
-    // After dissolve completes, snap current to next and clear
-    setTimeout(() => {
-      setCurrent(nextIdx)
-      setNext(null)
-    }, 900)
-  }, [current])
+  const [focused, setFocused] = useState(false)
 
   useEffect(() => {
-    if (paused) return
-    const timer = setInterval(advance, 4500)
-    return () => clearInterval(timer)
-  }, [paused, advance])
+    if (paused || focused || next !== null) return
+    const timer = setTimeout(() => setNext((current + 1) % watercolors.length), 4500)
+    return () => clearTimeout(timer)
+  }, [paused, focused, next, current])
+
+  useEffect(() => {
+    if (next === null) return
+    const timer = setTimeout(() => {
+      setCurrent(next)
+      setNext(null)
+    }, 900)
+    return () => clearTimeout(timer)
+  }, [next])
+
+  const artwork = watercolors[current]
 
   return (
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
       style={{
         position: 'relative',
         backgroundColor: '#F0EEE2',
@@ -50,25 +55,36 @@ export default function WatercolorFader() {
       }}
     >
       {/* Base image — always visible */}
-      <Image
-        src={IMAGES[current].src}
-        alt={IMAGES[current].alt}
-        width={380}
-        height={500}
+      <ItemPreview
+        group="Watercolor Sketches"
+        {...artwork}
+        items={watercolors}
         style={{
-          width: 'auto',
-          maxWidth: '100%',
-          height: 'auto',
-          maxHeight: '440px',
-          display: 'block',
+          width: 'fit-content',
+          display: 'flex',
+          justifyContent: 'center',
           position: 'relative',
           zIndex: 1,
         }}
-      />
+      >
+        <Image
+          src={artwork.src}
+          alt={artwork.alt}
+          width={380}
+          height={500}
+          style={{
+            width: 'auto',
+            maxWidth: '100%',
+            height: 'auto',
+            maxHeight: '440px',
+            display: 'block',
+          }}
+        />
+      </ItemPreview>
 
       {/* Dissolve image — fades IN on top, creating cross-dissolve */}
       {next !== null && (
-        <div style={{
+        <div aria-hidden="true" style={{
           position: 'absolute',
           inset: 0,
           display: 'flex',
@@ -76,11 +92,12 @@ export default function WatercolorFader() {
           justifyContent: 'center',
           padding: '2rem 1.5rem',
           zIndex: 2,
+          pointerEvents: 'none',
           animation: 'dissolve-in 0.9s ease-in-out forwards',
         }}>
           <Image
-            src={IMAGES[next].src}
-            alt={IMAGES[next].alt}
+            src={watercolors[next].src}
+            alt=""
             width={380}
             height={500}
             style={{

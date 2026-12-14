@@ -1,0 +1,41 @@
+.intro {
+  max-width: 640px;
+  margin-bottom: 2rem;
+  color: var(--body-text);
+  font-family: var(--font-avenir), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.85;
+}
+
+.editionTitle {
+  font-family: var(--font-fredericka), serif;
+  color: var(--accent);
+  font-style: italic;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.actions a, .actions button, .bookLink, .detailsButton {
+  color: var(--note-btn);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  font-size: 0.82rem;
+}
+
+.bookLink { display: inline-block; margin-top: 0.4rem; }
+
+.actions button, .detailsButton {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.detailsButton { margin-bottom: 1.25rem; }

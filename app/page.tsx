@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import HeroSlideshow from '@/components/HeroSlideshow'
 import FadeUp from '@/components/FadeUp'
+import ItemPreview from '@/components/ItemPreview'
 import WatercolorFader from '@/components/WatercolorFader'
 
 export const metadata: Metadata = {
@@ -22,13 +23,19 @@ const jsonLd = {
 }
 
 const categories = [
-  { label: 'Woodblocks' as const, href: '/woodblocks', desc: 'Hand printed woodblocks in small editions.', img: '/images/woodblocks/evergreens.jpg' },
-  { label: 'Editioned Books', href: '/books/editioned', desc: 'A collection of hand printed and bound books in small editions.', img: '/images/books/traveling-watercolors-cover.jpg' },
+  { label: 'Woodblocks' as const, href: '/original-prints-sketches#browse-prints', desc: 'Hand printed woodblocks in small editions.', img: '/images/woodblocks/evergreens.jpg' },
+  { label: 'Editioned Books', href: '/books#browse-books', desc: 'A collection of hand printed and bound books in small editions.', img: '/images/books/traveling-watercolors-cover.jpg' },
   { label: 'Serigraphs', href: '/serigraphs', desc: 'Hand printed serigraphs in small editions.', img: '/images/serigraphs/summer-garden.jpg' },
   { label: 'Etchings', href: '/etchings', desc: 'Intaglio prints using various techniques.', img: '/images/etchings/grey-day.jpg' },
   { label: 'Collections', href: '/a-bit-more', desc: 'Various collections of vintage prints and originals.', img: '/images/collections/horse-racing-etching.jpg' },
   { label: 'Watercolors', href: '/watercolors', desc: 'Studio watercolor and watercolor sketches.', img: '/images/watercolors/forest-watercolor.jpg' },
 ]
+
+const ranchosSunset = {
+  title: 'Ranchos Sunset',
+  src: '/images/project-previews/ranchos-sunset.webp',
+  alt: 'San Francisco de Asis Mission, Ranchos de Taos — woodblock print by Leon Loughridge',
+}
 
 export default function HomePage() {
   return (
@@ -81,16 +88,16 @@ export default function HomePage() {
           </FadeUp>
           {/* Image — right side, full artwork shown, never cropped */}
           <FadeUp anim="right" delay={120}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <ItemPreview group="A Tradition of Devotion" {...ranchosSunset}>
               <Image
-                src="/images/home-ranchos-taos.jpg"
-                alt="San Francisco de Asis Mission, Ranchos de Taos — woodblock print by Leon Loughridge"
-                width={600}
-                height={450}
+                src={ranchosSunset.src}
+                alt={ranchosSunset.alt}
+                width={819}
+                height={1280}
                 sizes="(max-width: 768px) 100vw, 50vw"
                 style={{ width: '100%', height: 'auto', display: 'block' }}
               />
-            </div>
+            </ItemPreview>
           </FadeUp>
         </div>
       </section>

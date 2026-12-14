@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-
+import Image from 'next/image'
+import ItemPreview from '@/components/ItemPreview'
 
 export const metadata: Metadata = {
   title: 'Publicity',
@@ -25,17 +26,24 @@ export default function PublicityPage() {
       <div className="page-wrap" style={{ padding: '2rem' }}>
         <h1 style={{ fontFamily: 'var(--font-avenir), serif', color: 'var(--accent)', fontSize: '2rem', marginBottom: '2rem' }}>Publicity</h1>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-          {press.map((p, i) => (
-            <div key={p.title} className="dc-grid-pub-entry" style={{ padding: '2rem 0', borderBottom: '1px solid var(--border)' }}>
-              <div style={{ height: '160px', backgroundColor: 'var(--card-bg)', borderRadius: '2px' }} />
-              <div>
-                <h2 style={{ fontFamily: 'var(--font-avenir), serif', color: 'var(--accent)', fontSize: '1.2rem', marginBottom: '0.25rem' }}>{p.title}</h2>
-                <p style={{ fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--accent)', marginBottom: '0.25rem' }}>{p.pub}</p>
-                <p style={{ fontSize: '0.78rem', color: '#999', marginBottom: p.desc ? '0.75rem' : 0 }}>{p.date}</p>
-                {p.desc && <p style={{ fontSize: '0.9rem' }}>{p.desc}</p>}
-              </div>
-            </div>
-          ))}
+          {press.map(p => {
+            const src = `/images/press-previews/${p.img}.webp`
+            const alt = `Image accompanying ${p.title} in ${p.pub}`
+
+            return (
+              <article key={p.title} className="dc-grid-pub-entry" style={{ padding: '2rem 0', borderBottom: '1px solid var(--border)' }}>
+                <ItemPreview group="Publicity" title={p.title} src={src} alt={alt} details={`${p.pub} · ${p.date}`} description={p.desc ?? undefined} style={{ position: 'relative', width: '100%', height: '160px', backgroundColor: 'var(--card-bg)', borderRadius: '2px' }}>
+                  <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 200px" style={{ objectFit: 'contain' }} />
+                </ItemPreview>
+                <div>
+                  <h2 style={{ fontFamily: 'var(--font-avenir), serif', color: 'var(--accent)', fontSize: '1.2rem', marginBottom: '0.25rem' }}>{p.title}</h2>
+                  <p style={{ fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--accent)', marginBottom: '0.25rem' }}>{p.pub}</p>
+                  <p style={{ fontSize: '0.78rem', color: '#999', marginBottom: p.desc ? '0.75rem' : 0 }}>{p.date}</p>
+                  {p.desc && <p style={{ fontSize: '0.9rem' }}>{p.desc}</p>}
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </>

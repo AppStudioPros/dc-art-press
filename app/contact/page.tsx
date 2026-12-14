@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import ItemPreview from '@/components/ItemPreview'
 import PageHero from '@/components/PageHero'
 import type { Metadata } from 'next'
 
@@ -10,9 +11,9 @@ export const metadata: Metadata = {
 }
 
 const studios = [
-  { name: 'Denver Studio', desc: 'Located in our remodeled garage, the home studio is in south central Denver in the university area. It is the home base where I get framing done and store all my ideas and supplies. Studio visits are welcome.', img: '/images/about/72263d_406e4b7c.jpg' },
-  { name: 'Mountain Studio', desc: "Just a short hour drive from the Denver studio, the mountain studio is at the base of Mt Blue Sky (Mt Evans) and a world away from the hustle of Denver. The studio is \"off the grid\" and surrounded by inspiration.", img: '/images/about/gallery-exterior.jpg' },
-  { name: 'Art Gym Denver', desc: "This is a printmaker's dream come true. The maker's space is complete with two litho presses, three etching presses, and complete serigraph facilities. Also, a great cafe and the comradery of other printmakers.", img: '/images/about/art-gym-denver-facade.jpg' },
+  { name: 'Denver Studio', desc: 'Located in our remodeled garage, the home studio is in south central Denver in the university area. It is the home base where I get framing done and store all my ideas and supplies. Studio visits are welcome.', img: '/images/about/denver-studio.webp', alt: 'Printmaking workbench and tools in Leon Loughridge’s Denver studio' },
+  { name: 'Mountain Studio', desc: "Just a short hour drive from the Denver studio, the mountain studio is at the base of Mt Blue Sky (Mt Evans) and a world away from the hustle of Denver. The studio is \"off the grid\" and surrounded by inspiration.", img: '/images/about/mountain-studio.webp', alt: 'Leon Loughridge’s mountain studio surrounded by snow' },
+  { name: 'Art Gym Denver', desc: "This is a printmaker's dream come true. The maker's space is complete with two litho presses, three etching presses, and complete serigraph facilities. Also, a great cafe and the comradery of other printmakers.", img: '/images/about/art-gym-denver-facade.jpg', alt: 'Art Gym Denver building exterior' },
 ]
 
 export default function ContactPage() {
@@ -63,7 +64,9 @@ export default function ContactPage() {
         <div className="dc-grid-3-lg">
           {studios.map(s => (
             <div key={s.name}>
-              <Image src={s.img} alt={`${s.name} — Dry Creek Art Press`} width={500} height={200} style={{ width: '100%', height: '200px', objectFit: 'cover', display: 'block', marginBottom: '1rem' }} />
+              <ItemPreview group="Studio Spaces" title={s.name} src={s.img} alt={s.alt} description={s.desc} style={{ width: '100%', marginBottom: '1rem' }}>
+                <Image src={s.img} alt={s.alt} width={500} height={200} sizes="(max-width: 768px) 100vw, 33vw" style={{ width: '100%', height: '200px', objectFit: 'cover', display: 'block' }} />
+              </ItemPreview>
               <h3 style={{ fontFamily: 'var(--font-avenir), serif', color: 'var(--accent)', fontSize: '1.1rem', marginBottom: '0.5rem' }}>{s.name}</h3>
               <p style={{ fontSize: '0.85rem', lineHeight: 1.7 }}>{s.desc}</p>
             </div>

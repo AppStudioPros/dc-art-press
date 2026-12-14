@@ -1,0 +1,39 @@
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choices button {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--body-text);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.choices button:hover {
+  border-color: var(--note-btn);
+}
+
+.choices button[aria-pressed='true'] {
+  background: var(--note-btn);
+  border-color: var(--note-btn);
+  color: var(--white);
+}
+
+.choices button:focus-visible {
+  outline: 2px solid var(--note-btn);
+  outline-offset: 3px;
+}
+
+.description {
+  max-width: 640px;
+  margin: 0 0 1.25rem;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.85;
+}
