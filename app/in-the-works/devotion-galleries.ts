@@ -23,6 +23,12 @@ export const devotionGalleries: Gallery[] = [
     id: 'folio-prints',
     heading: 'The Folio Prints',
     images: [
+      {
+        title: 'A Tradition of Devotion',
+        src: '/images/galleries/a-tradition-of-devotion-folio.webp',
+        alt: 'The hand-printed folio by Leon Loughridge',
+        details: 'Six woodblocks and one lithograph',
+      },
       image('ranchos-folio-san-francisco-de-asis', 'San Francisco de Asis', 'Woodblock print of the San Francisco de Asís Mission', 'Woodblock · 12 × 9 in.'),
       image('ranchos-folio-window-repair', 'Window Repair', 'Lithograph of window repairs at the mission', 'Lithograph · 12 × 9 in.'),
       // The McLarry Fine Art exhibition catalog lists this print as 12 × 7 inches.
@@ -48,6 +54,12 @@ export const devotionGalleries: Gallery[] = [
     id: 'folio-watercolors',
     heading: 'The Watercolors',
     images: [
+      {
+        title: 'Steeple Repair',
+        src: '/images/exhibits/steeple-repair.webp',
+        alt: 'Workers repairing the steeple of the San Francisco de Asís Mission',
+        details: 'Watercolor · 11.75 × 8.25 in.',
+      },
       image('ranchos-watercolor-the-lift', 'The Lift', 'Watercolor study for The Lift by Leon Loughridge', 'Watercolor on Canson paper · 14 × 11 in.'),
       image('ranchos-watercolor-buttress-repair', 'Buttress Repair', 'Watercolor study of the mission buttress by Leon Loughridge', 'Watercolor · 14 × 11 in.'),
     ],

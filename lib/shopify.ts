@@ -49,15 +49,19 @@ const variants = `
   pageInfo { hasNextPage endCursor }
 `
 
+const listingFields = `
+  nodes {
+    handle title descriptionHtml featuredImage { url altText }
+    variants(first: 25) { ${variants} }
+  }
+  pageInfo { hasNextPage endCursor }
+`
+
 const collectionQuery = `
   query Collection($handle: String!, $after: String) {
     collection(handle: $handle) {
       products(first: 80, after: $after, sortKey: COLLECTION_DEFAULT) {
-        nodes {
-          handle title descriptionHtml featuredImage { url altText }
-          variants(first: 25) { ${variants} }
-        }
-        pageInfo { hasNextPage endCursor }
+        ${listingFields}
       }
     }
   }
@@ -117,22 +121,41 @@ async function product(listing: Listing): Promise<Product> {
   }
 }
 
-export const collection = cache(async (handle: string): Promise<Product[] | null> => {
+async function readListings(source: string, getPage: (after: string | null) => Promise<Page<Listing> | null>) {
   try {
     const listings: Listing[] = []
     let after: string | null = null
     do {
-      const result: { collection: { products: Page<Listing> } | null } = await storefront(
-        collectionQuery, { handle, after }, true,
-      )
-      if (!result.collection) return null
-      const { nodes, pageInfo } = result.collection.products
-      listings.push(...nodes)
-      after = pageInfo.hasNextPage ? pageInfo.endCursor : null
+      const page = await getPage(after)
+      if (!page) return null
+      listings.push(...page.nodes)
+      after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null
     } while (after)
     return inStockFirst(await Promise.all(listings.map(product)))
   } catch (error) {
-    console.error('Shopify collection unavailable', handle, error instanceof Error ? error.message : '')
+    console.error('Shopify listings unavailable', source, error instanceof Error ? error.message : '')
     return null
   }
+}
+
+export const collection = cache((handle: string) => readListings(handle, async after => {
+  const data = await storefront<{ collection: { products: Page<Listing> } | null }>(
+    collectionQuery, { handle, after }, true,
+  )
+  return data.collection?.products ?? null
+}))
+
+// Include individually listed editions whose collection or year has yet to be assigned.
+export const woodblockEditions = cache(async () => {
+  const listings = await readListings('Woodblock editions', async after => {
+    const data = await storefront<{ products: Page<Listing> }>(`
+      query WoodblockEditions($after: String) {
+        products(first: 80, after: $after, query: "product_type:Woodblock") {
+          ${listingFields}
+        }
+      }
+    `, { after }, true)
+    return data.products
+  })
+  return listings?.filter(item => item.variants.length || item.soldOut) ?? null
 })

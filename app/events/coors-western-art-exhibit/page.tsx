@@ -1,8 +1,3 @@
-import { connection } from 'next/server'
-import { collection } from '@/lib/shopify'
-import { woodblockImageAtWidth } from '@/lib/woodblock-images'
-import { Purchase } from '@/components/Cart'
-import type { Product } from '@/lib/store'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import ItemPreview from '@/components/ItemPreview'
@@ -21,14 +16,7 @@ const coorsArtwork = [
   { title: 'Ranchos Sunset', src: '/images/exhibits/ranchos-sunset.webp' },
 ]
 
-export default async function CoorsExhibitPage() {
-  await connection()
-  const products = await collection('coors-western-art-exhibit-featured-artwork')
-  const artwork: { title: string; src?: string; product?: Product }[] = products?.map(product => ({
-    title: product.handle === 'gorge-nocturne-18x12' ? 'Gorge Nightfall' : product.title,
-    src: product.image,
-    product,
-  })) ?? coorsArtwork
+export default function CoorsExhibitPage() {
   return (
     <>
       <PageHero title="Coors Western Art Exhibit" subtitle="Artwork and a print demonstration by Leon Loughridge" />
@@ -42,13 +30,12 @@ export default async function CoorsExhibitPage() {
         </ul>
         <h2 className="coors-exhibit-title">Featured artwork</h2>
         <div className="coors-exhibit-grid">
-          {artwork.map(({ title, src, product }) => (
-            <figure key={product?.handle ?? src}>
-              <ItemPreview product={product} group="Coors Western Art Exhibit" title={title} src={src} alt={`${title} by Leon Loughridge`} className="coors-exhibit-image">
-                {src ? <Image src={src.startsWith('https:') ? woodblockImageAtWidth(src, 560) : src} unoptimized={src.startsWith('https:')} alt={`${title} by Leon Loughridge`} fill sizes="(max-width: 600px) 45vw, (max-width: 1080px) 23vw, 235px" /> : title}
+          {coorsArtwork.map(({ title, src }) => (
+            <figure key={src}>
+              <ItemPreview group="Coors Western Art Exhibit" title={title} src={src} alt={`${title} by Leon Loughridge`} className="coors-exhibit-image">
+                <Image src={src} alt={`${title} by Leon Loughridge`} fill sizes="(max-width: 600px) 45vw, (max-width: 1080px) 23vw, 235px" />
               </ItemPreview>
               <figcaption>{title}</figcaption>
-              {product && <Purchase product={product} />}
             </figure>
           ))}
         </div>

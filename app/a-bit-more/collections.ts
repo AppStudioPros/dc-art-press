@@ -1,3 +1,25 @@
+import { japaneseWorks, sterlingWorks } from '@/lib/vintage-woodblocks'
+import type { Artwork } from '@/components/GalleryGrid'
+
+const sketchbook: Artwork[] = [
+  { title: 'A Japanese Sketchbook', src: '/images/galleries/a-japanese-sketchbook.webp', details: 'Hanawa Yoshimasa · 1918' },
+  { title: 'Page 2', src: '/images/galleries/sketchbook-2.webp', description: "Climbing Mt Hakusan in Kaga, sketching the scenery at the foot of the mountain." },
+  { title: 'Page 3', src: '/images/galleries/sketchbook-3.webp', description: "The top of White Mountain" },
+  { title: 'Page 4', src: '/images/galleries/sketchbook-4.webp', description: "The mountain village of Kaba is bustling/noisy." },
+  { title: 'Page 5', src: '/images/galleries/sketchbook-5.webp', description: "The foot of Mt Hakusan, two rooms in Shirakawa Village" },
+  { title: 'Page 6', src: '/images/galleries/sketchbook-6.webp', description: "The Baishan foothills" },
+  { title: 'Page 7', src: '/images/galleries/sketchbook-7.webp', description: "stream at the foot of the mountain (upstream)" },
+  { title: 'Page 8', src: '/images/galleries/sketchbook-8.webp', description: "Season of lush growth" },
+  { title: 'Page 9', src: '/images/galleries/sketchbook-9.webp' },
+  { title: 'Page 10', src: '/images/galleries/sketchbook-10.webp' },
+  { title: 'Page 11', src: '/images/galleries/sketchbook-11.webp', description: "Baishan foothills, suspension bridge" },
+  { title: 'Page 12', src: '/images/galleries/sketchbook-12.webp', description: "Baishan foothills" },
+  { title: 'Page 13', src: '/images/galleries/sketchbook-13.webp', description: "Foothills of Mt Hakusan, Hakusan Village, two lodges" },
+  { title: 'Page 14', src: '/images/galleries/sketchbook-14.webp', description: "At the foot of Mt Hakusan, Kento's old cedar." },
+  { title: 'Page 15', src: '/images/galleries/sketchbook-15.webp', description: "Hakusanroku foothills, suspension bridge." },
+  { title: 'Page 16', src: '/images/galleries/sketchbook-16.webp', description: "Hakusan, cherry blossom viewing." },
+]
+
 export const collections = [
   {
     handle: 'pawel-kontny-drawings',
@@ -15,17 +37,17 @@ export const collections = [
     img: '/images/books/rdavey.jpg', alt: 'Randall Davey etching of jockeys on racehorses',
   },
   {
-    handle: 'a-japanese-sketchbook',
-    title: 'A Japanese Sketchbook', desc: 'A sketchbook of Japanese imagery and study.',
+    handle: 'a-japanese-sketchbook', artwork: sketchbook,
+    title: 'A Japanese Sketchbook', desc: 'Hanawa Yoshimasa painted these pages on thin washi paper during a three-day ascent of Mount Hakusan in 1918.',
     img: '/images/books/js-book.jpg', alt: 'Japanese sketchbook cover with brush lettering and a mountain illustration',
   },
   {
-    handle: 'the-sterling-project',
+    handle: 'the-sterling-project', artwork: sterlingWorks,
     title: 'The Sterling Project', desc: 'Prints from The Sterling Project series.',
     img: '/images/collections/sterling-project.jpg', alt: 'Woodblock print from The Sterling Project series',
   },
   {
-    handle: 'japanese-woodblocks',
+    handle: 'japanese-woodblocks', artwork: japaneseWorks,
     title: 'Japanese Woodblocks (1820–1960)', desc: 'Vintage Japanese woodblock prints from the collection.',
     img: '/images/collections/hirosada.jpg', alt: 'Woodblock portrait of a kabuki actor in a red collar by Utagawa Hirosada',
   },

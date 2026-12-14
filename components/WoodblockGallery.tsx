@@ -1,7 +1,8 @@
-import WoodblockCollection from './WoodblockCollection'
-import { woodblockYears } from './woodblockYears'
+import { woodblockEditions } from '@/lib/shopify'
 import { localArchive } from '@/lib/woodblock-gallery'
+import WoodblockCollection from './WoodblockCollection'
 
-export default function WoodblockGallery() {
-  return <WoodblockCollection years={woodblockYears} archive={localArchive} />
+export default async function WoodblockGallery() {
+  const editions = await woodblockEditions()
+  return <WoodblockCollection archive={localArchive} editions={editions} />
 }

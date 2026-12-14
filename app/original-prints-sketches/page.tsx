@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { printTabs, tabMetadata } from '@/lib/categories'
 import StoreCatalog from '@/components/StoreCatalog'
-import { woodblockYears } from '@/components/woodblockYears'
+import { woodblockSections } from '@/components/woodblockYears'
 import OriginalPrintsContent from './OriginalPrintsContent'
 import WoodblockGallery from '@/components/WoodblockGallery'
 
@@ -16,9 +16,8 @@ export async function generateMetadata({ searchParams }: PageProps<'/original-pr
 export default function OriginalPrintsPage() {
   return (
     <StoreCatalog handles={[
-      'studio-edition-woodblocks', 'woodblocks', 'woodblocks-sacred-ground', ...woodblockYears.map(year => `woodblocks-${year}`),
-      'the-sterling-project', 'japanese-woodblocks', 'serigraphs', 'etchings',
-      'watercolor-sketches-for-sale', 'watercolors-page-gallery', 'watercolors-gallery',
+      ...woodblockSections.map(section => section.handle),
+      'serigraphs', 'etchings', 'watercolor-sketches-for-sale',
     ]}>
       <OriginalPrintsContent woodblocks={<WoodblockGallery />} />
     </StoreCatalog>

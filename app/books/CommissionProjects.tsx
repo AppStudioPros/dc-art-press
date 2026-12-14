@@ -1,8 +1,6 @@
 'use client'
 
-import ProductGrid, { useListings } from '@/components/ProductGrid'
-import { woodblockImageAtWidth } from '@/lib/woodblock-images'
-import { Purchase } from '@/components/Cart'
+import GalleryGrid, { type Artwork } from '@/components/GalleryGrid'
 import Image from 'next/image'
 import ItemPreview from '@/components/ItemPreview'
 
@@ -17,14 +15,32 @@ const commissions = [
   { year: 2013, title: 'Touch Of Spring', client: 'Academy of Life Underwriting', type: 'Folio with woodblock', image: 'commission-touch-of-spring' },
 ]
 
+const paintings = [
+  { title: "Traverse Peak", src: '/images/galleries/benson-traverse-peak.webp', description: "A view of Traverse Peak from the Vail Golf Course." },
+  { title: "Crested Butte", src: '/images/galleries/benson-crested-butte.webp', description: "Crested Butte seen from Washington Gulch." },
+  { title: "West Sopris Peak", src: '/images/galleries/benson-west-sopris-peak.webp', description: "West Sopris Peak in spring." },
+  { title: "Ashcroft", src: '/images/galleries/benson-ashcroft.webp', description: "A view of the historic town of Ashcroft." },
+  { title: "Mount of the Holy Cross", src: '/images/galleries/benson-mount-of-the-holy-cross.webp' },
+  { title: "Crestone", src: '/images/galleries/benson-crestone.webp', description: "Crestone seen from the San Luis Lakes." },
+  { title: "Mt Daly", src: '/images/galleries/benson-mt-daly.webp', description: "Mount Daly during morning showers." },
+  { title: "Officer's Gulch", src: '/images/galleries/benson-officers-gulch.webp', description: "Officer's Gulch in the Ten Mile Range." },
+  { title: "Mount Blue Sky", src: '/images/galleries/benson-mount-blue-sky.webp', description: "A summer day below Mount Blue Sky, formerly known as Mount Evans." },
+]
+
+const galleries: Record<string, Artwork[]> = {
+  'commission-fishing-map': Array.from({ length: 14 }, (_, index) => {
+    const number = String(index + 1).padStart(2, '0')
+    return {
+      title: `Eagle Rock Ranch Watercolor Sketch ${number}`,
+      src: `/images/galleries/eagle-rock-ranch-watercolor-sketch-${number}.webp`,
+      details: 'Field watercolor · 8 × 6 in.',
+      description: 'A study along the Tarryall River for the Eagle Rock Ranch fishing map.',
+    }
+  }),
+  'commission-benson-hotel': paintings.map(work => ({ ...work, details: 'Vinyl acrylic · 22 × 14 in.' })),
+}
+
 export default function CommissionProjects() {
-  const projects = useListings('commissions')
-  const sketches = useListings('eagle-rock-ranch-watercolor-sketches')
-  const paintings = useListings('benson-hotel-paintings')
-  const galleries: Record<string, typeof sketches> = {
-    'commission-fishing-map': sketches,
-    'commission-benson-hotel': paintings,
-  }
   return (
     <>
       <p style={{ maxWidth: '700px', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
@@ -34,41 +50,37 @@ export default function CommissionProjects() {
         For commissions, special projects, and one-of-a-kind collaborations, contact <a href="mailto:Leon@DCArtPress.com" style={{ color: 'var(--accent)' }}>Leon@DCArtPress.com</a> or call <a href="tel:3039562994" style={{ color: 'var(--accent)' }}>303 956-2994</a>.
       </p>
       <hr className="dc-rule" />
-      {(projects ?? commissions).map(project => {
-        const c = commissions.find(item => item.title === project.title)
-        const product = 'handle' in project ? project : undefined
-        const src = product?.image ?? (c && `/images/project-previews/${c.image}.webp`)
-        const title = project.title
-        const alt = c?.alt ?? product?.alt ?? title
-        const works = c && galleries[c.image]
+      {commissions.map(c => {
+        const src = `/images/project-previews/${c.image}.webp`
+        const title = c.title
+        const alt = c.alt ?? title
+        const works = galleries[c.image]
 
         return (
-          <section key={product?.handle ?? title}>
+          <section key={c.image}>
             <div className="dc-grid-2-sm" style={{ padding: '2rem 0', borderBottom: '1px solid var(--border)' }}>
               <ItemPreview
                 group="Commissions"
                 title={title}
-                product={product}
                 src={src}
                 alt={alt}
-                details={c && `${c.year} · ${c.client}`}
-                description={product?.description || c?.type}
+                details={`${c.year} · ${c.client}`}
+                description={c.type}
                 style={{ position: 'relative', height: '220px', backgroundColor: 'var(--card-bg)', borderRadius: '2px' }}
               >
-                {src ? <Image src={src.startsWith('https:') ? woodblockImageAtWidth(src, 800) : src} unoptimized={src.startsWith('https:')} alt={alt} fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'contain' }} /> : title}
+                <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'contain' }} />
               </ItemPreview>
               <div>
-                <p style={{ fontSize: '0.75rem', color: '#999', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.3rem' }}>{c?.year}</p>
+                <p style={{ fontSize: '0.75rem', color: '#999', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.3rem' }}>{c.year}</p>
                 <h2 style={{ fontFamily: 'var(--font-avenir), serif', color: 'var(--accent)', fontSize: '1.3rem', marginBottom: '0.3rem' }}>{title}</h2>
-                <p style={{ fontSize: '0.85rem', color: 'var(--accent)', marginBottom: '0.5rem' }}>{c?.client}</p>
-                <p style={{ fontSize: '0.9rem' }}>{c?.type ?? product?.description}</p>
-                {product && <Purchase product={product} />}
+                <p style={{ fontSize: '0.85rem', color: 'var(--accent)', marginBottom: '0.5rem' }}>{c.client}</p>
+                <p style={{ fontSize: '0.9rem' }}>{c.type}</p>
               </div>
             </div>
             {works && works.length > 0 && (
               <details style={{ padding: '1rem 0' }}>
-                <summary className="collection-link">View {c?.client} artwork</summary>
-                <ProductGrid products={works} group={title} />
+                <summary className="collection-link">View {c.client} artwork</summary>
+                <GalleryGrid works={works} group={title} />
               </details>
             )}
           </section>

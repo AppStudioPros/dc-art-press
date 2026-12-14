@@ -4,16 +4,31 @@ import Image from 'next/image'
 import { useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import CategoryTabs from '@/components/CategoryTabs'
+import GalleryGrid from '@/components/GalleryGrid'
+import WoodblockPrintGrid from '@/components/WoodblockPrintGrid'
 import ItemPreview from '@/components/ItemPreview'
 import ProductGrid, { useListings } from '@/components/ProductGrid'
 import styles from '@/components/WoodblockCollection.module.css'
 import { moreTabs } from '@/lib/categories'
 import { collections } from './collections'
 
+function CollectionItems({ active }: { active: (typeof collections)[number] }) {
+  const products = useListings(...(active.artwork ? [] : [active.handle]))
+  if (!active.artwork) return <ProductGrid products={products} group={active.title} />
+  if (active.handle === 'a-japanese-sketchbook') {
+    return (
+      <>
+        <p className={styles.intro}>{active.desc}</p>
+        <GalleryGrid works={active.artwork} group={active.title} />
+      </>
+    )
+  }
+  return <WoodblockPrintGrid prints={active.artwork} label={active.title} showNotes />
+}
+
 function Collections() {
   const selected = useSearchParams().get('collection')
   const active = collections.find(item => item.handle === selected)
-  const products = useListings(...(active ? [active.handle] : []))
   const picker = useRef<HTMLSelectElement>(null)
 
   function browse(handle: string) {
@@ -42,7 +57,7 @@ function Collections() {
       </header>
       <hr className="dc-rule" />
       {active ? (
-        <ProductGrid key={active.handle} products={products} group={active.title} />
+        <CollectionItems key={active.handle} active={active} />
       ) : (
         <div className="art-grid">
           {collections.map(item => (

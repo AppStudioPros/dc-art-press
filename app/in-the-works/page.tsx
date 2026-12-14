@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import StoreCatalog from '@/components/StoreCatalog'
+import { Suspense } from 'react'
 import DevotionFolio from './DevotionFolio'
 import styles from './DevotionFolio.module.css'
 
@@ -28,10 +28,6 @@ export default function InTheWorksPage() {
             <dd>Sixteen folios and two artist proofs. Each folio holds seven hand-printed works on 14 × 11-inch paper.</dd>
           </div>
           <div>
-            <dt>Pricing</dt>
-            <dd>The studio estimated $2,600 for the set of seven prints.</dd>
-          </div>
-          <div>
             <dt>Exhibition</dt>
             <dd>
               The opening reception was October 16, 2026, at <a href="https://mclarryfineart.com/exhibitions">McLarry Fine Art</a> in Santa Fe, New Mexico. Select woodblocks were offered individually at the opening.
@@ -39,11 +35,9 @@ export default function InTheWorksPage() {
           </div>
         </dl>
       </header>
-      <StoreCatalog handles={[
-        'a-tradition-of-devotion-folio-prints', 'a-tradition-of-devotion-watercolors', 'a-tradition-of-devotion-large-woodblocks',
-      ]}>
+      <Suspense>
         <DevotionFolio />
-      </StoreCatalog>
+      </Suspense>
     </article>
   )
 }

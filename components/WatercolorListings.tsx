@@ -1,48 +1,40 @@
 'use client'
 
-import Image from 'next/image'
-import ProductGrid, { ProductCard, useListings } from './ProductGrid'
-import ItemPreview from '@/components/ItemPreview'
+import ProductGrid, { useListings } from './ProductGrid'
+import { GalleryCard, type Artwork } from './GalleryGrid'
 import WatercolorGalleryBrowser from './WatercolorGalleryBrowser'
 
-const gallery = [
-  { title: 'Mt. Sopris Morning', src: '/images/watercolors/watercolor-mt-sopris-morning.png', details: '14.5 × 19 in. on cotton rag board' },
-  { title: 'From Will Rogers Shrine', src: '/images/watercolors/watercolor-will-rogers-shrine.png', details: '18.5 × 13 in. on cotton rag board' },
-  { title: 'Lupines', src: '/images/watercolors/watercolor-lupines.png', details: '9 × 8 in. on Arches paper' },
-  { title: 'Frozen Butte', src: '/images/watercolors/watercolor-frozen-butte.png', details: '17 × 13 in. on Arches cold press board' },
-  { title: 'Snow Squall', src: '/images/watercolors/watercolor-snow-squall.png', details: '12 × 18 in. on heavy Arches watercolor board' },
-  { title: 'October — Vail Valley', src: '/images/watercolors/watercolor-october-vail-valley.png', details: '18 × 12 in. on Arches rough watercolor paper' },
-  { title: 'May — San Luis Lakes', src: '/images/watercolors/watercolor-san-luis-lakes.png', details: '18 × 12 in. on Arches rough watercolor paper' },
-  { title: 'Summer Cabin', src: '/images/watercolors/watercolor-summer-cabin.png' },
-  ...Array.from({ length: 20 }, (_, index) => {
-    const number = index + 1
-    const extension = number === 20 ? 'png' : 'jpg'
-    return { title: `Watercolor Study ${number}`, src: `/images/watercolors/wc-gallery-${number}.${extension}` }
-  }),
+const gallery: Artwork[] = [
+  { title: "March — Hay Barn", src: '/images/galleries/summer-cabin.webp', details: '18 × 12 in. · Arches rough watercolor paper' },
+  { title: "Frozen Butte", src: '/images/galleries/frozen-butte.webp', details: '17 × 13 in. · Arches Cold Press Board' },
+  { title: "From Will Rogers Shrine", src: '/images/galleries/from-will-rogers-shrine.webp', details: '18.5 × 13 in. · cotton rag board' },
+  { title: "May — San Luis Lakes", src: '/images/galleries/may-san-luis-lakes.webp', details: '18 × 12 in. · Arches rough watercolor paper' },
+  { title: "October — Vail Valley", src: '/images/galleries/october-vail-valley.webp', details: '18 × 12 in. · Arches rough watercolor paper' },
+  { title: "Lupines", src: '/images/galleries/lupines.webp', details: '9 × 8 in. · Arches paper' },
+  { title: "Snow Squall", src: '/images/galleries/snow-squall.webp', details: '12 × 18 in. · heavy Arches watercolor board' },
+  { title: "Mt. Sopris Morning", src: '/images/galleries/mt-sopris-morning.webp', details: '14.5 × 19 in. · cotton rag board' },
+  { title: "June — La Sauces", src: '/images/galleries/june-la-sauces.webp', details: '18 × 12 in. · Arches rough watercolor paper' },
+  { title: "January — Ten Mile Range", src: '/images/galleries/january-ten-mile-range.webp', details: '18 × 12 in. · Arches rough watercolor paper' },
+  { title: "July Gore Range Sunrise", src: '/images/galleries/july-gore-range-sunrise.webp', details: '18 × 12 in. · Arches rough watercolor paper' },
+  { title: "From Swan Mountain", src: '/images/galleries/from-swan-mountain.webp', details: '22 × 14 in. · Arches rough watercolor paper' },
+  { title: "Couse's Fireplace", src: '/images/galleries/couses-fireplace.webp', details: '8 × 6 in. · Couse Studio watercolor folio' },
+  { title: "Blue Bench", src: '/images/galleries/blue-bench.webp', details: '8 × 6 in. · Couse Studio watercolor folio' },
+  { title: "Couse's Desk", src: '/images/galleries/couses-desk.webp', details: '8 × 6 in. · Couse Studio watercolor folio' },
+  { title: "Acoma Pueblo", src: '/images/galleries/acoma-pueblo-watercolor.webp', details: '18 × 12 in. · Arches rough paper' },
+  { title: "August — Glenwood Canyon", src: '/images/galleries/august-glenwood-canyon.webp', details: '18 × 12 in. · Arches rough watercolor paper' },
+  { title: "Golden Sentinels", src: '/images/galleries/golden-sentinels.webp', details: '18 × 12 in. · Arches rough watercolor paper' },
+  { title: "Couse Studio Interior", src: '/images/galleries/couse-studio-interior.webp', details: '8 × 6 in. · Couse Studio watercolor folio' },
+  { title: "Couse's Easel", src: '/images/galleries/couses-easel-watercolor.webp', details: '8 × 6 in. · Couse Studio watercolor folio' },
+  ...[1, 2, 3, 4, 5, 8, 11, 13, 19].map(number => ({
+    title: `Watercolor Study ${number}`,
+    src: `/images/watercolors/wc-gallery-${number}.jpg`,
+  })),
 ]
-type Watercolor = { title: string; src: string; details?: string }
-
-function WatercolorCard({ group, title, src, details }: Watercolor & { group: string }) {
-  const alt = `${title} — watercolor by Leon Loughridge`
-
-  return (
-    <div className="art-card">
-      <ItemPreview group={group} title={title} src={src} alt={alt} details={details}>
-        <Image src={src} alt={alt} width={300} height={220} style={{ width: '100%', height: '180px', objectFit: 'contain', background: '#F0EEE2', display: 'block' }} />
-      </ItemPreview>
-      <h4>{title}</h4>
-    </div>
-  )
-}
 
 export function WatercolorGallery() {
-  const products = useListings('watercolors-page-gallery', 'watercolors-gallery')
-  const group = 'Watercolors Gallery'
-  const studies = products?.length ? gallery.slice(8) : gallery
   return (
     <WatercolorGalleryBrowser>
-      {products?.map(product => <ProductCard key={product.handle} group={group} product={product} compact />)}
-      {studies.map(item => <WatercolorCard key={item.src} group={group} {...item} />)}
+      {gallery.map(work => <GalleryCard key={work.src} work={work} group="Watercolors Gallery" compact />)}
     </WatercolorGalleryBrowser>
   )
 }

@@ -2,32 +2,62 @@
 
 import { useSearchParams } from 'next/navigation'
 import type { ArchivePrint } from '@/lib/woodblock-gallery'
-
+import { inStockFirst, type Product } from '@/lib/store'
+import { sacredGroundGallery, otherWoodblockGallery } from '@/lib/print-galleries'
+import { woodblockSections } from './woodblockYears'
 import { useId } from 'react'
-import ProductGrid, { useListings } from './ProductGrid'
+import ProductGrid, { useCatalog } from './ProductGrid'
 import WoodblockPrintGrid from './WoodblockPrintGrid'
 import styles from './WoodblockCollection.module.css'
 
+// Sold-out editions identified in the original 2015 gallery and 2017 price list.
+const historicalSellouts = new Set([
+  'woodblock-2015-mountain-cathedral',
+  'woodblock-2015-gnarled-aspen',
+  'woodblock-2015-gilded-adobe-at-trampas',
+  'woodblock-2017-gorge-trail',
+  'woodblock-2017-moon-over-gorge',
+  'woodblock-2017-wild-horses-below-mt-blanca',
+  'woodblock-2018-bear-clouds',
+  'woodblock-2018-middle-of-the-earth',
+])
+
+const options = [
+  woodblockSections[0],
+  { value: 'all', label: 'All Woodblocks' },
+  ...woodblockSections.slice(1),
+  { value: 'other', label: 'Other Woodblocks' },
+]
+
 type Props = {
-  years: number[]
   archive: ArchivePrint[]
+  editions: Product[] | null
 }
 
-export default function WoodblockCollection({ years, archive }: Props) {
+export default function WoodblockCollection({ archive, editions }: Props) {
   const id = useId()
+  const catalog = useCatalog()
   const requestedYear = useSearchParams().get('year')
-  const year = years.find(value => String(value) === requestedYear)
-  const prints = year ? archive.filter(print => print.year === year) : []
-
-  const options = [
-    { value: '', handle: 'studio-edition-woodblocks', label: 'Studio Editions' },
-    { value: 'all', handle: 'woodblocks', label: 'All Woodblocks' },
-    { value: 'sacred-ground', handle: 'woodblocks-sacred-ground', label: 'Sacred Ground' },
-    ...years.map(value => ({ value: String(value), handle: `woodblocks-${value}`, label: String(value) })),
-  ]
   const selected = options.find(option => option.value === requestedYear) ?? options[0]
-  const products = useListings(selected.handle)
+  const all = selected.value === 'all'
+  const sections = woodblockSections.filter(section => all || section.value === selected.value)
+  const year = Number(selected.value)
   const group = year ? `Woodblocks ${year}` : selected.label
+  const listings = sections.flatMap(section => catalog[section.handle] ?? [])
+  const gallery = []
+  let missing = sections.some(section => !catalog[section.handle])
+  if (all || selected.value === 'sacred-ground') gallery.push(...sacredGroundGallery)
+  if (all || selected.value === 'other') {
+    const assigned = new Set(woodblockSections.flatMap(({ handle }) => catalog[handle]?.map(item => item.handle) ?? []))
+    if (!editions) missing = true
+    else listings.push(...editions.filter(item => !assigned.has(item.handle)))
+    gallery.push(...otherWoodblockGallery)
+  }
+  const products = inStockFirst(listings.map(product => {
+    if (!product.variants.length && historicalSellouts.has(product.handle)) return { ...product, soldOut: true }
+    return product
+  }))
+  const prints = year && missing ? archive.filter(print => print.year === year) : []
 
   function browse(value: string) {
     const url = new URL(window.location.href)
@@ -58,7 +88,8 @@ export default function WoodblockCollection({ years, archive }: Props) {
           </a>
         </p>
       )}
-      <ProductGrid key={selected.handle} group={group} products={products}
+      {missing && (products.length > 0 || gallery.length > 0) && <p role="status">Some prints are temporarily unavailable. Please try again shortly.</p>}
+      <ProductGrid key={selected.value} group={group} products={missing && !products.length ? null : products} gallery={gallery}
         fallback={prints.length ? <WoodblockPrintGrid prints={prints} /> : undefined} />
     </section>
   )

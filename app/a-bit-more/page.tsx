@@ -19,7 +19,7 @@ export default function ABitMorePage() {
       <PageHero title="A Bit More" subtitle="Ephemera, booklets, and prints and drawings from Leon’s collection." />
       <div className="page-wrap" style={{ padding: '2rem' }}>
         <StoreCatalog handles={[
-          'ephemera', 'ephemera-store', 'booklets-publications', ...collections.map(item => item.handle),
+          'ephemera', 'ephemera-store', 'booklets-publications', ...collections.filter(item => !item.artwork).map(item => item.handle),
         ]}>
           <MoreCollections />
         </StoreCatalog>
