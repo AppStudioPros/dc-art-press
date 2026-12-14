@@ -144,18 +144,3 @@ export const collection = cache((handle: string) => readListings(handle, async a
   )
   return data.collection?.products ?? null
 }))
-
-// Include individually listed editions whose collection or year has yet to be assigned.
-export const woodblockEditions = cache(async () => {
-  const listings = await readListings('Woodblock editions', async after => {
-    const data = await storefront<{ products: Page<Listing> }>(`
-      query WoodblockEditions($after: String) {
-        products(first: 80, after: $after, query: "product_type:Woodblock") {
-          ${listingFields}
-        }
-      }
-    `, { after }, true)
-    return data.products
-  })
-  return listings?.filter(item => item.variants.length || item.soldOut) ?? null
-})

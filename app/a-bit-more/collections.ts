@@ -1,4 +1,5 @@
 import { japaneseWorks, sterlingWorks } from '@/lib/vintage-woodblocks'
+import { otherWoodblockGallery } from '@/lib/print-galleries'
 import type { Artwork } from '@/components/GalleryGrid'
 
 const sketchbook: Artwork[] = [
@@ -20,7 +21,7 @@ const sketchbook: Artwork[] = [
   { title: 'Page 16', src: '/images/galleries/sketchbook-16.webp', description: "Hakusan, cherry blossom viewing." },
 ]
 
-export const collections = [
+export const printCollections = [
   {
     handle: 'pawel-kontny-drawings',
     title: 'Pawel Kontny Drawings', desc: 'A collection of drawings by Pawel Kontny.',
@@ -36,6 +37,24 @@ export const collections = [
     title: '20th Century Prints & Drawings', desc: 'Collected prints and drawings from the 20th century.',
     img: '/images/books/rdavey.jpg', alt: 'Randall Davey etching of jockeys on racehorses',
   },
+] as const
+
+export const galleries = [
+  {
+    handle: 'woodblocks', artwork: otherWoodblockGallery,
+    title: 'Woodblocks', desc: 'Warm Evening and five woodblock illustrations from Gorge Songs.',
+    img: '/images/woodblocks/warm-evening-9x6.jpg', alt: 'Warm Evening, a woodblock by Leon Loughridge',
+  },
+  {
+    handle: 'watercolors',
+    title: 'Watercolors', desc: 'Paintings and studies from the mountains, valleys and studios of the Southwest.',
+    img: '/images/galleries/frozen-butte.webp', alt: 'Frozen Butte, a watercolor by Leon Loughridge',
+  },
+  {
+    handle: 'commissions',
+    title: 'Commissions', desc: 'Maps, paintings, prints and hand-bound books made for clients.',
+    img: '/images/project-previews/commission-fishing-map.webp', alt: 'Watercolor study for the Eagle Rock Ranch fishing map',
+  },
   {
     handle: 'a-japanese-sketchbook', artwork: sketchbook,
     title: 'A Japanese Sketchbook', desc: 'Hanawa Yoshimasa painted these pages on thin washi paper during a three-day ascent of Mount Hakusan in 1918.',
@@ -44,11 +63,13 @@ export const collections = [
   {
     handle: 'the-sterling-project', artwork: sterlingWorks,
     title: 'The Sterling Project', desc: 'Prints from The Sterling Project series.',
+    introduction: 'In 1936, Colorado artists began a two-year WPA project depicting the state’s history in woodblock prints. These 13 prints from Leon and Joan Loughridge’s collection measure 12½ × 17½ inches. The project folder is the last item in the gallery.',
     img: '/images/collections/sterling-project.jpg', alt: 'Woodblock print from The Sterling Project series',
   },
   {
     handle: 'japanese-woodblocks', artwork: japaneseWorks,
     title: 'Japanese Woodblocks (1820–1960)', desc: 'Vintage Japanese woodblock prints from the collection.',
+    introduction: 'In these prints from Leon Loughridge’s collection, the artist designed the image, the engraver carved the blocks, and the printer brought the colors together on paper.',
     img: '/images/collections/hirosada.jpg', alt: 'Woodblock portrait of a kabuki actor in a red collar by Utagawa Hirosada',
   },
-]
+] as const

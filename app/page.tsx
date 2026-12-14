@@ -27,7 +27,7 @@ const categories = [
   { label: 'Editioned Books', href: '/books#browse-books', desc: 'A collection of hand printed and bound books in small editions.', img: '/images/books/traveling-watercolors-cover.jpg' },
   { label: 'Serigraphs', href: '/original-prints-sketches?tab=serigraphs#browse-prints', desc: 'Hand printed serigraphs in small editions.', img: '/images/serigraphs/summer-garden.jpg' },
   { label: 'Etchings', href: '/original-prints-sketches?tab=etchings#browse-prints', desc: 'Intaglio prints using various techniques.', img: '/images/etchings/grey-day.jpg' },
-  { label: 'Collections', href: '/a-bit-more?tab=collections#browse-more', desc: 'Various collections of vintage prints and originals.', img: '/images/collections/horse-racing-etching.jpg' },
+  { label: 'Galleries', href: '/a-bit-more?tab=galleries#browse-more', desc: 'Woodblocks, watercolors, commissions and vintage prints.', img: '/images/collections/hirosada.jpg' },
   { label: 'Watercolors', href: '/original-prints-sketches?tab=watercolors#browse-prints', desc: 'Studio watercolor and watercolor sketches.', img: '/images/watercolors/forest-watercolor.jpg' },
 ]
 

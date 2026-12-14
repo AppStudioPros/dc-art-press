@@ -138,9 +138,9 @@ function SpecialCollections() {
       </p>
       <div style={{ borderTop: '1px solid var(--border)' }}>
         {[
-          { name: 'Japanese Prints', href: '/original-prints-sketches?tab=vintage-woodblocks&collection=japanese#browse-prints', img: '/images/collections/hirosada.jpg', alt: 'Japanese woodblock print by Utagawa Hirosada' },
-          { name: 'Kondo Chihiro', href: '/a-bit-more?tab=collections&collection=kondo-chihiro#browse-more', img: '/images/collections/kondo-chihiro.jpg', alt: 'Print by Kondo Chihiro depicting a figure in a robe' },
-          { name: 'Collection Overview', href: '/a-bit-more?tab=collections#browse-more', img: '/images/collections/horse-racing-etching.jpg', alt: 'Etching of galloping racehorses from the Dry Creek Art Press collection' },
+          { name: 'Japanese Prints', href: '/a-bit-more?tab=galleries&collection=japanese-woodblocks#browse-more', img: '/images/collections/hirosada.jpg', alt: 'Japanese woodblock print by Utagawa Hirosada' },
+          { name: 'Kondo Chihiro', href: '/a-bit-more?tab=prints-drawings&collection=kondo-chihiro#browse-more', img: '/images/collections/kondo-chihiro.jpg', alt: 'Print by Kondo Chihiro depicting a figure in a robe' },
+          { name: 'Prints & Drawings', href: '/a-bit-more?tab=prints-drawings#browse-more', img: '/images/collections/horse-racing-etching.jpg', alt: 'Etching of galloping racehorses from the Dry Creek Art Press collection' },
         ].map(c => (
           <div key={c.name} style={{ padding: '1.5rem 0', borderBottom: '1px solid var(--border)' }}>
             <ItemPreview group="Special Collections" title={c.name} src={c.img} alt={c.alt} style={{ width: '100%', marginBottom: '1rem' }}>

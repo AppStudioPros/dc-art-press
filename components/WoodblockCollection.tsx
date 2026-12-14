@@ -2,8 +2,8 @@
 
 import { useSearchParams } from 'next/navigation'
 import type { ArchivePrint } from '@/lib/woodblock-gallery'
-import { inStockFirst, type Product } from '@/lib/store'
-import { sacredGroundGallery, otherWoodblockGallery } from '@/lib/print-galleries'
+import { inStockFirst } from '@/lib/store'
+import { sacredGroundGallery } from '@/lib/print-galleries'
 import { woodblockSections } from './woodblockYears'
 import { useId } from 'react'
 import ProductGrid, { useCatalog } from './ProductGrid'
@@ -26,15 +26,9 @@ const options = [
   woodblockSections[0],
   { value: 'all', label: 'All Woodblocks' },
   ...woodblockSections.slice(1),
-  { value: 'other', label: 'Other Woodblocks' },
 ]
 
-type Props = {
-  archive: ArchivePrint[]
-  editions: Product[] | null
-}
-
-export default function WoodblockCollection({ archive, editions }: Props) {
+export default function WoodblockCollection({ archive }: { archive: ArchivePrint[] }) {
   const id = useId()
   const catalog = useCatalog()
   const requestedYear = useSearchParams().get('year')
@@ -44,15 +38,8 @@ export default function WoodblockCollection({ archive, editions }: Props) {
   const year = Number(selected.value)
   const group = year ? `Woodblocks ${year}` : selected.label
   const listings = sections.flatMap(section => catalog[section.handle] ?? [])
-  const gallery = []
-  let missing = sections.some(section => !catalog[section.handle])
-  if (all || selected.value === 'sacred-ground') gallery.push(...sacredGroundGallery)
-  if (all || selected.value === 'other') {
-    const assigned = new Set(woodblockSections.flatMap(({ handle }) => catalog[handle]?.map(item => item.handle) ?? []))
-    if (!editions) missing = true
-    else listings.push(...editions.filter(item => !assigned.has(item.handle)))
-    gallery.push(...otherWoodblockGallery)
-  }
+  const gallery = all || selected.value === 'sacred-ground' ? sacredGroundGallery : []
+  const missing = sections.some(section => !catalog[section.handle])
   const products = inStockFirst(listings.map(product => {
     if (!product.variants.length && historicalSellouts.has(product.handle)) return { ...product, soldOut: true }
     return product
@@ -70,7 +57,7 @@ export default function WoodblockCollection({ archive, editions }: Props) {
     <section aria-labelledby={`${id}-heading`}>
       <header className={styles.intro}>
         <h2 id={`${id}-heading`} className={styles.title}>Woodblocks</h2>
-        <p>I carve my designs into wood and print them by hand, building the image one color at a time. Browse my Studio Editions or choose a year to explore earlier work.</p>
+        <p>I carve my designs into wood and print them by hand, building the image one color at a time. Browse my Studio Editions, explore Sacred Ground or choose a year to see earlier work.</p>
         <label className={styles.filter}>
           Browse
           <select value={selected.value} onChange={event => browse(event.target.value)}>

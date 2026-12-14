@@ -12,7 +12,7 @@ export async function generateMetadata({ searchParams }: PageProps<'/books'>): P
   const porto = !category && book === 'esbocos-do-porto'
   return {
     title: category?.title ?? (porto ? 'Esbocos do Porto' : 'Books & Publications'),
-    description: 'Browse hand-printed books, exhibit catalogs, and commissioned publications by Leon Loughridge at Dry Creek Art Press.',
+    description: 'Browse hand-printed books, small editions and exhibit catalogs by Leon Loughridge at Dry Creek Art Press.',
     alternates: { canonical: category?.canonical ?? (porto ? '/books?book=esbocos-do-porto' : '/books') },
   }
 }
@@ -20,7 +20,7 @@ export async function generateMetadata({ searchParams }: PageProps<'/books'>): P
 export default function BooksPage() {
   return (
     <>
-      <PageHero title="Books &amp; Publications" subtitle="Hand-printed editions, small studio books, exhibit catalogs, and commission booklets." />
+      <PageHero title="Books &amp; Publications" subtitle="Hand-printed editions, small studio books and exhibit catalogs." />
       <div className="page-wrap" style={{ padding: '2rem' }}>
         <StoreCatalog handles={['editioned-books', 'small-edition-books', 'exhibit-catalogs', 'open-edition-books']}>
           <BooksContent />

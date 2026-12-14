@@ -1,5 +1,5 @@
-export const printTabs = ['Woodblocks', 'Vintage Woodblocks', 'Serigraphs', 'Etchings', 'Watercolors'] as const
-export const moreTabs = ['Ephemera', 'Booklets & Publications', 'Collections'] as const
+export const printTabs = ['Woodblocks', 'Serigraphs', 'Etchings', 'Watercolors'] as const
+export const moreTabs = ['Ephemera', 'Booklets & Publications', 'Prints & Drawings', 'Galleries'] as const
 export const aboutTabs = ['About The Studio', 'About The Process', 'Exhibiting Galleries', 'Special Collections'] as const
 
 export function tabSlug(tab: string) {

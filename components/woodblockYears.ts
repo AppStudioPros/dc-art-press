@@ -4,4 +4,5 @@ export const woodblockSections = [
   { value: '', handle: 'studio-edition-woodblocks', label: 'Studio Editions' },
   { value: 'sacred-ground', handle: 'woodblocks-sacred-ground', label: 'Sacred Ground' },
   ...woodblockYears.map(year => ({ value: String(year), handle: `woodblocks-${year}`, label: String(year) })),
+  { value: 'other', handle: 'other-woodblocks', label: 'Other Woodblocks' },
 ]

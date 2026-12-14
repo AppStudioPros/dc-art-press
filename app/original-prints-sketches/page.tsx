@@ -3,13 +3,14 @@ import { printTabs, tabMetadata } from '@/lib/categories'
 import StoreCatalog from '@/components/StoreCatalog'
 import { woodblockSections } from '@/components/woodblockYears'
 import OriginalPrintsContent from './OriginalPrintsContent'
-import WoodblockGallery from '@/components/WoodblockGallery'
+import WoodblockCollection from '@/components/WoodblockCollection'
+import { localArchive } from '@/lib/woodblock-gallery'
 
 export async function generateMetadata({ searchParams }: PageProps<'/original-prints-sketches'>): Promise<Metadata> {
   const { tab } = await searchParams
   return {
     ...tabMetadata('/original-prints-sketches', 'Original Prints & Sketches', printTabs, tab),
-    description: 'Browse Studio Edition woodblocks, annual woodblock galleries, serigraphs, etchings and watercolors by Leon Loughridge, and explore his vintage woodblock collections.',
+    description: 'Browse Studio Editions, Sacred Ground, woodblocks by year, serigraphs, etchings and watercolor sketches by Leon Loughridge.',
   }
 }
 
@@ -19,7 +20,7 @@ export default function OriginalPrintsPage() {
       ...woodblockSections.map(section => section.handle),
       'serigraphs', 'etchings', 'watercolor-sketches-for-sale',
     ]}>
-      <OriginalPrintsContent woodblocks={<WoodblockGallery />} />
+      <OriginalPrintsContent woodblocks={<WoodblockCollection archive={localArchive} />} />
     </StoreCatalog>
   )
 }

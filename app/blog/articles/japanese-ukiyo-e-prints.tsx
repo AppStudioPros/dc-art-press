@@ -76,7 +76,7 @@ export default function Article() {
 
       <p>A fun and short read is <em>“Old Man Mad about Drawing : a Tale of Hokusai” by Francois Place</em>. And the book “The Printmakers Daughter” by Katherine Govier is a wonderful glimpse into the world of Japanese printmaking.</p>
 
-      <p>View some of the Japanese woodblocks in our collection at <Link href="/original-prints-sketches?tab=vintage-woodblocks&amp;collection=japanese#browse-prints"><u>https://www.dcartpress.com/collections</u></Link></p>
+      <p>View some of the Japanese woodblocks in our collection at <Link href="/a-bit-more?tab=galleries&amp;collection=japanese-woodblocks#browse-more"><u>Japanese Woodblocks</u></Link></p>
     </>
   )
 }

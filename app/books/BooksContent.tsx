@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import CategoryTabs from '@/components/CategoryTabs'
-import CommissionProjects from './CommissionProjects'
 import { inStockFirst } from '@/lib/store'
 import ProductGrid, { ProductCard, useListings } from '@/components/ProductGrid'
 import PortoIllustrations from './PortoIllustrations'
@@ -100,7 +99,6 @@ export default function BooksContent() {
           case 'Editioned Books': return <EditionedBooks />
           case 'Small Editions': return <PricedBooks small />
           case 'Exhibit Catalogs': return <PricedBooks small={false} />
-          case 'Commissions': return <CommissionProjects />
         }
       }}
     </CategoryTabs>

@@ -1,25 +1,34 @@
 import type { Metadata } from 'next'
+import { permanentRedirect } from 'next/navigation'
 import StoreCatalog from '@/components/StoreCatalog'
 import PageHero from '@/components/PageHero'
 import { moreTabs, tabMetadata } from '@/lib/categories'
-import { collections } from './collections'
+import { printCollections } from './collections'
 import MoreCollections from './MoreCollections'
 
 export async function generateMetadata({ searchParams }: PageProps<'/a-bit-more'>): Promise<Metadata> {
   const { tab } = await searchParams
   return {
     ...tabMetadata('/a-bit-more', 'A Bit More', moreTabs, tab),
-    description: 'Ephemera, booklets, calendars, and special collections from Dry Creek Art Press. Vintage Japanese prints, Pawel Kontny drawings, and more.',
+    description: 'Browse prints, drawings, booklets and ephemera from Dry Creek Art Press. Explore galleries of woodblocks, watercolors, commissioned artwork and vintage prints.',
   }
 }
 
-export default function ABitMorePage() {
+export default async function ABitMorePage({ searchParams }: PageProps<'/a-bit-more'>) {
+  const { tab, collection } = await searchParams
+  if (tab === 'collections' || (!tab && collection)) {
+    const target = printCollections.some(item => item.handle === collection) ? 'prints-drawings' : 'galleries'
+    const params = new URLSearchParams({ tab: target })
+    if (typeof collection === 'string') params.set('collection', collection)
+    permanentRedirect(`/a-bit-more?${params}#browse-more`)
+  }
+
   return (
     <>
-      <PageHero title="A Bit More" subtitle="Ephemera, booklets, and prints and drawings from Leon’s collection." />
+      <PageHero title="A Bit More" subtitle="Ephemera, booklets, collected prints and galleries of Leon’s work." />
       <div className="page-wrap" style={{ padding: '2rem' }}>
         <StoreCatalog handles={[
-          'ephemera', 'ephemera-store', 'booklets-publications', ...collections.filter(item => !item.artwork).map(item => item.handle),
+          'ephemera', 'ephemera-store', 'booklets-publications', ...printCollections.map(item => item.handle),
         ]}>
           <MoreCollections />
         </StoreCatalog>

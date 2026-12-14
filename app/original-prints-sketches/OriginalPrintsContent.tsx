@@ -5,10 +5,9 @@ import Link from 'next/link'
 import { printTabs } from '@/lib/categories'
 import CategoryTabs from '@/components/CategoryTabs'
 import ItemPreview from '@/components/ItemPreview'
-import VintageWoodblocks from '@/components/VintageWoodblocks'
 import PageHero from '@/components/PageHero'
 import PrintListings from '@/components/PrintListings'
-import { WatercolorGallery, WatercolorSketches } from '@/components/WatercolorListings'
+import { WatercolorSketches } from '@/components/WatercolorListings'
 
 function WatercolorsTab() {
   return (
@@ -16,8 +15,9 @@ function WatercolorsTab() {
       <h3 style={{ fontFamily: 'var(--font-fredericka), serif', color: 'var(--accent)', fontSize: '1.3rem', marginBottom: '0.5rem' }}>Watercolor Sketches For Sale</h3>
       <p style={{ fontSize: '0.82rem', fontStyle: 'italic', marginBottom: '1.5rem', color: '#777' }}>On-site watercolors from adventures around Colorado and New Mexico. Most are loose sheets without frame or matting.</p>
       <WatercolorSketches group="Watercolor Sketches For Sale" />
-      <hr className="dc-rule" />
-      <WatercolorGallery />
+      <Link href="/a-bit-more?tab=galleries&collection=watercolors#browse-more" className="collection-link">
+        View the watercolor gallery
+      </Link>
     </div>
   )
 }
@@ -59,7 +59,6 @@ export default function OriginalPrintsContent({ woodblocks }: { woodblocks: Reac
           {active => (
             <>
               {active === 'Woodblocks' && woodblocks}
-              {active === 'Vintage Woodblocks' && <VintageWoodblocks />}
 
               {/* Serigraphs */}
               {active === 'Serigraphs' && (
