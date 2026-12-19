@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { aboutTabs, moreTabs, printTabs, tabSlug } from '@/lib/categories'
 import { categories, posts } from './blog/posts'
 import { bookTabs } from './books/categories'
+import { press } from './publicity/press'
 
 const BASE = 'https://www.dcartpress.com'
 const now = new Date()
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     ...tabUrls('/about', aboutTabs),
     { url: `${BASE}/publicity`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    ...press.map(entry => ({ url: `${BASE}/publicity/${entry.slug}` })),
     { url: `${BASE}/a-bit-more`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     ...tabUrls('/a-bit-more', moreTabs),
     { url: `${BASE}/process`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },

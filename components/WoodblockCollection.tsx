@@ -28,6 +28,13 @@ const options = [
   ...woodblockSections.slice(1),
 ]
 
+const collectionDocuments: Record<string, { href: string; label: string }> = {
+  '2016': { href: '/pdfs/Woodblocks-2016-PriceList.pdf', label: 'Original 2016 price list (PDF)' },
+  '2017': { href: '/pdfs/Woodblocks-2017-PriceList.pdf', label: 'Original 2017 price list (PDF)' },
+  '2019': { href: '/pdfs/Woodblocks-2019-PriceList.pdf', label: 'Original 2019 price list (PDF)' },
+  'sacred-ground': { href: '/pdfs/SacredGround-WesternArtCollector.pdf', label: 'Sacred Ground in Western Art Collector (PDF)' },
+}
+
 export default function WoodblockCollection({ archive }: { archive: ArchivePrint[] }) {
   const id = useId()
   const catalog = useCatalog()
@@ -37,6 +44,7 @@ export default function WoodblockCollection({ archive }: { archive: ArchivePrint
   const sections = woodblockSections.filter(section => all || section.value === selected.value)
   const year = Number(selected.value)
   const group = year ? `Woodblocks ${year}` : selected.label
+  const document = collectionDocuments[selected.value]
   const listings = sections.flatMap(section => catalog[section.handle] ?? [])
   const gallery = all || selected.value === 'sacred-ground' ? sacredGroundGallery : []
   const missing = sections.some(section => !catalog[section.handle])
@@ -48,6 +56,7 @@ export default function WoodblockCollection({ archive }: { archive: ArchivePrint
 
   function browse(value: string) {
     const url = new URL(window.location.href)
+    url.searchParams.delete('product')
     if (value) url.searchParams.set('year', value)
     else url.searchParams.delete('year')
     window.history.replaceState(null, '', url)
@@ -68,11 +77,9 @@ export default function WoodblockCollection({ archive }: { archive: ArchivePrint
 
       <hr className="dc-rule" />
 
-      {year === 2016 && (
+      {document && (
         <p>
-          <a href="https://www.dcartpress.com/_files/ugd/72263d_263614916ae14ae2920c3bc25e6593ac.pdf">
-            Original 2016 price list (PDF)
-          </a>
+          <a href={document.href}>{document.label}</a>
         </p>
       )}
       {missing && (products.length > 0 || gallery.length > 0) && <p role="status">Some prints are temporarily unavailable. Please try again shortly.</p>}

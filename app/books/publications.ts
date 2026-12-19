@@ -1,6 +1,5 @@
 const originalSite = 'https://www.dcartpress.com'
 const productPages = `${originalSite}/product-page`
-const promoSheets = 'https://static.wixstatic.com/ugd'
 
 type Publication = {
   title: string
@@ -35,7 +34,7 @@ export const editionedBooks: EditionedBook[] = [
     title: 'Chaco Sojourn', year: 2021, price: 900, status: 'Available', notes: null,
     img: '/images/books/72263d_f2fe4ca47cd1471b99723c36ca9905b7~mv2.jpg', alt: 'Tufts of Stubborn Snow, a serigraph illustration from Chaco Sojourn',
     description: 'Four stories by Santa Fe poet John Macker trace different periods in the history of Chaco Canyon. Leon Loughridge illustrated the individually bound volumes with woodblocks and serigraphs. The set comes in a slipcase. Edition of 30.',
-    promoUrl: `${promoSheets}/72263d_a96a44c1114a4d38a4182fd205215c4a.pdf`,
+    promoUrl: '/pdfs/ChacoSojourn-Promo.pdf',
     bookstoreUrl: `${productPages}/chaco-sojourn`,
   },
   {
@@ -49,13 +48,13 @@ export const editionedBooks: EditionedBook[] = [
     title: 'Royal Road', year: 2016, status: 'Sold Out', notes: null,
     img: '/images/books/72263d_11fa10e4456840928209e3cfc2d42b22~mv2.jpg', alt: 'Graffiti, a woodblock illustration from Royal Road',
     description: 'Poetry by John Macker and woodblocks by Leon Loughridge trace the Camino Real de Tierra Adentro from El Paso, Texas, to San Juan, New Mexico. The 52-page hardcover includes fourteen full-page woodblocks. Edition of 30.',
-    promoUrl: `${promoSheets}/72263d_3e861fef62a1474c9c7600af20fe095f.pdf`,
+    promoUrl: '/pdfs/TheRoyalRoad-Promo.pdf',
   },
   {
     title: 'Las Montanas', year: 2009, status: 'Sold Out', notes: null,
     img: '/images/books/las-montanas.jpg', alt: 'Orange cliffs in the Diablo Canyon woodblock',
     description: 'Woodblocks by Leon Loughridge and poetry by John Macker evoke the mountains around Santa Fe, New Mexico. The 48-page hardcover pairs full-page prints of individual sites with poems. Edition of 30.',
-    promoUrl: `${promoSheets}/72263d_32d7b3b6030548cfa305a960514436dc.pdf`,
+    promoUrl: '/pdfs/LasMontanasDeSantaFe-Promo.pdf',
   },
   {
     title: 'The Flint Hills', year: 2008, price: 1200, status: 'Available', notes: 'Copies 1 and 5 of 30',
@@ -72,7 +71,7 @@ export const editionedBooks: EditionedBook[] = [
     title: 'Woodblocks of the Santa Fe Trail — New Mexico', year: 2008, price: 1400, status: '1 Available', notes: null,
     img: '/images/books/72263d_cd773b2bf05841feaf3770b556375a85~mv2.jpg', alt: 'Fort Union beneath a blue sky on the Santa Fe Trail',
     description: 'Leon Loughridge follows the Santa Fe Trail across New Mexico with thirteen full-page woodblocks and letterpress text about the sites. The 67-page hardcover was printed in an edition of 30.',
-    promoUrl: `${promoSheets}/72263d_661fe295f15347859139a999fe554aca.pdf`,
+    promoUrl: '/pdfs/WoodblocksOfTheSantaFeTrail-NewMexico-Promo.pdf',
     bookstoreUrl: `${productPages}/woodblocks-of-the-santa-fe-trail-new-mexico`,
   },
   {
@@ -84,13 +83,13 @@ export const editionedBooks: EditionedBook[] = [
     title: 'Chapels of San Luis', year: 2002, status: 'Sold Out', notes: null,
     img: '/images/books/chapels-of-san-luis.jpg', alt: 'Snow-covered chapel in the San Luis Valley',
     description: 'Leon Loughridge depicts the chapels along the Culebra River in Colorado’s San Luis Valley. The reduction woodblocks and letterpress text were printed on a 1934 Vandercook proof press. Edition of 14.',
-    promoUrl: `${promoSheets}/72263d_8081044856ef4a29914c7a3cd91fb4fe.pdf`,
+    promoUrl: '/pdfs/ChapelsOfSanLuis-Promo.pdf',
   },
   {
     title: 'Views of McNichols', year: 2000, price: 425, status: 'Available', notes: null,
     img: '/images/books/72263d_5b826715c7f54cc7944cd67a2b8006c7~mv2.jpg', alt: 'East Steps, a woodblock showing the McNichols Arena demolition',
     description: 'Eight prints document the demolition of Denver’s McNichols Arena. Leon Loughridge worked from sketches made on site and hand printed and bound the edition of 16.',
-    promoUrl: `${promoSheets}/72263d_c9e803d8e41b4830943bb59e657f6613.pdf`,
+    promoUrl: '/pdfs/ViewsOfMcNichols-Promo.pdf',
     bookstoreUrl: `${productPages}/views-of-mcnichols`,
   },
   {

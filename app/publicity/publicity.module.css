@@ -1,0 +1,64 @@
+.readLink {
+  display: inline-block;
+  padding-block: 0.35rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.heading {
+  margin: 1.5rem 0;
+}
+
+.heading h1 {
+  color: var(--accent);
+  font-family: var(--font-avenir), serif;
+  font-size: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.heading p {
+  margin-block: 0.65rem;
+  max-width: 65ch;
+}
+
+.issue {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.cover {
+  display: block;
+  width: fit-content;
+  max-width: min(100%, 420px);
+}
+
+.scans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+  max-width: 56rem;
+}
+
+.scans h2 {
+  font-family: var(--font-avenir), serif;
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+
+.scans figure {
+  margin: 0;
+}
+
+.cover img,
+.scans img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.scans a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}

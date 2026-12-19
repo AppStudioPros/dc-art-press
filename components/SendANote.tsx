@@ -5,7 +5,7 @@ import Link from 'next/link'
 export default function SendANote() {
   return (
     <Link
-      href="/contact"
+      href="/contact#contact-form"
       className="send-a-note"
       style={{
         position: 'fixed',

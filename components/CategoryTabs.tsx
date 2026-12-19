@@ -20,7 +20,7 @@ export default function CategoryTabs<T extends string>({ tabs, label, id, panelI
   function select(tab: T) {
     if (tab === active) return
     const url = new URL(window.location.href)
-    for (const key of ['year', 'book', 'collection']) url.searchParams.delete(key)
+    for (const key of ['year', 'book', 'collection', 'product']) url.searchParams.delete(key)
     if (tab === tabs[0]) url.searchParams.delete('tab')
     else url.searchParams.set('tab', tabSlug(tab))
     window.history.replaceState(null, '', url)

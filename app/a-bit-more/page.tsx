@@ -28,7 +28,7 @@ export default async function ABitMorePage({ searchParams }: PageProps<'/a-bit-m
       <PageHero title="A Bit More" subtitle="Ephemera, booklets, collected prints and galleries of Leon’s work." />
       <div className="page-wrap" style={{ padding: '2rem' }}>
         <StoreCatalog handles={[
-          'ephemera', 'ephemera-store', 'booklets-publications', ...printCollections.map(item => item.handle),
+          'ephemera', 'booklets-publications', ...printCollections.map(item => item.handle),
         ]}>
           <MoreCollections />
         </StoreCatalog>

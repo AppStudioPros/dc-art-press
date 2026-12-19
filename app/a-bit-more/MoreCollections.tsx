@@ -103,13 +103,7 @@ function Collections({ tab }: { tab: 'Prints & Drawings' | 'Galleries' }) {
 }
 
 function Publications({ tab }: { tab: 'Ephemera' | 'Booklets & Publications' }) {
-  const ephemera = useListings('ephemera', 'ephemera-store')
-  const booklets = useListings('booklets-publications')
-  // The store's broader ephemera collection also includes the booklets.
-  const bookletHandles = new Set(booklets?.map(item => item.handle))
-  const products = tab === 'Ephemera'
-    ? ephemera?.filter(item => !bookletHandles.has(item.handle)) ?? null
-    : booklets
+  const products = useListings(tab === 'Ephemera' ? 'ephemera' : 'booklets-publications')
 
   return (
     <>

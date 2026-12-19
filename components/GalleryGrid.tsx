@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import ItemPreview, { type PreviewEntry } from './ItemPreview'
 
-export type Artwork = Pick<PreviewEntry, 'title' | 'src' | 'alt' | 'details' | 'description'>
+export type Artwork = Pick<PreviewEntry, 'handle' | 'title' | 'src' | 'alt' | 'details' | 'description'>
 
 export function GalleryCard({ work, group, compact }: { work: Artwork; group: string; compact?: boolean }) {
   const { title, src, alt, details } = work

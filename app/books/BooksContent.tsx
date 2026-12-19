@@ -74,7 +74,7 @@ function EditionedBooks() {
 
 function PricedBooks({ small }: { small: boolean }) {
   const group = small ? 'Small Editions' : 'Exhibit Catalogs'
-  const products = useListings(...(small ? ['small-edition-books'] : ['exhibit-catalogs', 'open-edition-books']))
+  const products = useListings(small ? 'small-edition-books' : 'exhibit-catalogs')
   return (
     <>
       <p className={styles.intro}>{small

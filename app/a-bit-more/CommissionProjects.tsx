@@ -61,6 +61,7 @@ export default function CommissionProjects() {
             <div className="dc-grid-2-sm" style={{ padding: '2rem 0', borderBottom: '1px solid var(--border)' }}>
               <ItemPreview
                 group="Commissions"
+                handle={c.image}
                 title={title}
                 src={src}
                 alt={alt}

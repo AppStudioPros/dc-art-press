@@ -12,8 +12,8 @@ export default function FadeUp({ children, anim = 'up', delay = 0, className = '
   const ref = useRef<HTMLDivElement>(null)
 
   const startTransform =
-    anim === 'left'  ? 'translateX(-32px)' :
-    anim === 'right' ? 'translateX(32px)'  :
+    anim === 'left'  ? 'translateX(calc(-1 * var(--slide-distance, 32px)))' :
+    anim === 'right' ? 'translateX(var(--slide-distance, 32px))'  :
     anim === 'scale' ? 'scale(0.96)'       :
     'translateY(28px)'
 

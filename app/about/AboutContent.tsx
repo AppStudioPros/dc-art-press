@@ -13,11 +13,11 @@ const processPhotoAlt = 'Woodblock, brushes and ink on Leon Loughridge’s workb
 
 const galleries = [
   { name: 'McLarry Fine Art', url: 'https://mclarryfineart.com/leon-loughridge', address: '225 Canyon Rd', city: 'Santa Fe, NM 87501', phone: '505-988-1161', email: 'info@mclarryfineart.com', note: 'A Tradition of Devotion, October 2026' },
-  { name: 'Oh Be Joyful Gallery', url: 'https://ohbejoyfulgallery.com/artist/leon-loughridge', address: '409 3rd St', city: 'Crested Butte, CO 81224', phone: '970-349-5936', email: null, note: null },
-  { name: 'Ann Korologos Gallery', url: 'https://korologosgallery.com/artist/leon-loughridge/#works', address: '211 Midland Ave', city: 'Basalt, CO 81621', phone: '970-927-9668', email: null, note: null },
+  { name: 'Oh Be Joyful Gallery', url: 'https://ohbejoyfulgallery.com/artist/leon-loughridge', address: '409 3rd St', city: 'Crested Butte, CO 81224', phone: '970-349-5936', email: 'cb@ohbejoyfulgallery.com', note: null },
+  { name: 'Ann Korologos Gallery', url: 'https://korologosgallery.com/artist/leon-loughridge/#works', address: '211 Midland Ave', city: 'Basalt, CO 81621', phone: '970-927-9668', email: 'art@korologosgallery.com', note: null },
   { name: 'Broadmoor Galleries', url: 'https://broadmoorgalleries.com/artist/leon-loughridge/', address: '1 Lake Ave', city: 'Colorado Springs, CO 80906', phone: '719-577-5744', email: null, note: 'Contact: Krista Reyes' },
   { name: 'Breckenridge Gallery', url: 'https://breckenridgegallery.com/artist/leon-loughridge', address: '124 S Main St', city: 'Breckenridge, CO 80424', phone: '970 453-2592', email: null, note: null },
-  { name: 'Wild Horse Gallery', url: 'https://www.wildhorsegallery.com/', address: '802 Lincoln Ave, PO Box 770879', city: 'Steamboat Springs, CO 80477', phone: '970-879-5515', email: null, note: null },
+  { name: 'Wild Horse Gallery', url: 'https://www.wildhorsegallery.com/', address: '802 Lincoln Ave, PO Box 770879', city: 'Steamboat Springs, CO 80477', phone: '970-879-5515', email: 'wildhorsegallery@wildhorsegallery.com', note: null },
 ]
 
 function Studio() {
@@ -40,6 +40,11 @@ function Studio() {
           <p style={{ fontFamily: 'var(--font-avenir), sans-serif', fontWeight: 300, fontSize: '0.95rem', lineHeight: 1.9, color: 'var(--body-text)' }}>
             The studio is located in South Denver and visitors are welcome. Please call or <Link href="/contact" style={{ textDecoration: 'underline' }}>make an appointment</Link> to make sure I am in the studio and not out sketching.
           </p>
+          <ul aria-label="Artist biography and exhibition documents" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem', listStyle: 'none', padding: 0, marginTop: '1rem' }}>
+            <li><a href="/pdfs/LeonLoughridge-Bio.pdf">Biography (PDF)</a></li>
+            <li><a href="/pdfs/LeonLoughridge-ShortBio.pdf">Short biography (PDF)</a></li>
+            <li><a href="/pdfs/LeonLoughridge-CollectionsAndExhibits.pdf">Collections and exhibitions (PDF)</a></li>
+          </ul>
         </div>
         <ItemPreview group="About the Studio" title="Leon Loughridge" src={portrait} alt={portraitAlt} details="Artist and printmaker at Dry Creek Art Press" style={{ width: '200px' }}>
           <Image
@@ -119,7 +124,7 @@ function ExhibitingGalleries() {
             <p style={{ fontSize: '0.85rem', lineHeight: 1.7, marginBottom: '0.75rem' }}>
               {g.address}<br />{g.city}<br />
               <a href={`tel:${g.phone.replace(/\D/g, '')}`}>{g.phone}</a>
-              {g.email && <><br /><a href={`mailto:${g.email}`}>{g.email}</a></>}
+              {g.email && <><br /><a href={`mailto:${g.email}`} style={{ overflowWrap: 'anywhere' }}>{g.email}</a></>}
             </p>
             {g.note && <p style={{ fontSize: '0.82rem', marginBottom: '0.5rem' }}>{g.note}</p>}
             <a href={g.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.75rem', color: 'var(--accent)', textDecoration: 'underline', letterSpacing: '0.05em' }}>View Gallery →</a>

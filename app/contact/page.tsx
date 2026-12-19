@@ -29,7 +29,7 @@ export default function ContactPage() {
               Contact Us
             </h1>
             <p>
-              A few easy ways to contact us. Click on the <strong>Send A Note</strong> icon to send a message.
+              Use the <a href="#contact-form" style={{ textDecoration: 'underline' }}>contact form</a> to send me a message.
               I&apos;ll get back to you as soon as I can.
             </p>
             <p style={{ marginTop: '1rem' }}>
@@ -51,7 +51,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right — Form */}
-          <div>
+          <div id="contact-form" style={{ scrollMarginTop: '7rem' }}>
             <ContactForm />
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function ContactPage() {
         </h2>
         <div className="dc-grid-3-lg">
           {studios.map(s => (
-            <div key={s.name}>
+            <div key={s.name} style={{ minWidth: 0 }}>
               <ItemPreview group="Studio Spaces" title={s.name} src={s.img} alt={s.alt} description={s.desc} style={{ width: '100%', marginBottom: '1rem' }}>
                 <Image src={s.img} alt={s.alt} width={500} height={200} sizes="(max-width: 768px) 100vw, 33vw" style={{ width: '100%', height: '200px', objectFit: 'cover', display: 'block' }} />
               </ItemPreview>

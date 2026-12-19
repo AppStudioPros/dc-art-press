@@ -54,6 +54,11 @@
   padding: 0.55rem 0;
 }
 
+.dialog figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .dialog figcaption span {
   display: block;
   font-size: 0.85rem;
@@ -87,6 +92,11 @@
 .textOnly cite {
   font-family: var(--font-fredericka), Georgia, serif;
   font-size: 1.45rem;
+}
+
+.dialog figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .dialog figcaption span {

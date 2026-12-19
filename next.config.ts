@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next'
 import { woodblockYears } from './components/woodblockYears'
+import { legacyRedirects } from './lib/legacy-redirects'
 
 const yearParam = `:year(${woodblockYears.join('|')})`
 const printsPath = '/original-prints-sketches'
@@ -40,6 +41,7 @@ const nextConfig: NextConfig = {
       ...categories.flatMap(({ sources, destination }) => sources.map(source => ({
         source, destination, permanent: true,
       }))),
+      ...legacyRedirects,
       {
         source: printsPath,
         has: [{ type: 'query', key: 'tab', value: 'vintage-woodblocks' }, { type: 'query', key: 'collection', value: 'japanese' }],
