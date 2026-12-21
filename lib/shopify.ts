@@ -1,23 +1,87 @@
 import 'server-only'
+import { unstable_cache } from 'next/cache'
 import { cache } from 'react'
 import { inStockFirst, type Product } from './store'
 
 export const shop = 'txkvn0-kd.myshopify.com'
 
-export async function storefront<T>(query: string, variables: Record<string, unknown>, catalog = false): Promise<T> {
+class StorefrontError extends Error {
+  constructor(message: string, readonly retryable = false, readonly retryAfterMs = 0) {
+    super(message)
+  }
+}
+
+export async function storefront<T>(query: string, variables: Record<string, unknown>, timeoutMs = 12000): Promise<T> {
   const token = process.env.SHOPIFY_STOREFRONT_TOKEN
-  if (!token) throw new Error('Storefront unavailable')
+  if (!token) throw new StorefrontError('Storefront unavailable')
   const response = await fetch(`https://${shop}/api/2026-10/graphql.json`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': token },
     body: JSON.stringify({ query, variables }),
-    signal: AbortSignal.timeout(12000),
-    ...(catalog ? { next: { revalidate: 60 } } : { cache: 'no-store' }),
+    signal: AbortSignal.timeout(timeoutMs),
+    cache: 'no-store',
   })
-  if (!response.ok) throw new Error(`Storefront returned ${response.status}`)
+  if (!response.ok) {
+    const status = response.status
+    const retryable = status === 408 || status === 429 || status >= 500
+    const retryAfter = response.headers.get('retry-after') ?? ''
+    const delay = Number.isFinite(Number(retryAfter))
+      ? Number(retryAfter) * 1000
+      : Date.parse(retryAfter) - Date.now()
+    await response.body?.cancel()
+    throw new StorefrontError(`HTTP ${status}`, retryable, delay || (status === 429 ? 1000 : 0))
+  }
   const result = await response.json()
-  if (result.errors?.length || !result.data) throw new Error('Storefront query failed')
+  if (result.errors?.length) {
+    const transient = result.errors.every((error: { extensions?: { code?: string } }) =>
+      ['THROTTLED', 'INTERNAL_SERVER_ERROR'].includes(error.extensions?.code ?? ''),
+    )
+    throw new StorefrontError(transient ? 'Shopify busy' : 'Query failed', transient, 1000)
+  }
+  if (!result.data) throw new StorefrontError('Missing Shopify data')
   return result.data
+}
+
+// Share four network slots across catalog refreshes in this worker, including pagination.
+const waiting: Array<() => void> = []
+let active = 0
+
+async function catalogRequest<T>(query: string, variables: Record<string, unknown>, deadline: number) {
+  if (active < 4) active++
+  else await new Promise<void>(resolve => waiting.push(resolve))
+  try {
+    const remaining = deadline - Date.now()
+    if (remaining <= 0) throw new StorefrontError('Catalog request timed out')
+    return await storefront<T>(query, variables, Math.min(4000, remaining))
+  } finally {
+    const next = waiting.shift()
+    if (next) next()
+    else active--
+  }
+}
+
+// Only retry reads. A dropped connection can happen after a cart mutation succeeded.
+async function catalogQuery<T>(collection: string, query: string, variables: Record<string, unknown>): Promise<T> {
+  const deadline = Date.now() + 12000
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await catalogRequest<T>(query, variables, deadline)
+    } catch (error) {
+      if (!(error instanceof Error)) throw error
+      const cause = error.cause as { code?: string } | undefined
+      const reason = error instanceof StorefrontError ? error.message : cause?.code ?? error.name
+      const transient = error instanceof StorefrontError
+        ? error.retryable
+        : error instanceof TypeError || error.name === 'TimeoutError'
+      const backoff = 200 * 2 ** (attempt - 1) + Math.random() * 150
+      const delay = Math.max(backoff, error instanceof StorefrontError ? error.retryAfterMs : 0)
+      if (!transient || attempt >= 3 || Date.now() + delay >= deadline) {
+        throw new Error(`Shopify collection ${collection} failed on attempt ${attempt}: ${reason}`)
+      }
+      console.warn('Retrying Shopify catalog read', { collection, handle: variables.handle, attempt, reason })
+      await new Promise(resolve => setTimeout(resolve, delay))
+    }
+  }
 }
 
 export type Money = { amount: string; currencyCode: string }
@@ -93,13 +157,13 @@ function description(html: string, title: string) {
     .join('\n')
 }
 
-async function product(listing: Listing): Promise<Product> {
+async function product(listing: Listing, collection: string): Promise<Product> {
   const { handle, title, featuredImage } = listing
   let page = listing.variants
   const options = [...page.nodes]
   while (page.pageInfo.hasNextPage) {
-    const data = await storefront<{ product: { variants: Page<ShopifyVariant> } }>(
-      variantQuery, { handle, after: page.pageInfo.endCursor }, true,
+    const data = await catalogQuery<{ product: { variants: Page<ShopifyVariant> } }>(
+      collection, variantQuery, { handle, after: page.pageInfo.endCursor },
     )
     page = data.product.variants
     options.push(...page.nodes)
@@ -121,26 +185,39 @@ async function product(listing: Listing): Promise<Product> {
   }
 }
 
-async function readListings(source: string, getPage: (after: string | null) => Promise<Page<Listing> | null>) {
-  try {
-    const listings: Listing[] = []
-    let after: string | null = null
-    do {
-      const page = await getPage(after)
-      if (!page) return null
-      listings.push(...page.nodes)
-      after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null
-    } while (after)
-    return inStockFirst(await Promise.all(listings.map(product)))
-  } catch (error) {
-    console.error('Shopify listings unavailable', source, error instanceof Error ? error.message : '')
-    return null
-  }
+async function readListings(handle: string): Promise<Product[] | null> {
+  const listings: Listing[] = []
+  let after: string | null = null
+  do {
+    const data = await catalogQuery<{ collection: { products: Page<Listing> } | null }>(
+      handle, collectionQuery, { handle, after },
+    )
+    if (data.collection === null) return null
+    const page: Page<Listing> = data.collection.products
+    listings.push(...page.nodes)
+    after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null
+  } while (after)
+  return inStockFirst(await Promise.all(listings.map(listing => product(listing, handle))))
 }
 
-export const collection = cache((handle: string) => readListings(handle, async after => {
-  const data = await storefront<{ collection: { products: Page<Listing> } | null }>(
-    collectionQuery, { handle, after }, true,
-  )
-  return data.collection?.products ?? null
-}))
+// Cache complete collections so a failed refresh keeps the last successful set of
+// products and variants. Concurrent visitors can share the same upstream read.
+const pending = new Map<string, Promise<Product[] | null>>()
+const cachedCollection = unstable_cache(async (handle: string) => {
+  let request = pending.get(handle)
+  if (!request) {
+    request = readListings(handle).finally(() => pending.delete(handle))
+    pending.set(handle, request)
+  }
+  return request
+}, [shop, 'collections-v1'], { revalidate: 60 })
+
+export const collection = cache(async (handle: string) => {
+  try {
+    return await cachedCollection(handle)
+  } catch (error) {
+    // On a cold miss, isolate this collection without caching an outage as an empty result.
+    console.error('Shopify listings unavailable', handle, error instanceof Error ? error.message : '')
+    return null
+  }
+})
