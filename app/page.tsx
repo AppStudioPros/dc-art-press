@@ -68,7 +68,7 @@ export default function HomePage() {
                 marginBottom: '1.25rem',
                 letterSpacing: '0.01em',
               }}>
-                A Tradition<br />of Devotion
+                Traditions<br />of Devotion
               </h2>
               <p style={{
                 fontFamily: 'var(--font-avenir), sans-serif',
@@ -81,7 +81,7 @@ export default function HomePage() {
               }}>
                 An exhibit of woodblocks and watercolors of the &ldquo;remudding&rdquo; of the San Francisco de Asis Mission at Ranchos de Taos. McLarry Fine Art, Santa Fe, NM · Oct 16, 2026 through November.
               </p>
-              <Link href="/in-the-works" className="dc-btn">
+              <Link href="/TraditionsofDevotion" className="dc-btn">
                 Visit Exhibit Page
               </Link>
             </div>
