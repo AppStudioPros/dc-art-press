@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import FadeUp from '@/components/FadeUp'
+import ItemPreview from '@/components/ItemPreview'
 import PageHero from '@/components/PageHero'
 import { FileText, ExternalLink } from 'lucide-react'
 
@@ -48,6 +49,12 @@ const techniques: Technique[] = [
   },
 ]
 
+const printmakingWorkspace = {
+  title: 'Printmaking Workspace',
+  src: '/images/process/72263d_bf508c20da074735960a0c7b4c118d3a~mv2.jpg',
+  alt: "Leon Loughridge's printmaking workspace with carved woodblock and inks",
+}
+
 export default function ProcessPage() {
   return (
     <>
@@ -73,15 +80,16 @@ export default function ProcessPage() {
                   The techniques vary — Moku Hanga, reduction relief, serigraph, intaglio — but the principle is consistent: direct contact between artist, material, and paper.
                 </p>
               </div>
-              <div style={{ position: 'relative', height: '380px', borderRadius: '2px', overflow: 'hidden' }}>
+              <ItemPreview group="Studio Process" {...printmakingWorkspace} style={{ position: 'relative', height: '380px', borderRadius: '2px', overflow: 'hidden' }}>
                 <Image
-                  src="/images/process/72263d_bf508c20da074735960a0c7b4c118d3a~mv2.jpg"
-                  alt="Leon Loughridge's printmaking workspace with carved woodblock and inks"
+                  src={printmakingWorkspace.src}
+                  alt={printmakingWorkspace.alt}
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   style={{ objectFit: 'cover' }}
                   className="artwork-img"
                 />
-              </div>
+              </ItemPreview>
             </div>
           </FadeUp>
         </div>
@@ -101,7 +109,13 @@ export default function ProcessPage() {
                 <div style={{ display: 'grid', gridTemplateColumns: t.img ? '1fr 1fr' : '1fr', gap: '3rem', alignItems: 'start', padding: '2.5rem', backgroundColor: '#fff', border: '1px solid var(--border)' }}>
                   <div>
                     <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '0.4rem' }}>{t.subtitle}</p>
-                    <h3 style={{ fontFamily: 'var(--font-fredericka), serif', fontSize: '1.5rem', color: 'var(--body-text)', marginBottom: '1.25rem' }}>{t.title}</h3>
+                    <h3 style={{ fontFamily: 'var(--font-fredericka), serif', fontSize: '1.5rem', color: 'var(--body-text)', marginBottom: '1.25rem' }}>
+                      {t.img ? t.title : (
+                        <ItemPreview group="Printmaking Techniques" title={t.title} details={t.subtitle} description={t.body}>
+                          {t.title}
+                        </ItemPreview>
+                      )}
+                    </h3>
                     {t.body.split('\n\n').map((para, j) => (
                       <p key={j} style={{ fontWeight: 300, fontSize: '0.92rem', lineHeight: 1.9, color: 'var(--body-text)', marginBottom: '1rem' }}>{para}</p>
                     ))}
@@ -123,9 +137,16 @@ export default function ProcessPage() {
                     )}
                   </div>
                   {t.img && (
-                    <div style={{ position: 'relative', height: '300px', overflow: 'hidden', borderRadius: '2px' }}>
+                    <ItemPreview
+                      group="Printmaking Techniques"
+                      title={t.title}
+                      details={t.subtitle}
+                      description={t.body}
+                      src={t.img}
+                      style={{ position: 'relative', height: '300px', overflow: 'hidden', borderRadius: '2px' }}
+                    >
                       <Image src={t.img} alt={t.title} fill style={{ objectFit: 'cover' }} className="artwork-img" />
-                    </div>
+                    </ItemPreview>
                   )}
                 </div>
               </FadeUp>

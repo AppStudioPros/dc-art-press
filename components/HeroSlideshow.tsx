@@ -2,16 +2,19 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
+import ItemPreview from '@/components/ItemPreview'
 
 const slides = [
   {
-    img: '/images/hero-slide-1.jpg',
+    src: '/images/hero-slide-1.jpg',
+    title: 'Snowy Winter Creek',
     alt: 'Snowy winter creek landscape — woodblock print by Leon Loughridge',
     heading: 'A Passion For Woodblocks',
     body: 'I love developing my quick watercolor sketches into full stories with my woodblocks.',
   },
   {
-    img: '/images/hero-slide-2.jpg',
+    src: '/images/hero-slide-2.jpg',
+    title: 'Winter Pine Forest at Sunset',
     alt: 'Winter pine forest sunset — woodblock print by Leon Loughridge',
     heading: 'Welcome to Dry Creek Art Press',
     body: 'Woodblocks and Editioned Books by Leon Loughridge.',
@@ -21,6 +24,7 @@ const slides = [
 export default function HeroSlideshow() {
   const [current, setCurrent] = useState(0)
   const [fading, setFading] = useState(false)
+  const [focused, setFocused] = useState(false)
 
   const goTo = useCallback((next: number) => {
     setFading(true)
@@ -34,14 +38,19 @@ export default function HeroSlideshow() {
   const prev = useCallback(() => goTo((current - 1 + slides.length) % slides.length), [current, goTo])
 
   useEffect(() => {
+    if (focused) return
     const timer = setInterval(next, 6000)
     return () => clearInterval(timer)
-  }, [next])
+  }, [focused, next])
 
   const slide = slides[current]
 
   return (
     <div
+      onFocus={() => setFocused(true)}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false)
+      }}
       style={{
         position: 'relative',
         width: '100%',
@@ -51,23 +60,32 @@ export default function HeroSlideshow() {
       }}
     >
       {/* Full-bleed image with fade */}
-      <div
+      <ItemPreview
+        group="Featured Woodblocks"
+        title={slide.title}
+        src={slide.src}
+        alt={slide.alt}
+        items={slides}
         style={{
           position: 'absolute',
           inset: 0,
-          opacity: fading ? 0 : 1,
-          transition: 'opacity 0.4s ease-in-out',
+          outlineOffset: '-4px',
         }}
       >
         <Image
-          src={slide.img}
+          src={slide.src}
           alt={slide.alt}
           fill
           priority
           sizes="100vw"
-          style={{ objectFit: 'cover', objectPosition: 'center' }}
+          style={{
+            objectFit: 'cover',
+            objectPosition: 'center',
+            opacity: fading ? 0 : 1,
+            transition: 'opacity 0.4s ease-in-out',
+          }}
         />
-      </div>
+      </ItemPreview>
 
       {/* Text card — centered, frosted */}
       <div

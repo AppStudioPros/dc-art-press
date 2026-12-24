@@ -4,15 +4,19 @@ import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
 const publicDir = new URL('../public/', import.meta.url)
-const archiveDir = 'images/woodblocks/archive'
+const galleryDirs = ['images/woodblocks/archive', 'images/woodblocks/vintage']
 const galleryWidths = [320, 640]
 const sources = [
   { path: 'images/woodblocks/storms-passing.webp', widths: [384, 600] },
   { path: 'images/woodblocks/warm-evening-9x6.jpg', widths: galleryWidths },
-  ...(await readdir(new URL(archiveDir, publicDir), { recursive: true }))
-    .filter(path => /\.(avif|jpe?g|png|webp)$/i.test(path))
-    .map(path => ({ path: join(archiveDir, path), widths: galleryWidths })),
 ]
+
+for (const dir of galleryDirs) {
+  const files = await readdir(new URL(dir, publicDir), { recursive: true })
+  for (const file of files.filter(name => /\.(avif|jpe?g|png|webp)$/i.test(name))) {
+    sources.push({ path: join(dir, file), widths: galleryWidths })
+  }
+}
 
 for (const { path, widths } of sources) {
   const output = 'images/woodblock-previews/' + path.replace('images/woodblocks/', '')

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import MadeByWDP365 from './MadeByWDP365'
 
 export default function Footer() {
   return (
@@ -24,11 +25,11 @@ export default function Footer() {
           {/* Col 1 */}
           <div>
             <FooterLinks links={[
-              { label: 'Woodblocks', href: '/woodblocks' },
-              { label: 'Watercolors', href: '/watercolors' },
+              { label: 'Woodblocks', href: '/original-prints-sketches#browse-prints' },
+              { label: 'Watercolors', href: '/original-prints-sketches?tab=watercolors#browse-prints' },
               { label: 'About', href: '/about' },
-              { label: 'Bio / Collections', href: '/about' },
-              { label: 'Exhibiting Galleries', href: '/galleries' },
+              { label: 'Special Collections', href: '/about?tab=special-collections#browse-about' },
+              { label: 'Exhibiting Galleries', href: '/about?tab=exhibiting-galleries#browse-about' },
             ]} />
           </div>
 
@@ -47,19 +48,20 @@ export default function Footer() {
               DCAP Bookstore
             </p>
             <FooterLinks links={[
-              { label: 'Available Woodblocks', href: '/woodblocks' },
-              { label: 'Available Sketches', href: '/watercolors' },
-              { label: 'Available Books', href: '/books/editioned' },
+              { label: 'Available Woodblocks', href: '/original-prints-sketches#browse-prints' },
+              { label: 'Available Sketches', href: '/original-prints-sketches?tab=watercolors#browse-prints' },
+              { label: 'Available Books', href: '/books#browse-books' },
             ]} />
           </div>
         </div>
       </div>
 
       <div style={{ borderTop: '1px solid rgba(0,0,0,0.1)', padding: '1rem 0' }}>
-        <div className="page-wrap">
+        <div className="page-wrap" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
           <p style={{ fontSize: '0.7rem', color: 'var(--body-text)', textAlign: 'center' }}>
             © {new Date().getFullYear()} Dry Creek Art Press
           </p>
+          <MadeByWDP365 theme="dark" projectCode="dc-art-press" size="compact" />
         </div>
       </div>
     </footer>

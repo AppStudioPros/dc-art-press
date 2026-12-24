@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Fredericka_the_Great, Nunito } from 'next/font/google'
 import './globals.css'
+import { CartProvider } from '@/components/Cart'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import SendANote from '@/components/SendANote'
@@ -42,14 +43,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fredericka.variable} ${nunito.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${fredericka.variable} ${nunito.variable}`}>
       <body>
-        <Navbar />
-        <main style={{ paddingTop: '70px', minHeight: '60vh' }}>
-          {children}
-        </main>
-        <Footer />
-        <SendANote />
+        <CartProvider>
+          <Navbar />
+          <main style={{ paddingTop: '70px', minHeight: '60vh' }}>
+            {children}
+          </main>
+          <Footer />
+          <SendANote />
+        </CartProvider>
       </body>
     </html>
   )

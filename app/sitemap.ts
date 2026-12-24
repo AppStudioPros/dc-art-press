@@ -1,31 +1,37 @@
 import type { MetadataRoute } from 'next'
-import { woodblockYears } from '@/components/woodblockYears'
+import { aboutTabs, moreTabs, printTabs, tabSlug } from '@/lib/categories'
+import { categories, posts } from './blog/posts'
+import { bookTabs } from './books/categories'
+import { press } from './publicity/press'
 
 const BASE = 'https://www.dcartpress.com'
 const now = new Date()
+
+function tabUrls(path: string, tabs: readonly string[]) {
+  // The first tab is already available at the parent URL.
+  return tabs.slice(1).map(tab => ({ url: `${BASE}${path}?tab=${tabSlug(tab)}` }))
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: BASE, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${BASE}/original-prints-sketches`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE}/woodblocks`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    ...woodblockYears.map(year => ({ url: `${BASE}/woodblocks/${year}` })),
+    ...tabUrls('/original-prints-sketches', printTabs),
     { url: `${BASE}/events/coors-western-art-exhibit` },
-    { url: `${BASE}/serigraphs`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/etchings`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/watercolors`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/books`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${BASE}/books/editioned`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/books/small-editions`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/books/exhibit-catalogs`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    ...tabUrls('/books', bookTabs),
+    { url: `${BASE}/books?book=esbocos-do-porto` },
     { url: `${BASE}/in-the-works`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${BASE}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${BASE}/galleries`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${BASE}/commissions`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    ...tabUrls('/about', aboutTabs),
     { url: `${BASE}/publicity`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    ...press.map(entry => ({ url: `${BASE}/publicity/${entry.slug}` })),
     { url: `${BASE}/a-bit-more`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    ...tabUrls('/a-bit-more', moreTabs),
     { url: `${BASE}/process`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${BASE}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.75 },
+    ...Object.keys(categories).map(category => ({ url: `${BASE}/blog/categories/${category}` })),
+    ...posts.map(post => ({ url: `${BASE}/post/${post.slug}`, lastModified: post.modified })),
     { url: `${BASE}/contact`, lastModified: now, changeFrequency: 'yearly', priority: 0.8 },
     { url: `${BASE}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
     { url: `${BASE}/shipping-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
