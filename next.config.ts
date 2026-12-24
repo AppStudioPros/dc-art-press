@@ -3,6 +3,7 @@ import { woodblockYears } from './components/woodblockYears'
 import { legacyRedirects } from './lib/legacy-redirects'
 
 const yearParam = `:year(${woodblockYears.join('|')})`
+const exhibitPath = '/TraditionsofDevotion'
 const printsPath = '/original-prints-sketches'
 
 const nextConfig: NextConfig = {
@@ -60,12 +61,25 @@ const nextConfig: NextConfig = {
         destination: '/a-bit-more?tab=galleries&collection=commissions#browse-more',
         permanent: true,
       },
-      { source: '/copy-of-commissions-1', destination: '/in-the-works', permanent: true },
-      { source: '/copy-of-in-the-works', destination: '/in-the-works', permanent: true },
+      {
+        source: '/in-the-works',
+        has: [{ type: 'query', key: 'tab', value: 'large-woodblocks' }],
+        destination: `${exhibitPath}?tab=the-large-woodblocks`,
+        permanent: true,
+      },
+      {
+        source: '/in-the-works',
+        has: [{ type: 'query', key: 'tab', value: 'printing-the-woodblocks|project-studies' }],
+        destination: `${exhibitPath}?tab=the-process`,
+        permanent: true,
+      },
+      { source: '/in-the-works', destination: exhibitPath, permanent: true },
+      { source: '/copy-of-commissions-1', destination: exhibitPath, permanent: true },
+      { source: '/copy-of-in-the-works', destination: exhibitPath, permanent: true },
       {
         source: '/books',
         has: [{ type: 'query', key: 'tab', value: 'a-tradition-of-devotion' }],
-        destination: '/in-the-works',
+        destination: exhibitPath,
         permanent: true,
       },
       // Old Wix slugs → new clean slugs

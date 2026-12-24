@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/books`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     ...tabUrls('/books', bookTabs),
     { url: `${BASE}/books?book=esbocos-do-porto` },
-    { url: `${BASE}/in-the-works`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${BASE}/TraditionsofDevotion`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${BASE}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     ...tabUrls('/about', aboutTabs),
     { url: `${BASE}/publicity`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
