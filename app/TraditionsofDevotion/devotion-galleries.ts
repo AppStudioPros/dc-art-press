@@ -17,7 +17,6 @@ const inking = image('ranchos-printing-the-lift-inking', 'The Lift-Inking', 'Leo
 const registering = image('ranchos-printing-the-lift-registering-the-paper', 'The Lift-Registering the Paper', 'Leon Loughridge aligning paper with the woodblock for The Lift')
 const baren = image('ranchos-printing-the-lift-the-baren', 'The Lift-The Baren', 'Leon Loughridge applying pressure to the paper with a baren')
 
-// Gallery titles, ordering and captions follow the live Ranchos de Taos galleries.
 export const devotionGalleries: Gallery[] = [
   {
     id: 'folio-prints',
@@ -40,14 +39,12 @@ export const devotionGalleries: Gallery[] = [
     ],
   },
   {
-    id: 'folio-process',
-    heading: 'The Process',
+    id: 'large-woodblocks',
+    heading: 'The Large Woodblocks',
     images: [
-      image('ranchos-process-assembling-the-folio', 'Assembling the Folio', 'Leon Loughridge assembling the A Tradition of Devotion folio'),
-      image('ranchos-process-assembling-the-folio-2', 'Assembling the folio', 'A second view of the folio assembly at Dry Creek Art Press'),
-      { ...inking, title: 'The Lift', description: 'Applying a thin layer of ink to a small section of the block.' },
-      { ...registering, title: 'The Lift', description: 'After the block is inked, the print is registered to the block using the “kento” tabs.' },
-      { ...baren, title: 'The Lift', description: 'A baren, a circular disk wrapped with a bamboo leaf, applies pressure to the back of the paper.' },
+      image('ranchos-gorge-nightfall', 'Gorge Nightfall', 'Woodblock print of the gorge at nightfall', 'Woodblock · 18 × 12 in.'),
+      image('ranchos-storms-passing', 'Storms Passing', 'Woodblock print of storms passing over the mission', 'Woodblock · 18 × 12 in.'),
+      image('ranchos-sunset', 'Ranchos Sunset', 'Woodblock print of the mission at sunset', 'Woodblock · 18 × 12 in.'),
     ],
   },
   {
@@ -62,34 +59,19 @@ export const devotionGalleries: Gallery[] = [
       },
       image('ranchos-watercolor-the-lift', 'The Lift', 'Watercolor study for The Lift by Leon Loughridge', 'Watercolor on Canson paper · 14 × 11 in.'),
       image('ranchos-watercolor-buttress-repair', 'Buttress Repair', 'Watercolor study of the mission buttress by Leon Loughridge', 'Watercolor · 14 × 11 in.'),
-    ],
-  },
-  {
-    id: 'large-woodblocks',
-    heading: 'Large Woodblocks',
-    images: [
-      image('ranchos-gorge-nightfall', 'Gorge Nightfall', 'Woodblock print of the gorge at nightfall', 'Woodblock · 18 × 12 in.'),
-      image('ranchos-storms-passing', 'Storms Passing', 'Woodblock print of storms passing over the mission', 'Woodblock · 18 × 12 in.'),
-      image('ranchos-sunset', 'Ranchos Sunset', 'Woodblock print of the mission at sunset', 'Woodblock · 18 × 12 in.'),
-    ],
-  },
-  {
-    id: 'printing-the-woodblocks',
-    heading: 'Printing The Woodblocks',
-    introduction: 'Leon made the blocks and plate at Dry Creek Art Press and printed all six woodblocks and the lithograph by hand.',
-    images: [
-      { ...inking, description: 'Leon inks the block by hand each time he prints a color.' },
-      { ...registering, description: 'Registration tabs on the block keep the paper aligned with each impression.' },
-      { ...baren, description: 'A baren transfers the ink by pressing the paper against the inked block.' },
-    ],
-  },
-  // The earlier In The Works page showed these alongside the folio plan.
-  {
-    id: 'project-studies',
-    heading: 'Project Studies',
-    images: [
-      image('ranchos-process-lifting-paper', 'Lifting paper', 'A hand lifting printed paper from the press'),
       image('ranchos-watercolor-traditions', 'Traditions', 'Watercolor of workers replastering the adobe mission from scaffolding', 'Watercolor · 26 × 20 in.'),
+    ],
+  },
+  {
+    id: 'folio-process',
+    heading: 'The Process',
+    images: [
+      image('ranchos-process-assembling-the-folio', 'Assembling the Folio', 'Leon Loughridge assembling the A Tradition of Devotion folio'),
+      image('ranchos-process-assembling-the-folio-2', 'Assembling the folio', 'A second view of the folio assembly at Dry Creek Art Press'),
+      { ...inking, title: 'The Lift', description: 'Applying a thin layer of ink to a small section of the block.' },
+      { ...registering, title: 'The Lift', description: 'After the block is inked, the print is registered to the block using the “kento” tabs.' },
+      { ...baren, title: 'The Lift', description: 'A baren, a circular disk wrapped with a bamboo leaf, applies pressure to the back of the paper.' },
+      image('ranchos-process-lifting-paper', 'Lifting paper', 'A hand lifting printed paper from the press'),
     ],
   },
 ]
