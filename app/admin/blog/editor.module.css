@@ -1,0 +1,19 @@
+.heading { display:flex; flex-wrap:wrap; gap:.75rem; align-items:baseline; justify-content:space-between }
+.fields { display:grid; gap:1rem }
+.pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem }
+.topics { display:flex; flex-wrap:wrap; gap:.35rem 1rem }
+.topics label { display:flex; flex-direction:row; align-items:center; gap:.4rem }
+.topics input { width:auto }
+.toolbar { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; padding:.45rem; border:1px solid #c9c4b8; border-bottom:0 }
+.toolbar button { padding:.3rem .6rem }
+.article { min-height:16rem; padding:1.25rem; border:1px solid #aaa59a; background:white; color:#27231d; border-radius:0 0 .25rem .25rem; overflow-wrap:anywhere }
+.article:focus { outline:2px solid #865329; outline-offset:2px }
+.article img, .featured { max-width:100%; max-height:320px; object-fit:contain }
+.article a { text-decoration:underline }
+.article p, .article figure { margin:.75rem 0 }
+.article h2 { font-size:1.4rem; font-weight:600 }
+.article ul { list-style:disc; padding-left:1.5rem }
+.article ol { list-style:decimal; padding-left:1.5rem }
+.article figcaption { color:#605849; font-style:italic }
+.preview { margin:1.5rem 0; border-top:1px solid #c9c4b8 }
+.actions { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center }

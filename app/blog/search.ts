@@ -1,4 +1,4 @@
-import { categories, posts, type Post } from './posts'
+import { categories, type Post } from './posts'
 
 export const sorting = { newest: 'Newest', oldest: 'Oldest', relevant: 'Relevant' }
 
@@ -10,8 +10,9 @@ export type Filters = {
 }
 
 const publicationYear = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', year: 'numeric' })
-const years = new Map(posts.map(post => [post.slug, publicationYear.format(new Date(post.published))]))
-export const availableYears = [...new Set(years.values())].sort().reverse()
+export function getYears(entries: Post[]) {
+  return [...new Set(entries.map(post => publicationYear.format(new Date(post.published))))].sort().reverse()
+}
 
 export function normalize(value: string) {
   return value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
@@ -38,15 +39,15 @@ function relevance(post: Post, body: string, phrase: string, words: string[]) {
   return score
 }
 
-export function searchPosts(filters: Filters, articleText: Record<string, string>) {
+export function searchPosts(filters: Filters, articleText: Record<string, string>, entries: Post[]) {
   const phrase = normalize(filters.query)
   const words = [...new Set(phrase.split(' '))]
   const matches = []
 
-  for (const post of posts) {
+  for (const post of entries) {
     if (filters.category && !post.categories.some(key => key === filters.category)) continue
-    if (filters.year && years.get(post.slug) !== filters.year) continue
-    const score = phrase ? relevance(post, articleText[post.slug], phrase, words) : 1
+    if (filters.year && publicationYear.format(new Date(post.published)) !== filters.year) continue
+    const score = phrase ? relevance(post, articleText[post.slug] ?? '', phrase, words) : 1
     if (score > 0) matches.push({ post, score })
   }
 

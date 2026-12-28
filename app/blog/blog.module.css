@@ -238,6 +238,12 @@
   margin: 1.75rem auto;
 }
 
+.body figcaption {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
 .body figure img {
   margin: auto;
   max-height: min(70vh, 680px);

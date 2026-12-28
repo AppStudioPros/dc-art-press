@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import { Fredericka_the_Great, Nunito } from 'next/font/google'
 import './globals.css'
-import { CartProvider } from '@/components/Cart'
-import Navbar from '@/components/Navbar'
+import SiteFrame from '@/components/SiteFrame'
 import Footer from '@/components/Footer'
-import SendANote from '@/components/SendANote'
+import { getSiteSettings } from '@/lib/site-settings/server'
+import { visible } from '@/lib/site-settings/model'
 
 // Fredericka the Great — confirmed from Wix Editor
 // Used for rough/textured section headings
@@ -25,34 +25,32 @@ const nunito = Nunito({
   display: 'swap',
 })
 
-export const metadata: Metadata = {
-  title: {
-    default: 'Dry Creek Art Press — Woodblocks and Editioned Books by Leon Loughridge',
-    template: '%s | Dry Creek Art Press',
-  },
-  description:
-    'Woodblocks, serigraphs, etchings, watercolors and limited edition books by Leon Loughridge. Dry Creek Art Press, Denver Colorado.',
-  metadataBase: new URL('https://www.dcartpress.com'),
-  openGraph: {
-    type: 'website',
-    siteName: 'Dry Creek Art Press',
-    locale: 'en_US',
-  },
-  robots: { index: true, follow: true },
+export async function generateMetadata(): Promise<Metadata> {
+  const address = visible((await getSiteSettings()).addresses)[0]
+  const location = address ? [address.city, address.region].filter(Boolean).join(', ') : ''
+  return {
+    title: {
+      default: 'Dry Creek Art Press — Woodblocks and Editioned Books by Leon Loughridge',
+      template: '%s | Dry Creek Art Press',
+    },
+    description:
+      'Woodblocks, serigraphs, etchings, watercolors and limited edition books by Leon Loughridge. ' +
+        ['Dry Creek Art Press', location].filter(Boolean).join(', ') + '.',
+    metadataBase: new URL('https://www.dcartpress.com'),
+    openGraph: {
+      type: 'website',
+      siteName: 'Dry Creek Art Press',
+      locale: 'en_US',
+    },
+    robots: { index: true, follow: true },
+  }
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${fredericka.variable} ${nunito.variable}`}>
       <body>
-        <CartProvider>
-          <Navbar />
-          <main style={{ paddingTop: '70px', minHeight: '60vh' }}>
-            {children}
-          </main>
-          <Footer />
-          <SendANote />
-        </CartProvider>
+        <SiteFrame footer={<Footer />}>{children}</SiteFrame>
       </body>
     </html>
   )

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { aboutTabs, moreTabs, printTabs, tabSlug } from '@/lib/categories'
-import { categories, posts } from './blog/posts'
+import { categories } from './blog/posts'
+import { getStudioPosts } from './blog/studio'
+import { publishedEvents } from '@/lib/events/server'
 import { bookTabs } from './books/categories'
 import { press } from './publicity/press'
 
@@ -12,12 +14,15 @@ function tabUrls(path: string, tabs: readonly string[]) {
   return tabs.slice(1).map(tab => ({ url: `${BASE}${path}?tab=${tabSlug(tab)}` }))
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 60
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [posts, events] = await Promise.all([getStudioPosts(), publishedEvents()])
   return [
     { url: BASE, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${BASE}/original-prints-sketches`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     ...tabUrls('/original-prints-sketches', printTabs),
-    { url: `${BASE}/events/coors-western-art-exhibit` },
+    { url: `${BASE}/events` },
+    ...events.map(event => ({ url: `${BASE}/events/${event.slug}` })),
     { url: `${BASE}/books`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     ...tabUrls('/books', bookTabs),
     { url: `${BASE}/books?book=esbocos-do-porto` },

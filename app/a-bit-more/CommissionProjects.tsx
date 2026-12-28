@@ -1,5 +1,6 @@
 'use client'
 
+import CommissionContact from '@/components/site-settings/CommissionContact'
 import GalleryGrid, { type Artwork } from '@/components/GalleryGrid'
 import Image from 'next/image'
 import ItemPreview from '@/components/ItemPreview'
@@ -47,7 +48,7 @@ export default function CommissionProjects() {
         Dry Creek Art Press accepts commissions for hand-printed booklets, maps, folios, and framed prints. Each commission project begins with a consultation and mock-up, then works through the design, printing, and binding process entirely by hand.
       </p>
       <p style={{ maxWidth: '700px', fontSize: '0.9rem', marginBottom: '2rem' }}>
-        For commissions, special projects, and one-of-a-kind collaborations, contact <a href="mailto:Leon@DCArtPress.com" style={{ color: 'var(--accent)' }}>Leon@DCArtPress.com</a> or call <a href="tel:3039562994" style={{ color: 'var(--accent)' }}>303 956-2994</a>.
+        <CommissionContact />
       </p>
       <hr className="dc-rule" />
       {commissions.map(c => {

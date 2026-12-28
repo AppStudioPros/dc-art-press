@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
-
+import { getSiteSettings } from '@/lib/site-settings/server'
+import { visible } from '@/lib/site-settings/model'
 
 export const metadata: Metadata = { title: 'Privacy Policy' }
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const email = visible((await getSiteSettings()).emails)[0]?.value
   return (
     <>
       <div className="page-wrap" style={{ padding: '2rem' }}>
@@ -17,7 +19,7 @@ export default function PrivacyPage() {
           <h2>Cookies</h2>
           <p>This website may use cookies to manage functionality. If you have concerns about cookies, please contact us directly and we can find another way to communicate.</p>
           <h2>Contact</h2>
-          <p>For privacy questions, contact <a href="mailto:Leon@DCArtPress.com" style={{ color: 'var(--accent)' }}>Leon@DCArtPress.com</a>.</p>
+          <p>For privacy questions, contact <a href={email ? 'mailto:' + email : '/contact#contact-form'} style={{ color: 'var(--accent)' }}>{email || 'Dry Creek Art Press'}</a>.</p>
           <p style={{ fontStyle: 'italic', color: '#999', fontSize: '0.85rem' }}>Do Not Sell My Personal Information.</p>
         </div>
       </div>

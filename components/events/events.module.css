@@ -1,0 +1,31 @@
+.highlights { padding: clamp(2rem, 5vw, 4.5rem) 1.3rem; background: #f5f2e9; border-block: 1px solid var(--rule); }
+.inner, .index, .detail { max-width: 68rem; margin-inline: auto; }
+.heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: 1.3rem; }
+.heading h2, .index h2, .detail h2 { font: 400 clamp(1.7rem, 4vw, 2.45rem)/1.2 var(--font-fredericka), Georgia, serif; color: #624832; }
+.card { display: flex; align-items: stretch; background: white; border: 1px solid #d5c9b9; border-radius: 3px; color: #322e29; overflow: hidden; text-decoration: none; }
+.card:focus-visible, .controls button:focus-visible, .more:focus-visible { outline: 3px solid #315550; outline-offset: 3px; }
+.cardImage { flex: 0 0 38%; min-width: 0; background: #e7e2d7; padding: 1rem; display: grid; place-items: center; }
+.art { width: 100%; max-height: 22rem; object-fit: contain; }
+.cardText { padding: clamp(1.25rem, 4vw, 3rem); align-self: center; display: grid; gap: .5rem; }
+.cardText h3 { font: 400 clamp(1.4rem, 3vw, 2.2rem)/1.15 var(--font-fredericka), Georgia, serif; }
+.category { color: #5b614f; font-size: .82rem; font-weight: 700; }
+.dates, .venue { font-weight: 700; }
+.more, .back { color: #624832; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
+.controls { display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: 1rem; }
+.controls button { min-width: 44px; min-height: 44px; border: 1px solid #a1907f; border-radius: 3px; padding: .5rem .85rem; cursor: pointer; }
+.index, .detail { padding: clamp(1.5rem, 5vw, 4rem) 1.3rem; }
+.index section + section, .detail section { margin-top: 2rem; }
+.index ul, .schedule { list-style: none; padding: 0; display: grid; gap: 1rem; margin-top: 1.2rem; }
+.index li { scroll-margin-top: 7rem; }
+.detail { max-width: 60rem; }
+.detail > .dates { margin-top: 1.3rem; font-size: 1.2rem; }
+.detail > p { margin-block: .5rem; }
+.detail h2 { margin-block: 1rem; }
+.cover { margin-block: 2rem; }
+.cover figcaption { text-align: center; }
+.prose p { margin-block: 1rem; white-space: pre-line; }
+.schedule { gap: 0; border-top: 1px solid #d5c9b9; }
+.schedule li { padding: .75rem 0; border-bottom: 1px solid #d5c9b9; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
+@media (max-width: 620px) { .card { flex-direction: column; } .cardImage .art { max-height: 14rem; } }
+.cardImage[data-crop="true"] { position: relative; min-height: 12rem; }
+.cardImage[data-crop="true"] .art { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; }

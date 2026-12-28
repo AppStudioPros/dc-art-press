@@ -16,6 +16,11 @@ export type Post = {
   showUpdated?: boolean
   categories: Category[]
   excerpt: string
+  cover?: string
+  coverAlt?: string
+  byline?: string
+  seoTitle?: string
+  seoDescription?: string
   feedId?: string
 }
 
@@ -31,7 +36,7 @@ export function postDate(date: string) {
 }
 
 export function coverImage(post: Post) {
-  return `/images/blog/${post.slug}-1.webp`
+  return post.cover ?? `/images/blog/${post.slug}-1.webp`
 }
 
 export const posts: Post[] = [

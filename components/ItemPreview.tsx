@@ -87,7 +87,7 @@ function FullImage({ src, alt }: { src: string; alt: string }) {
       <Image
         src={image}
         alt={alt}
-        unoptimized={/^https?:\/\//.test(image)}
+        unoptimized={image.startsWith('/api/media/') || /^https?:\/\//.test(image)}
         fill
         loading="eager"
         fetchPriority="high"

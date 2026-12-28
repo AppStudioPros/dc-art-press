@@ -1,23 +1,25 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronDown, Search } from 'lucide-react'
-import { categories, coverImage, postDate, type Category } from './posts'
-import { availableYears, searchPosts, sorting, type Filters } from './search'
+import { categories, coverImage, postDate, type Category, type Post } from './posts'
+import { getYears, searchPosts, sorting, type Filters } from './search'
 import styles from './blog.module.css'
 
 const defaults: Filters = { query: '', category: '', year: '', sort: 'newest' }
 
 type Props = {
+  posts: Post[]
   category?: Category
   articleText: Record<string, string>
 }
 
-export default function BlogBrowser({ category, articleText }: Props) {
+export default function BlogBrowser({ category, articleText, posts }: Props) {
   const [filters, setFilters] = useState<Filters>({ ...defaults, category: category ?? '' })
-  const articles = searchPosts(filters, articleText)
+  const availableYears = useMemo(() => getYears(posts), [posts])
+  const articles = searchPosts(filters, articleText, posts)
   const filtered = Boolean(filters.query || filters.category || filters.year)
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export default function BlogBrowser({ category, articleText }: Props) {
     restore()
     window.addEventListener('popstate', restore)
     return () => window.removeEventListener('popstate', restore)
-  }, [])
+  }, [availableYears])
 
   function update(changes: Partial<Filters>) {
     const next = { ...filters, ...changes }
@@ -104,10 +106,10 @@ export default function BlogBrowser({ category, articleText }: Props) {
         {articles.map((post, index) => (
           <article key={post.slug}>
             <Link className={styles.card} href={`/post/${post.slug}`} aria-label={post.title}>
-              <div className={styles.cover}>
-                <Image src={coverImage(post)} alt="" fill loading={index === 0 ? 'eager' : 'lazy'}
+              {coverImage(post) && <div className={styles.cover}>
+                <Image src={coverImage(post)} alt={post.coverAlt ?? ''} unoptimized={Boolean(post.cover)} fill loading={index === 0 ? 'eager' : 'lazy'}
                   sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 330px" />
-              </div>
+              </div>}
               <div className={styles.summary}>
                 <time dateTime={post.published}>{postDate(post.published)}</time>
                 <h2 className="display">{post.title}</h2>

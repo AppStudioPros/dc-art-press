@@ -2,12 +2,15 @@ import Image from 'next/image'
 import ItemPreview from '@/components/ItemPreview'
 import PageHero from '@/components/PageHero'
 import type { Metadata } from 'next'
-
 import ContactForm from '@/components/ContactForm'
+import ContactDetails from '@/components/site-settings/ContactDetails'
+import { getSiteSettings } from '@/lib/site-settings/server'
+import { visible } from '@/lib/site-settings/model'
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Contact Leon Loughridge at Dry Creek Art Press. Studio located in south Denver, Colorado. Phone: 303 956-2994. Email: Leon@DCArtPress.com.',
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings()
+  const contacts = [visible(settings.phones)[0], visible(settings.emails)[0]].filter(Boolean).map(entry => `${entry.label}: ${entry.value}.`)
+  return { title: 'Contact', description: ['Contact Leon Loughridge at Dry Creek Art Press.', ...contacts].join(' ') }
 }
 
 const studios = [
@@ -16,7 +19,8 @@ const studios = [
   { name: 'Art Gym Denver', desc: "This is a printmaker's dream come true. The maker's space is complete with two litho presses, three etching presses, and complete serigraph facilities. Also, a great cafe and the comradery of other printmakers.", img: '/images/about/art-gym-denver-facade.jpg', alt: 'Art Gym Denver building exterior' },
 ]
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const settings = await getSiteSettings()
   return (
     <>
       <PageHero title="Contact" subtitle="Reach out about artwork, commissions, studio visits, or the DCAP Bookstore." accent="Dry Creek Art Press" />
@@ -32,27 +36,14 @@ export default function ContactPage() {
               Use the <a href="#contact-form" style={{ textDecoration: 'underline' }}>contact form</a> to send me a message.
               I&apos;ll get back to you as soon as I can.
             </p>
-            <p style={{ marginTop: '1rem' }}>
-              Send an email to <a href="mailto:Leon@DCArtPress.com" style={{ color: 'var(--accent)' }}>Leon@DCArtPress.com</a>
-            </p>
-            <p style={{ marginTop: '0.5rem' }}>
-              Or, call me at <a href="tel:3039562994" style={{ color: 'var(--accent)' }}>303 956-2994</a>.
-              If I have cell phone service, I would love to chat.
-            </p>
             <hr className="dc-rule" style={{ margin: '2rem 0' }} />
-            <h3 style={{ fontFamily: 'var(--font-avenir), serif', color: 'var(--accent)', fontSize: '1.2rem', marginBottom: '0.5rem' }}>Mailing Address</h3>
-            <p style={{ fontSize: '0.9rem', lineHeight: 1.8 }}>
-              Dry Creek Art Press<br />
-              1685 S Colorado Boulevard,<br />
-              UPS Box S-162<br />
-              Denver, Colorado 80222<br />
-              <a href="tel:3039562994" style={{ color: 'var(--accent)' }}>303 956-2994</a>
-            </p>
+            <ContactDetails settings={settings} social />
+            {visible(settings.phones).length > 0 && <p style={{ marginTop: '0.75rem' }}>If I have cell phone service, I would love to chat.</p>}
           </div>
 
           {/* Right — Form */}
           <div id="contact-form" style={{ scrollMarginTop: '7rem' }}>
-            <ContactForm />
+            <ContactForm directEmail={visible(settings.emails)[0]?.value} />
           </div>
         </div>
 
