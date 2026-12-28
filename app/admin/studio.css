@@ -1,0 +1,158 @@
+.dc-admin {
+  --ink: #252722;
+  --paper: #fbf9f4;
+  --line: #cfc9bc;
+  --brand: #703f2a;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px/1.5 var(--font-avenir),
+    system-ui,
+    sans-serif;
+  min-height: 100vh;
+  padding: 0 max(1rem, calc((100vw - 1200px) / 2)) 4rem;
+}
+.studio-head,
+.dc-admin nav,
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.studio-head {
+  justify-content: space-between;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.studio-brand {
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.studio-brand span {
+  color: var(--brand);
+}
+.dc-admin nav {
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 0;
+}
+.dc-admin a {
+  color: var(--brand);
+}
+.studio-content {
+  padding-top: 2rem;
+}
+.dc-admin h1,
+.dc-admin h2,
+.dc-admin h3 {
+  font-family: Georgia, serif;
+  line-height: 1.18;
+  margin: 0 0 0.75rem;
+}
+.dc-admin h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.dc-admin h2 {
+  font-size: 1.45rem;
+}
+.dc-admin p {
+  margin: 0.5rem 0 1rem;
+}
+.admin-card,
+.dc-admin fieldset {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin: 0.5rem 0 1rem;
+  min-width: 0;
+}
+.studio-sections,
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+}
+.studio-sections a {
+  text-decoration: none;
+  color: var(--ink);
+}
+.dc-admin label {
+  display: block;
+  font-weight: 600;
+  margin: 0.55rem 0;
+}
+.dc-admin input:not([type='checkbox']):not([type='radio']),
+.dc-admin textarea,
+.dc-admin select {
+  display: block;
+  background: white;
+  border: 1px solid #98998c;
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 0.52rem 0.7rem;
+  width: 100%;
+  margin-top: 0.25rem;
+  font: inherit;
+}
+.dc-admin textarea {
+  min-height: 5rem;
+}
+.dc-admin input[type='checkbox'] {
+  margin-right: 0.4rem;
+}
+.dc-admin button,
+.dc-admin .admin-button {
+  display: inline-block;
+  background: var(--brand);
+  color: white;
+  border: 1px solid var(--brand);
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.48rem 0.85rem;
+  text-decoration: none;
+}
+.dc-admin .admin-secondary {
+  background: transparent;
+  color: var(--brand);
+}
+.dc-admin button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.dc-admin a:focus-visible,
+.dc-admin button:focus-visible,
+.dc-admin input:focus-visible,
+.dc-admin textarea:focus-visible,
+.dc-admin select:focus-visible {
+  outline: 3px solid #3c726a;
+  outline-offset: 3px;
+}
+.dc-admin table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.dc-admin td,
+.dc-admin th {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.studio-login {
+  max-width: 470px;
+  margin: 2rem auto;
+}
+.dc-admin details {
+  margin: 0.6rem 0 1rem;
+}
+.dc-admin summary {
+  cursor: pointer;
+}
+.admin-notice {
+  border-left: 3px solid #487865;
+  padding: 0.65rem;
+}

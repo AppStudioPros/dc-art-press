@@ -1,52 +1,60 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import ItemPreview from '@/components/ItemPreview'
 
-const slides = [
-  {
-    src: '/images/hero-slide-1.jpg',
-    title: 'Snowy Winter Creek',
-    alt: 'Snowy winter creek landscape — woodblock print by Leon Loughridge',
-    heading: 'A Passion For Woodblocks',
-    body: 'I love developing my quick watercolor sketches into full stories with my woodblocks.',
-  },
-  {
-    src: '/images/hero-slide-2.jpg',
-    title: 'Winter Pine Forest at Sunset',
-    alt: 'Winter pine forest sunset — woodblock print by Leon Loughridge',
-    heading: 'Welcome to Dry Creek Art Press',
-    body: 'Woodblocks and Editioned Books by Leon Loughridge.',
-  },
-]
+import type { HomeSlide } from '@/lib/site-settings/model'
 
-export default function HeroSlideshow() {
+export default function HeroSlideshow({ slides }: { slides: HomeSlide[] }) {
   const [current, setCurrent] = useState(0)
   const [fading, setFading] = useState(false)
   const [focused, setFocused] = useState(false)
 
+  const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const delay = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => () => { if (delay.current) clearTimeout(delay.current) }, [])
+
   const goTo = useCallback((next: number) => {
+    if (delay.current) clearTimeout(delay.current)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCurrent(next)
+      setFading(false)
+      return
+    }
     setFading(true)
-    setTimeout(() => {
+    delay.current = setTimeout(() => {
       setCurrent(next)
       setFading(false)
     }, 400)
   }, [])
 
-  const next = useCallback(() => goTo((current + 1) % slides.length), [current, goTo])
-  const prev = useCallback(() => goTo((current - 1 + slides.length) % slides.length), [current, goTo])
+  const index = slides.length ? current % slides.length : 0
+  const next = useCallback(() => goTo((index + 1) % slides.length), [index, goTo, slides.length])
+  const prev = () => goTo((index - 1 + slides.length) % slides.length)
 
   useEffect(() => {
-    if (focused) return
-    const timer = setInterval(next, 6000)
-    return () => clearInterval(timer)
-  }, [focused, next])
+    if (slides.length < 2 || focused || paused || hovered) return
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let timer: ReturnType<typeof setInterval> | undefined
+    const schedule = () => {
+      clearInterval(timer)
+      if (!media.matches) timer = setInterval(next, 6000)
+    }
+    schedule()
+    media.addEventListener('change', schedule)
+    return () => { clearInterval(timer); media.removeEventListener('change', schedule) }
+  }, [focused, paused, hovered, next, slides.length])
 
-  const slide = slides[current]
+  const slide = slides[index]
+  if (!slide) return null
 
   return (
     <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false)
@@ -77,10 +85,11 @@ export default function HeroSlideshow() {
           alt={slide.alt}
           fill
           priority
+          unoptimized={slide.src.startsWith('/api/media/') || /^https?:/.test(slide.src)}
           sizes="100vw"
           style={{
             objectFit: 'cover',
-            objectPosition: 'center',
+            objectPosition: slide.focalX + '% ' + slide.focalY + '%',
             opacity: fading ? 0 : 1,
             transition: 'opacity 0.4s ease-in-out',
           }}
@@ -88,7 +97,7 @@ export default function HeroSlideshow() {
       </ItemPreview>
 
       {/* Text card — centered, frosted */}
-      <div
+      {(slide.heading || slide.body) && <div
         style={{
           position: 'absolute',
           top: '50%',
@@ -139,8 +148,9 @@ export default function HeroSlideshow() {
         >
           {slide.body}
         </p>
-      </div>
+      </div>}
 
+      {slides.length > 1 && <>
       {/* Left arrow */}
       <button
         onClick={prev}
@@ -222,24 +232,29 @@ export default function HeroSlideshow() {
           alignItems: 'center',
         }}
       >
-        {slides.map((_, i) => (
+        <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+          style={{ background: 'rgba(0,0,0,.6)', border: '1px solid white', color: 'white', padding: '.15rem .55rem', borderRadius: '2px' }}>
+          {paused ? 'Play' : 'Pause'}
+        </button>
+        {slides.map((item, i) => (
           <button
-            key={i}
+            key={item.id}
             onClick={() => goTo(i)}
             aria-label={`Go to slide ${i + 1}`}
             style={{
-              width: i === current ? '24px' : '7px',
+              width: i === index ? '24px' : '7px',
               height: '7px',
               borderRadius: '99px',
               border: 'none',
               cursor: 'pointer',
-              backgroundColor: i === current ? '#A26F4C' : 'rgba(247,245,245,0.45)',
+              backgroundColor: i === index ? '#A26F4C' : 'rgba(247,245,245,0.45)',
               padding: 0,
               transition: 'width 0.3s ease, background-color 0.3s ease',
             }}
           />
         ))}
       </div>
+      </>}
     </div>
   )
 }

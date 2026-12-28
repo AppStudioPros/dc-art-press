@@ -1,3 +1,6 @@
+import { CommissionContactProvider } from '@/components/site-settings/CommissionContact'
+import { getSiteSettings } from '@/lib/site-settings/server'
+import { visible } from '@/lib/site-settings/model'
 import type { Metadata } from 'next'
 import { permanentRedirect } from 'next/navigation'
 import StoreCatalog from '@/components/StoreCatalog'
@@ -23,6 +26,7 @@ export default async function ABitMorePage({ searchParams }: PageProps<'/a-bit-m
     permanentRedirect(`/a-bit-more?${params}#browse-more`)
   }
 
+  const settings = await getSiteSettings()
   return (
     <>
       <PageHero title="A Bit More" subtitle="Ephemera, booklets, collected prints and galleries of Leon’s work." />
@@ -30,7 +34,9 @@ export default async function ABitMorePage({ searchParams }: PageProps<'/a-bit-m
         <StoreCatalog handles={[
           'ephemera', 'booklets-publications', ...printCollections.map(item => item.handle),
         ]}>
-          <MoreCollections />
+          <CommissionContactProvider email={visible(settings.emails)[0]?.value} phone={visible(settings.phones)[0]?.value}>
+            <MoreCollections />
+          </CommissionContactProvider>
         </StoreCatalog>
       </div>
     </>

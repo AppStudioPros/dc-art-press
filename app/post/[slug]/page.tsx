@@ -1,20 +1,18 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { author, blogFeed, categories, coverImage, postDate, posts } from '@/app/blog/posts'
+import { author, blogFeed, categories, coverImage, postDate } from '@/app/blog/posts'
+import { getPostBody, getStudioPosts } from '@/app/blog/studio'
+import ArticleBody from '@/app/blog/ArticleBody'
 import styles from '@/app/blog/blog.module.css'
 
 type Props = PageProps<'/post/[slug]'>
 
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return posts.map(({ slug }) => ({ slug }))
-}
+export const dynamic = 'force-dynamic'
 
 async function getPost(params: Props['params']) {
   const { slug } = await params
-  const post = posts.find(entry => entry.slug === slug)
+  const post = (await getStudioPosts()).find(entry => entry.slug === slug)
   if (!post) notFound()
   return post
 }
@@ -23,15 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost(params)
   const url = `/post/${post.slug}`
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: post.seoTitle || post.title,
+    description: post.seoDescription || post.excerpt,
     alternates: { canonical: url, types: blogFeed },
     openGraph: {
       type: 'article',
       url,
       title: post.title,
       description: post.excerpt,
-      images: [coverImage(post)],
+      images: coverImage(post) ? [coverImage(post)] : [],
       publishedTime: post.published,
       modifiedTime: post.modified,
       siteName: 'Dry Creek Art Press',
@@ -41,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PostPage({ params }: Props) {
   const post = await getPost(params)
-  const { default: Article } = await import(`../../blog/articles/${post.slug}`)
+  const [body, posts] = await Promise.all([getPostBody(post.slug), getStudioPosts()])
   const index = posts.indexOf(post)
   const newer = posts[index - 1]
   const older = posts[index + 1]
@@ -50,12 +48,13 @@ export default async function PostPage({ params }: Props) {
     '@type': 'BlogPosting',
     mainEntityOfPage: `https://www.dcartpress.com/post/${post.slug}`,
     headline: post.title,
-    author: { '@type': 'Person', name: 'Leon Loughridge', url: 'https://www.dcartpress.com/about' },
+    author: { '@type': 'Person', name: !post.byline || post.byline === author ? 'Leon Loughridge' : post.byline,
+      url: !post.byline || post.byline === author || post.byline === 'Leon Loughridge' ? 'https://www.dcartpress.com/about' : undefined },
     publisher: { '@type': 'Organization', name: 'Dry Creek Art Press' },
     datePublished: post.published,
     dateModified: post.modified,
     description: post.excerpt,
-    image: `https://www.dcartpress.com${coverImage(post)}`,
+    image: coverImage(post) ? new URL(coverImage(post), 'https://www.dcartpress.com').href : undefined,
   }
 
   return (
@@ -67,7 +66,8 @@ export default async function PostPage({ params }: Props) {
         <Link href="/blog#browse-blog">← Studio Blog</Link>
         <h1 className="display">{post.title}</h1>
         <p>
-          <Link href="/about" rel="author">{author}</Link>
+          {!post.byline || post.byline === author || post.byline === 'Leon Loughridge'
+            ? <Link href="/about" rel="author">{post.byline || author}</Link> : <span>{post.byline}</span>}
           {' · '}<time dateTime={post.published}>{postDate(post.published)}</time>
           {post.showUpdated && <> · Updated <time dateTime={post.modified}>{postDate(post.modified)}</time></>}
         </p>
@@ -80,7 +80,7 @@ export default async function PostPage({ params }: Props) {
         )}
       </header>
       <div className={styles.body}>
-        <Article />
+        <ArticleBody nodes={body} cover={post.cover} coverAlt={post.coverAlt} />
       </div>
       <nav className={styles.neighbors} aria-label="More studio posts">
         {newer && <Link rel="next" href={`/post/${newer.slug}`}>← {newer.title}</Link>}

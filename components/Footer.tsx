@@ -1,7 +1,11 @@
 import Link from 'next/link'
 import MadeByWDP365 from './MadeByWDP365'
 
-export default function Footer() {
+import ContactDetails from '@/components/site-settings/ContactDetails'
+import { getSiteSettings } from '@/lib/site-settings/server'
+
+export default async function Footer() {
+  const settings = await getSiteSettings()
   return (
     <footer style={{ backgroundColor: 'var(--footer-bg)', marginTop: '4rem' }}>
       <div className="page-wrap" style={{ paddingTop: '4rem', paddingBottom: '4rem' }}>
@@ -13,13 +17,7 @@ export default function Footer() {
             <p style={{ fontFamily: 'var(--font-avenir), Georgia, serif', fontSize: '1.1rem', color: 'var(--body-text)', marginBottom: '0.75rem', fontWeight: 300 }}>
               Dry Creek Art Press
             </p>
-            <p style={{ fontSize: '0.8rem', color: 'var(--body-text)', lineHeight: 1.7 }}>
-              Mailing Address:<br />
-              1685 S Colorado Boulevard,<br />
-              UPS Box S-162<br />
-              Denver, Colorado 80222<br /><br />
-              <a href="tel:3039562994" style={{ color: 'var(--body-text)' }}>303 956-2994</a>
-            </p>
+            <ContactDetails settings={settings} social />
           </div>
 
           {/* Col 1 */}

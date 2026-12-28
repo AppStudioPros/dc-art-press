@@ -34,12 +34,13 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden lg:flex items-center gap-5">
           <Link href="/" style={navLinkStyle}>Home</Link>
           <Link href="/original-prints-sketches" style={navLinkStyle}>Original Prints &amp; Sketches</Link>
 
           <Link href="/books" style={navLinkStyle}>Books</Link>
           <Link href="/about" style={navLinkStyle}>About</Link>
+          <Link href="/events" style={navLinkStyle}>Events</Link>
 
           <Link href="/a-bit-more" style={navLinkStyle}>A Bit More</Link>
           <Link href="/contact" style={navLinkStyle}>Contact</Link>
@@ -48,7 +49,7 @@ export default function Navbar() {
         <CartButton onOpen={() => setMobileOpen(false)} />
 
         {/* Mobile toggle */}
-        <button className="md:hidden" style={{ color: 'var(--accent)', background: 'none', border: 'none' }} onClick={() => setMobileOpen(!mobileOpen)}>
+        <button className="lg:hidden" aria-label="Toggle navigation" aria-expanded={mobileOpen} style={{ color: 'var(--accent)', background: 'none', border: 'none' }} onClick={() => setMobileOpen(!mobileOpen)}>
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
@@ -61,6 +62,7 @@ export default function Navbar() {
             { label: 'Original Prints & Sketches', href: '/original-prints-sketches' },
             { label: 'Books', href: '/books' },
             { label: 'About', href: '/about' },
+            { label: 'Events', href: '/events' },
             { label: 'Publicity', href: '/publicity' },
             { label: 'A Bit More', href: '/a-bit-more' },
             { label: 'Contact', href: '/contact' },

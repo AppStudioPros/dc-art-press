@@ -1,7 +1,11 @@
+export const revalidate = 60
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import { getHomeImages, getSiteSettings } from '@/lib/site-settings/server'
+import { visible } from '@/lib/site-settings/model'
 import HeroSlideshow from '@/components/HeroSlideshow'
+import EventHighlights from '@/components/events/EventHighlights'
 import FadeUp from '@/components/FadeUp'
 import ItemPreview from '@/components/ItemPreview'
 import WatercolorFader from '@/components/WatercolorFader'
@@ -18,8 +22,6 @@ const jsonLd = {
   jobTitle: 'Printmaker, Artist',
   worksFor: { '@type': 'Organization', name: 'Dry Creek Art Press' },
   url: 'https://www.dcartpress.com',
-  address: { '@type': 'PostalAddress', addressLocality: 'Denver', addressRegion: 'CO', addressCountry: 'US' },
-  sameAs: ['https://www.instagram.com/dcartpress2/'],
 }
 
 const categories = [
@@ -37,15 +39,29 @@ const ranchosSunset = {
   alt: 'San Francisco de Asis Mission, Ranchos de Taos — woodblock print by Leon Loughridge',
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [settings, home] = await Promise.all([getSiteSettings(), getHomeImages()])
+  const address = visible(settings.addresses)[0]
+  const profile = {
+    ...jsonLd,
+    address: address ? {
+      '@type': 'PostalAddress', streetAddress: [address.street, address.unit].filter(Boolean).join(', '),
+      addressLocality: address.city, addressRegion: address.region || undefined,
+      postalCode: address.postalCode || undefined, addressCountry: address.country,
+    } : undefined,
+    email: visible(settings.emails)[0]?.value,
+    telephone: visible(settings.phones)[0]?.value,
+    sameAs: visible(settings.socials).map(link => link.value),
+  }
+  const slides = visible(home.slides)
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, '\\u003c') }} />
 
       {/* ── Hero Slideshow ── */}
-      <section style={{ borderBottom: '1px solid var(--rule)' }}>
-        <HeroSlideshow />
-      </section>
+      {slides.length > 0 && <section style={{ borderBottom: '1px solid var(--rule)' }}>
+        <HeroSlideshow slides={slides} />
+      </section>}
 
       {/* ── A Tradition of Devotion ── */}
       <section className="dc-section" style={{ backgroundColor: '#fff', borderBottom: '1px solid var(--rule)' }}>
@@ -102,19 +118,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="dc-section coors-exhibit" aria-labelledby="coors-exhibit-title">
-        <div className="page-wrap">
-          <FadeUp>
-            <h2 id="coors-exhibit-title" className="coors-exhibit-title">Coors Western Art Exhibit</h2>
-            <p className="coors-exhibit-dates">
-              <time dateTime="2027-01-08">January 8</time>–<time dateTime="2027-01-24">24, 2027</time>
-            </p>
-            <div style={{ textAlign: 'center' }}>
-              <Link href="/events/coors-western-art-exhibit" className="dc-btn">View exhibit details</Link>
-            </div>
-          </FadeUp>
-        </div>
-      </section>
+      <EventHighlights />
 
       {/* ── Watercolor Sketches ── */}
       <section className="dc-section" style={{ backgroundColor: '#F7F5F5', borderBottom: '1px solid var(--rule)' }}>

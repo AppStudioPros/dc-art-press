@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from 'react'
 
-export default function ContactForm() {
+export default function ContactForm({ directEmail }: { directEmail?: string }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'limited'>('idle')
   const requestId = useRef('')
   const sending = status === 'sending'
@@ -71,8 +71,8 @@ export default function ContactForm() {
       <textarea id="message" name="message" style={{ ...inp, height: '140px', resize: 'vertical' }} required maxLength={5000} readOnly={sending} />
       {(status === 'error' || status === 'limited') && (
         <p role="alert" style={{ marginBottom: '1rem' }}>
-          {status === 'limited' ? 'Please wait a minute and try again, or ' : 'We couldn’t confirm your message. Please try again or '}
-          <a href="mailto:Leon@DCArtPress.com" style={{ textDecoration: 'underline' }}>email Leon directly</a>.
+          {status === 'limited' ? 'Please wait a minute and try again' : 'We couldn’t confirm your message. Please try again'}
+          {directEmail && <> or <a href={'mailto:' + directEmail} style={{ textDecoration: 'underline' }}>email Leon directly</a></>}.
         </p>
       )}
       <button type="submit" disabled={sending} style={{ backgroundColor: 'var(--note-btn)', color: '#fff', border: 'none', padding: '0.75rem 2rem', fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: sending ? 'wait' : 'pointer' }}>
